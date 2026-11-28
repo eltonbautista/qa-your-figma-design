@@ -1,0 +1,92 @@
+{
+  "$comment": "Machine-readable answer key for the Mainit Pa! demo. Source of truth: BUGS.md. Every 'figma' value below was confirmed against the live file via the Figma MCP on 2026-11-28. 'page' is what a page built to the clean spec renders, so each bug shows up as a design-vs-page mismatch.",
+  "figma": {
+    "fileKey": "EwUt6aOlPH32JWYOH5Xr6Z",
+    "nodeId": "1:198",
+    "frameName": "Desktop / 1440",
+    "width": 1440,
+    "height": 2570
+  },
+  "bugs": [
+    {
+      "id": 1,
+      "category": "color",
+      "nodeId": "1:218",
+      "layerPath": "Desktop / 1440 › Hero › Hero Copy › CTAs › Button/Primary",
+      "property": "background-color",
+      "figma": "#5B2A87",
+      "page": "#5A2A86",
+      "token": "Ube/700",
+      "outOfScope": "Fill is not linked to a style (Figma-only, needs a lint pass)"
+    },
+    {
+      "id": 2,
+      "category": "spacing",
+      "nodeId": "1:344",
+      "layerPath": "Desktop / 1440 › Today's Bake › Cards",
+      "property": "gap",
+      "figma": 23,
+      "page": 24
+    },
+    {
+      "id": 3,
+      "category": "typography",
+      "nodeId": "I1:408;1:192",
+      "layerPath": "Desktop / 1440 › Today's Bake › Cards › ProductCard (2nd) › Content › Title",
+      "text": "Ube Cheese Pandesal",
+      "property": "font-size / font-weight",
+      "figma": { "fontSize": 21, "fontWeight": 700 },
+      "page": { "fontSize": 22, "fontWeight": 600 },
+      "token": "Heading/H3",
+      "outOfScope": "Text style is detached (Figma-only)"
+    },
+    {
+      "id": 4,
+      "category": "radius",
+      "nodeId": "1:534",
+      "layerPath": "Desktop / 1440 › Today's Bake › Cards › ProductCard (3rd)",
+      "text": "Ensaymada",
+      "property": "border-radius",
+      "figma": 12,
+      "page": 20,
+      "outOfScope": "Detached from the ProductCard component (Figma-only)"
+    },
+    {
+      "id": 5,
+      "category": "position",
+      "nodeId": "1:612",
+      "layerPath": "Desktop / 1440 › How It Works › Steps › Frame 47 › Frame 12",
+      "property": "badge offset inside step card",
+      "figma": { "x": 34, "y": 35 },
+      "page": { "x": 32, "y": 32 },
+      "outOfScope": "No auto layout and generic layer names (Figma-only)"
+    },
+    {
+      "id": 6,
+      "category": "color",
+      "nodeId": "1:624",
+      "layerPath": "Desktop / 1440 › Footer › Legal",
+      "property": "color",
+      "figma": "#D2B48C",
+      "page": "#6B5A4B",
+      "token": "Ink/600",
+      "note": "Contrast against #FBF4E6 is about 1.8:1 in Figma and 6.0:1 on the page"
+    },
+    {
+      "id": 7,
+      "category": "text",
+      "nodeId": "1:206",
+      "layerPath": "Desktop / 1440 › Nav › Links › Delivery areas",
+      "property": "width / truncation",
+      "figma": { "width": 84, "renders": "Delivery a…" },
+      "page": { "width": "auto", "renders": "Delivery areas" }
+    }
+  ],
+  "unlisted": [
+    {
+      "nodeId": "1:611",
+      "layerPath": "Desktop / 1440 › How It Works › Steps › Frame 47",
+      "observation": "Step 3 is 368px wide while Steps 1 and 2 are 432px (1280 - 2x432 - 2x24 = 368), and its text boxes are 304px instead of 368px. Probably a side effect of bug #5 losing auto layout. Not in BUGS.md; decide whether it counts as a true positive."
+    }
+  ]
+}
