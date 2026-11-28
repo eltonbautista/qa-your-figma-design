@@ -54,7 +54,7 @@ I built this with Claude Code, and I used it in a structured way rather than jus
   - When I later gave a brief to "just point the tool at a Figma frame", I recorded in DECISIONS.md how that was reconciled with the approved design instead of silently changing direction.
   - I accepted one heuristic an implementer proposed (treat a mismatched "fill" sibling as hand-sized) after checking the reasoning against the data, and recorded it with its risk.
 - **How I verified the work:**
-  - Every task had a test written to fail first, an independent reviewer that read the diff, and fix rounds when needed. Review caught a real crash: the page-capture code broke when run from the CLI because of a bundler helper.
+  - Most tasks had a test written to fail first. In one task (the pipeline) the test and code were written together, and a reviewer confirmed afterwards that the tests would have failed without the implementation. Every task had an independent reviewer that read the diff, and fix rounds when needed. Review caught a real crash: the page-capture code broke when run from the CLI because of a bundler helper.
   - The final review found a case where a fixed-height root frame would swallow other findings. It was fixed with a regression test.
   - The answer key was written before the tool existed, and the acceptance test runs the whole pipeline against the real rendered page.
 
