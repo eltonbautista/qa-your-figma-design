@@ -196,3 +196,24 @@ One entry per completed plan task. See `CLAUDE.md` for the entry format.
 **Note:** the capture browser test rewrites `fixtures/mainit-pa/page-elements.json` on each run. This run only changed the `body` element's font and colour, and the answer-key result was unaffected.
 
 **Files changed:** `src/app/page.tsx`, `src/app/page.module.css`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/results/[slug]/*`, `src/components/{ResultsViewer,CompareView,FindingsList}.tsx` (+ CSS modules), `src/lib/examples.ts`, `next.config.ts`, `public/examples/mainit-pa-fixture/*`, starter SVGs removed, `fixtures/mainit-pa/page-elements.json`, `tests/e2e/viewer.spec.ts`, `docs/build-log.md`
+
+## Task 10 — Local-only run form
+
+**What was built:** A `/run` page with a form (Figma URL, page URL, slug, optional ignore list) and a `POST /api/run` route that calls the same `runQa` pipeline as the CLI, then redirects to the new result. It only works when `QA_ALLOW_RUNS=true`. Otherwise the route returns 403, the page shows "Runs are disabled on this deployment", and the home page hides the link. The hosted demo stays read-only.
+
+**Key decisions:**
+- **One pipeline, two front doors.** The CLI and the API route both call `runQa`, so there's no second implementation to drift.
+- **Guard first.** The flag check is the very first line of the handler, before the request body is read or any URL parsed. On the hosted site nothing reaches Playwright.
+- **Validate at the edge.** The slug regex (blocks path traversal into `public/examples/`), the Figma URL (reusing `parseFigmaUrl`'s messages) and http(s)-only page URLs are all checked before running.
+- **Dynamic import of the pipeline** inside the handler, so the static build never pulls Playwright into the page bundles.
+
+**Concepts to know:**
+- *Feature flag via environment variable:* the same code ships everywhere, and the environment decides what's enabled. Here that means local runs on, hosted runs off.
+- *Prerendered vs per-request:* `/run` is prerendered, so it reads the flag at build time. The API route reads it on every request, and that per-request check is the real security boundary.
+- *SSRF (server-side request forgery):* a server that fetches user-supplied URLs can be pointed at internal addresses. Accepted risk here because the route only runs on the owner's machine, opt-in.
+
+**Interview check:**
+- *How do you make sure the public site can't be used to run Playwright?* — The route refuses unless `QA_ALLOW_RUNS=true`, checked first on every request. The hosted deployment never sets it, and the pipeline is only imported inside the handler after the check.
+- *Why have both a CLI and a form?* — The CLI is scriptable and testable. The form is friendlier for demos. Both are thin wrappers around one function.
+
+**Files changed:** `src/app/run/page.tsx` (+ form component and styles), `src/app/api/run/route.ts`, `src/app/page.tsx`, `tests/unit/run-route.test.ts`, `docs/build-log.md`

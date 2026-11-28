@@ -48,6 +48,12 @@ export default function Home() {
         </ul>
       </section>
 
+      {process.env.QA_ALLOW_RUNS === 'true' && (
+        <p className={styles.footnote}>
+          <Link href="/run">Run a new comparison</Link> (local only)
+        </p>
+      )}
+
       <p className={styles.footnote}>
         The page under test is <Link href="/demo/mainit-pa">a demo bakery landing page</Link> with seven planted defects.
       </p>

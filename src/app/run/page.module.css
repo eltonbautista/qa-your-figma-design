@@ -1,0 +1,9 @@
+.main { width: 100%; max-width: 640px; margin: 0 auto; padding: 48px 16px 80px; }
+@media (min-width: 720px) { .main { padding: 88px 32px 96px; } }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.title { margin-top: 12px; font-size: clamp(26px, 5vw, 34px); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+.lead { margin: 16px 0 32px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.notice { margin-top: 24px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink-2); }
+.back { margin-top: 40px; font-size: 14px; }
+.back a { color: var(--ink-2); }
+.back a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
