@@ -85,3 +85,24 @@ One entry per completed plan task. See `CLAUDE.md` for the entry format.
 - *How do you avoid flaky measurements?* — Fixed viewport and device scale factor, wait for network idle *and* fonts, and read computed styles rather than guessing from CSS.
 
 **Files changed:** `src/lib/page/capture.ts`, `src/lib/page/collect.ts`, `tests/e2e/capture.spec.ts`, `tests/unit/collect.test.ts`, `tests/unit/capture-source.test.ts`, `fixtures/mainit-pa/page-elements.json`, `docs/build-log.md`
+
+## Task 5 — Pairing design layers with page elements
+
+**What was built:** `pairElements` decides which page element renders each Figma layer. That's the step that makes value-by-value comparison possible. Text layers pair first, by matching text. Repeated labels ("Add" ×3, "Start my suki plan" ×2) go to the closest box, and a truncated design label ("Delivery a…") still matches its full page text. Containers (cards, rows, buttons) then pair bottom-up through the page elements their children landed on. On the demo, every non-ignored text layer and all 8 bug sites pair correctly.
+
+**Key decisions:**
+- **Anchor on text, then build upward.** Text is the most reliable shared signal between a design and a page. Class names and DOM structure differ from Figma's layer tree, but the words are the same. Containers are then found as the lowest common ancestor of their children's page elements, picking the candidate whose box is closest to the design box.
+- **Global greedy by distance** instead of first-match. All (design, page) candidate pairs are sorted by box distance and the closest is taken first, so a repeated label can't steal a nearer match. An optimal assignment (the Hungarian algorithm) would be more rigorous, but greedy is simpler and enough here.
+- **A container may share its only child's element.** On the page, a button's label *is* the button element, while Figma has a button frame with a text layer inside. Allowing the share keeps both the fill and the text comparable.
+- **Unpaired elements are counted, not reported.** A dot, a 1px divider and the art wrappers have no text to anchor on. Skipping them avoids guesses that would become false positives.
+
+**Concepts to know:**
+- *Lowest common ancestor (LCA):* the deepest DOM element containing all the given elements. It's the natural page counterpart for a design group whose children were already found.
+- *Box distance:* the sum of the absolute differences of x, y, width and height. It's a cheap, explainable similarity score for "which of these candidates is the same thing?"
+- *Greedy vs optimal assignment:* greedy takes the best remaining pair each time and can be beaten in contrived cases. The Hungarian algorithm guarantees the minimum total cost at O(n³).
+
+**Interview check:**
+- *What's the hardest part of comparing a design to a page?* — Knowing which element is which. Layer trees and DOM trees don't line up, so I pair on text first and derive containers from their children, using geometry only as a tie-breaker.
+- *How do you handle the same label appearing several times?* — Every candidate gets a box distance, and pairs are assigned globally from the smallest distance up. Each copy lands on its nearest element, and each page element is used once.
+
+**Files changed:** `src/lib/compare/pair.ts`, `tests/unit/pair.test.ts`, `docs/build-log.md`
