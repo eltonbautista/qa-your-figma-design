@@ -4,7 +4,7 @@
 
 When a page is built from a Figma design, small differences creep in: a gap that's 23px instead of 24, a purple one shade off the brand token, a title a pixel too small. Reviewers catch some by eye, and many slip through. I wanted a tool that takes a Figma frame link and a page URL and tells a front-end developer, in plain English, exactly what differs and by how much.
 
-It's a portfolio project, so it has two audiences. Developers would run it locally. Hiring managers and engineers look at a hosted demo with saved results and read the repo. Nobody runs new comparisons on the hosted site.
+It's a portfolio project, so it has two audiences. Developers would run it locally. Hiring managers and engineers look at a [hosted demo](https://qa-your-figma-design.vercel.app) with saved results and read the repo. Nobody runs new comparisons on the hosted site.
 
 ## Architecture
 
@@ -69,7 +69,7 @@ I built this with Claude Code, and I used it in a structured way rather than jus
 
 - **7 of 7 planted bugs found, 0 false positives**, as defined in the plan. Ten top-level findings in total: the 7 bugs, a second finding on bug #7's node (its width), and step 3's narrower width, which wasn't in the answer key but is a real difference.
 - 83 unit tests and 19 browser tests, all passing.
-- A static results viewer with slider, overlay and diff modes, grouped findings, token hints and contrast notes.
+- A static results viewer with slider, overlay and diff modes, grouped findings, token hints and contrast notes, deployed at https://qa-your-figma-design.vercel.app. On the live site `/run` shows as disabled and `/api/run` returns 403, as intended.
 
 ## Limitations
 
@@ -78,7 +78,6 @@ I built this with Claude Code, and I used it in a structured way rather than jus
 - It compares design to page. It doesn't lint the Figma file itself (detached styles, layer names, missing auto layout).
 - The "hand-sized fill" heuristic doesn't account for min/max widths or wrapping rows.
 - The saved example uses template explanations. A fresh live run was blocked because Figma's API rate-limited the token. The Claude path is unit-tested with a mock but hasn't been run live in this repo.
-- The Vercel deploy is prepared but untested.
 
 ## What I'd build next
 

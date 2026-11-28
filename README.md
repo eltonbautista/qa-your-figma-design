@@ -2,6 +2,8 @@
 
 A tool that compares a Figma frame with the web page built from it and lists the differences it can measure: colors, spacing, typography, corner radius, size, position and text content. Text-colour findings also carry a contrast note. Each finding names the Figma layer, shows the design value next to the page value, and links to a pixel diff. It is built for the handoff stage, where a developer or designer wants a quick, checkable list of where an implementation drifted from the design.
 
+**Live demo:** [qa-your-figma-design.vercel.app](https://qa-your-figma-design.vercel.app). Start with the [saved Mainit Pa! comparison](https://qa-your-figma-design.vercel.app/results/mainit-pa-fixture).
+
 ![Results viewer for the Mainit Pa! example (recorded fixture run)](docs/images/viewer.png)
 
 ## How it works
@@ -85,11 +87,11 @@ RECORD_FIXTURES=1 npm run e2e -- capture
 
 ## Deploy
 
-The app is prepared for Vercel, but I have not deployed it yet, so these steps are untested. It needs no environment variables:
+The demo is deployed on Vercel at https://qa-your-figma-design.vercel.app. It needs no environment variables:
 
 1. Push the repo to GitHub.
 2. In Vercel, choose "Add New Project" and import the repo.
-3. Keep the default Next.js settings and build command, then deploy.
+3. Keep the default Next.js settings and build command, then deploy. Each push to `main` redeploys.
 
 Without `QA_ALLOW_RUNS`, `/run` is hidden and `/api/run` returns 403, so a public deployment can only show the saved examples (`/`, `/results/mainit-pa-fixture`, `/demo/mainit-pa`). Running new comparisons needs Chromium and a Figma token, so it is meant for local use.
 
