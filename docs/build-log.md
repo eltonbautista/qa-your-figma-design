@@ -21,3 +21,25 @@ One entry per completed plan task. See `CLAUDE.md` for the entry format.
 - *How do you stop someone passing a lookalike domain?* — Check `hostname === 'figma.com' || hostname.endsWith('.figma.com')` on the parsed URL. A substring check would accept `evilfigma.com`.
 
 **Files changed:** `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `vitest.config.ts`, `playwright.config.ts`, `.gitignore`, `.env.example`, `src/app/*` (scaffold), `src/lib/types.ts`, `src/lib/figma/url.ts`, `tests/unit/url.test.ts`, `AGENTS.md`, `docs/build-log.md`
+
+## Task 2 — Figma client, recorded fixture, normalisation
+
+**What was built:** A small Figma REST client fetches the frame's node tree and its rendered image. A one-off script saved the real Mainit Pa! node tree as a test fixture, reading the token from `.env.local` and never printing it. The normaliser turns Figma's deeply nested JSON into a flat list of elements, each with its position relative to the frame, colours, fonts, radius, sizing and auto-layout settings. It also gathers the file's colour and text styles as named "tokens".
+
+**Key decisions:**
+- **Record the API response once and test against the file**, instead of calling Figma in every test run or hand-writing fake data. The tests run offline with no token, and they check the real data: all 7 planted bug values were read back exactly.
+- **Flatten the tree into a list with parent and child IDs.** Later steps (pairing and comparison) need to look elements up by ID and walk to parents, which a flat list makes simple.
+- **Skip hidden layers and their children entirely, and mark illustration layers as ignored rather than dropping them.** Hidden art variants would otherwise create phantom mismatches. Illustrations stay in the list so the pixel diff can still cover them.
+- **Build tokens from what's actually used.** Each style name is linked to the value of a layer that uses it. That's how the tool later knows `#5A2A86` is `Ube/700` even though bug #1's button isn't linked to it.
+
+**Concepts to know:**
+- *absoluteBoundingBox:* Figma's on-canvas position of a layer. Subtracting the frame's box gives coordinates that line up with a page screenshot taken at the same size.
+- *Auto layout vs fixed/hug/fill sizing:* auto layout is Figma's flexbox. `FIXED` layers have a set size, `HUG` shrinks to fit the content, and `FILL` stretches. Only fixed sizes are worth comparing, because hug and fill depend on rendering.
+- *Paint opacity × colour alpha:* a Figma fill's visible alpha is the colour's own alpha times the paint's opacity.
+- *Fixture recording:* save a real external response once, commit it, and test against it. The tests become fast, deterministic and runnable without credentials.
+
+**Interview check:**
+- *Why not mock the Figma API with hand-written JSON?* — Hand-written mocks encode your assumptions about the API. A recorded response encodes the API's actual shape, including quirks like compound instance IDs (`I1:408;1:192`).
+- *How did you keep the token out of the repo?* — It lives only in a gitignored `.env.local`, loaded by dotenv inside the script. Nothing prints it, and a leak check confirmed the saved fixture doesn't contain it.
+
+**Files changed:** `src/lib/figma/client.ts`, `src/lib/figma/normalize.ts`, `scripts/record-figma.ts`, `fixtures/mainit-pa/figma-nodes.json`, `tests/unit/normalize.test.ts`, `docs/build-log.md`
