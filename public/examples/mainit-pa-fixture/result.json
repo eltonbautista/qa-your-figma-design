@@ -2,7 +2,7 @@
   "slug": "mainit-pa-fixture",
   "figmaUrl": "https://www.figma.com/design/EwUt6aOlPH32JWYOH5Xr6Z/Untitled?node-id=1-198",
   "pageUrl": "http://localhost:3100/demo/mainit-pa",
-  "createdAt": "2026-11-28T03:56:39.178Z",
+  "createdAt": "2026-11-28T13:50:02.788Z",
   "frame": {
     "width": 1440,
     "height": 2570
@@ -31,9 +31,9 @@
       },
       "related": [],
       "explanation": {
-        "title": "Text differs from design",
-        "explanation": "truncation: design is truncated, page is full.",
-        "likelyCause": "The text content or truncation behaviour differs from the design."
+        "title": "Text is cut off in the design only",
+        "explanation": "In the design, “Delivery areas” is cut off with an ellipsis (…). On the page the full text shows.",
+        "likelyCause": "The Figma text box has a fixed width that is too narrow for the words, so Figma truncates it. The page lets the text take the width it needs."
       }
     },
     {
@@ -59,9 +59,9 @@
       },
       "related": [],
       "explanation": {
-        "title": "Size differs from design",
-        "explanation": "width: design is 84, page is 106.47.",
-        "likelyCause": "The element has a different width or height than the design."
+        "title": "Width differs (84px → 106.5px)",
+        "explanation": "“Delivery areas” is 84px wide in the design and 106.5px on the page (22.5px wider on the page).",
+        "likelyCause": "The design gives this layer a fixed width. The page sizes it another way: from its content, a flex or grid share, or a different max-width."
       }
     },
     {
@@ -88,9 +88,9 @@
       "token": "Ube/700",
       "related": [],
       "explanation": {
-        "title": "Colour differs from design",
-        "explanation": "fill: design is #5B2A87, page is #5A2A86.",
-        "likelyCause": "A colour value was hard-coded or mistyped instead of using the design token."
+        "title": "Background colour differs",
+        "explanation": "The background colour of “Button/Primary” is #5B2A87 in the design and #5A2A86 on the page. The page matches the Ube/700 token exactly. The design is close to it but not equal, which often means a detached or hand-typed colour in Figma.",
+        "likelyCause": "A colour was typed by hand on one side instead of using the shared token, or a different token was picked."
       }
     },
     {
@@ -116,9 +116,9 @@
       },
       "related": [],
       "explanation": {
-        "title": "Spacing differs from design",
-        "explanation": "gap: design is 23, page is 24.",
-        "likelyCause": "A gap or padding value was set differently from the design."
+        "title": "Gap differs (23px → 24px)",
+        "explanation": "The space between items in “Cards” is 23px in the design and 24px on the page. 24px is on the 4px spacing scale and 23px isn't, so 23px is more likely the mistake.",
+        "likelyCause": "The auto-layout spacing in Figma and the CSS gap (or margins) were set to different values."
       }
     },
     {
@@ -144,9 +144,9 @@
       },
       "related": [],
       "explanation": {
-        "title": "Typography differs from design",
-        "explanation": "fontSize: design is 21, page is 22.",
-        "likelyCause": "A font property was set differently from the design."
+        "title": "Font size differs (21px → 22px)",
+        "explanation": "“Title” is set at 21px in the design and 22px on the page (1px larger on the page).",
+        "likelyCause": "The text style was overridden on one side, or the page uses a different type token."
       }
     },
     {
@@ -172,9 +172,9 @@
       },
       "related": [],
       "explanation": {
-        "title": "Typography differs from design",
-        "explanation": "fontWeight: design is 700, page is 600.",
-        "likelyCause": "A font property was set differently from the design."
+        "title": "Font weight differs (700 → 600)",
+        "explanation": "“Title” is 700 (bold) in the design and 600 (semibold) on the page.",
+        "likelyCause": "The weight was overridden on one side, or the font file for that weight isn’t loaded and the browser picked the nearest one."
       }
     },
     {
@@ -200,9 +200,9 @@
       },
       "related": [],
       "explanation": {
-        "title": "Corner radius differs from design",
-        "explanation": "cornerRadius: design is 12, page is 20.",
-        "likelyCause": "A border-radius value differs from the design."
+        "title": "Corner radius differs (12px → 20px)",
+        "explanation": "The corners of “ProductCard” are rounded 12px in the design and 20px on the page.",
+        "likelyCause": "The border-radius was set to a different value, or the page uses a different radius token."
       }
     },
     {
@@ -250,9 +250,9 @@
           },
           "related": [],
           "explanation": {
-            "title": "Size differs from design",
-            "explanation": "width: design is 304, page is 346.67.",
-            "likelyCause": "The element has a different width or height than the design."
+            "title": "Width differs (304px → 346.7px)",
+            "explanation": "“Wake up to it” is 304px wide in the design and 346.7px on the page (42.7px wider on the page).",
+            "likelyCause": "The design gives this layer a fixed width. The page sizes it another way: from its content, a flex or grid share, or a different max-width."
           }
         },
         {
@@ -278,16 +278,16 @@
           },
           "related": [],
           "explanation": {
-            "title": "Size differs from design",
-            "explanation": "width: design is 304, page is 346.67.",
-            "likelyCause": "The element has a different width or height than the design."
+            "title": "Width differs (304px → 346.7px)",
+            "explanation": "“Your supot waits at the gate, st” is 304px wide in the design and 346.7px on the page (42.7px wider on the page).",
+            "likelyCause": "The design gives this layer a fixed width. The page sizes it another way: from its content, a flex or grid share, or a different max-width."
           }
         }
       ],
       "explanation": {
-        "title": "Size differs from design",
-        "explanation": "width: design is 368, page is 410.67.",
-        "likelyCause": "The element has a different width or height than the design."
+        "title": "Width differs (368px → 410.7px)",
+        "explanation": "“Frame 47” is 368px wide in the design and 410.7px on the page (42.7px wider on the page). 2 smaller size differences inside it follow from this one and are grouped under it.",
+        "likelyCause": "The design gives this layer a fixed width. The page sizes it another way: from its content, a flex or grid share, or a different max-width."
       }
     },
     {
@@ -313,9 +313,9 @@
       },
       "related": [],
       "explanation": {
-        "title": "Position differs from design",
-        "explanation": "offset: design is 34,35, page is 32,32.",
-        "likelyCause": "The element is offset from where the design places it."
+        "title": "Position differs",
+        "explanation": "Inside its parent, “Frame 12” sits at x 34, y 35 in the design and x 32, y 32 on the page, so it is 2px left and 3px higher on the page.",
+        "likelyCause": "The layer is placed by hand in Figma (no auto layout), and the page positions it with different top/left values."
       }
     },
     {
@@ -343,9 +343,9 @@
       "note": "Contrast: design 1.8:1 against #FBF4E6, page 6.0:1 against #FBF4E6",
       "related": [],
       "explanation": {
-        "title": "Colour differs from design",
-        "explanation": "color: design is #D2B48C, page is #6B5A4B. Contrast: design 1.8:1 against #FBF4E6, page 6.0:1 against #FBF4E6",
-        "likelyCause": "A colour value was hard-coded or mistyped instead of using the design token."
+        "title": "Text colour differs",
+        "explanation": "The text colour of “Legal” is #D2B48C in the design and #6B5A4B on the page. The design uses Supot/300 and the page uses Ink/600, so a different token was picked on one side. Contrast is design 1.8:1 against #FBF4E6, page 6.0:1 against #FBF4E6. The design (1.8:1) is below the 4.5:1 WCAG AA minimum for body text.",
+        "likelyCause": "A colour was typed by hand on one side instead of using the shared token, or a different token was picked."
       }
     }
   ],

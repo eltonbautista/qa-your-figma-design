@@ -246,3 +246,24 @@ The case study (`docs/case-study.md`) was written from this log.
 - *What would you do differently?* — Budget API calls. I'd export art and record fixtures in one pass, and cache responses locally, to avoid exhausting a low rate-limit tier.
 
 **Files changed:** `README.md`, `docs/images/viewer.png`, `src/lib/compare/{rules,suppress}.ts`, `src/lib/page/collect.ts`, `src/app/api/run/route.ts`, `src/lib/explain/claude.ts`, `tests/e2e/{answer-key,capture,collect-colors}.spec.ts`, `tests/helpers/answer-key.ts`, `tests/unit/{rules,run-route,explain}.test.ts`, `docs/case-study.md`, `docs/build-log.md`
+
+## Task 12 — Plain-language template explanations (follow-up)
+
+**What was built:** The template explanations, used whenever there's no Claude API key, now have one sentence per measured property instead of one line per category. They name the layer, round the numbers, say which way and how far each value moved, say which side matches a design token exactly, flag contrast below WCAG AA, and count the size differences folded under a finding. The saved `mainit-pa-fixture` example was regenerated with the new wording. Its 10 findings are unchanged.
+
+**Key decisions:**
+- **Templates instead of an API key.** The owner didn't want to pay for API calls. Better templates cost nothing, give the same text on every run and are easy to test. Hand-editing `result.json` would have helped one example only. Claude stays an optional upgrade.
+- **Hints, not verdicts.** The wording stays neutral ("design: 23px, page: 24px"). It only leans one way when there's evidence: a value that matches a token exactly, or one value on the 4px spacing scale while the other isn't.
+- **Generic fallback kept.** An unknown property or a non-numeric value still gets the old category sentence, so a new rule never ends up with no explanation.
+- **The code came before its tests** this time. The tests were written right after, against exact expected sentences.
+
+**Concepts to know:**
+- *Graceful degradation:* the feature still works when an optional dependency (here, the LLM) is missing. The AI only improves the wording. The findings never depend on it.
+- *WCAG AA contrast:* normal-size text needs a contrast ratio of at least 4.5:1 against its background. Large text needs 3:1.
+- *Design tokens:* named values (such as `Ube/700`) shared by design and code. A value that's one unit away from a token usually means someone typed it by hand instead of using the token.
+
+**Interview check:**
+- *Why not just use the LLM for explanations?* — Cost and determinism. The code already knows the layer, both values, the token and the contrast, so a template can say it clearly for free. An LLM adds nicer phrasing and guesses at causes, which is why it's optional.
+- *How do you keep templates from claiming too much?* — They only state measured facts. The one hint they give (the 4px scale) is worded as "more likely", and only appears when exactly one of the two values fits the scale.
+
+**Files changed:** `src/lib/explain/templates.ts`, `src/lib/explain/claude.ts`, `tests/unit/explain.test.ts`, `tests/e2e/answer-key.spec.ts`, `public/examples/mainit-pa-fixture/result.json`, `DECISIONS.md`, `docs/build-log.md`

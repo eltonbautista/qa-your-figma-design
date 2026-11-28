@@ -25,7 +25,7 @@ test('answer key: all 7 bugs found, 0 false positives', async () => {
     figma,
     ignore: MAINIT_IGNORE,
     outDir,
-    explain: async (f) => explainWithTemplates(f),
+    explain: async (f, t) => explainWithTemplates(f, t),
   });
 
   expect(missingBugs(result.findings), 'missing bugs').toEqual([]);

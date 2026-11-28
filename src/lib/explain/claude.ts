@@ -105,7 +105,7 @@ function apply(f: Finding, byId: Map<string, Item>): Finding {
 }
 
 export async function explainFindings(findings: Finding[], tokens: Token[], client?: AnthropicLike): Promise<Explained> {
-  const fallback = explainWithTemplates(findings);
+  const fallback = explainWithTemplates(findings, tokens);
   if (findings.length === 0) return fallback;
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) return fallback;
