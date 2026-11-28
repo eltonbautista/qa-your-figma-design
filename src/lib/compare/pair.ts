@@ -18,6 +18,8 @@ export function normalizeText(s: string): string {
 /** How many page ancestors above the lowest common ancestor a container may pair to. */
 const MAX_ANCESTOR_HOPS = 3;
 
+const DOCUMENT_TAGS = new Set(['html', 'body']);
+
 /** Page ancestors of `id`, nearest first, starting with `id` itself. */
 function chain(id: string, byId: Map<string, PageElement>): string[] {
   const out: string[] = [];
@@ -92,8 +94,12 @@ export function pairElements(
     const unique = [...new Set(childPages)];
     const lca =
       unique.length === 1 ? (pageById.get(unique[0])?.parentId ?? null) : lowestCommonAncestor(unique, pageById);
-    const candidates = lca === null ? [] : chain(lca, pageById).slice(0, MAX_ANCESTOR_HOPS + 1);
+    let candidates = lca === null ? [] : chain(lca, pageById).slice(0, MAX_ANCESTOR_HOPS + 1);
     if (unique.length === 1) candidates.push(unique[0]);
+    // <body> and <html> are sized by the viewport, which is set to the frame size, so they match a
+    // root frame by construction. Use them only when nothing else is available.
+    const inDocument = candidates.filter((id) => !DOCUMENT_TAGS.has(pageById.get(id)!.tag));
+    if (inDocument.length > 0) candidates = inDocument;
     let best: string | null = null;
     let bestDist = Infinity;
     for (const id of candidates) {

@@ -83,3 +83,35 @@ describe('pairElements (Mainit Pa fixture)', () => {
     expect(unpaired).toEqual({ design: designCount, page: pageCount });
   });
 });
+
+describe('pairElements: document elements', () => {
+  // body is sized by the viewport, which the tool sets to the frame size, so it "matches" any root frame.
+  const font = { family: 'x', size: 16, weight: 400, lineHeight: 24, letterSpacing: 0 };
+  const clear = { r: 0, g: 0, b: 0, a: 0 };
+  const el = (id: string, tag: string, parentId: string | null, childIds: string[], box: PageElement['box'], text?: string): PageElement => ({
+    id, selector: id, tag, parentId, childIds, box, font, color: clear, background: clear, radius: 0, truncated: false, ...(text ? { text } : {}),
+  });
+  const pageEls: PageElement[] = [
+    el('html', 'html', null, ['body'], { x: 0, y: 0, w: 480, h: 484 }),
+    el('body', 'body', 'html', ['wrap'], { x: 0, y: 0, w: 480, h: 484 }),
+    el('wrap', 'div', 'body', ['card'], { x: 0, y: 0, w: 480, h: 472 }), // content 12px shorter than the frame
+    el('card', 'section', 'wrap', ['t'], { x: 40, y: 40, w: 400, h: 392 }),
+    el('t', 'p', 'card', [], { x: 72, y: 72, w: 90, h: 16 }, 'Hello'),
+  ];
+  const designEls = normalizeFigma({ nodes: { '1:1': { document: {
+    id: '1:1', name: 'Root', type: 'FRAME', absoluteBoundingBox: { x: 0, y: 0, width: 480, height: 484 }, fills: [],
+    layoutMode: 'VERTICAL', paddingLeft: 40, paddingTop: 40, children: [{
+      id: '1:2', name: 'Card', type: 'FRAME', absoluteBoundingBox: { x: 40, y: 40, width: 400, height: 404 }, fills: [],
+      layoutMode: 'VERTICAL', paddingLeft: 32, paddingTop: 32, layoutSizingHorizontal: 'FILL', layoutSizingVertical: 'HUG', children: [{
+        id: '1:3', name: 'Hello', type: 'TEXT', characters: 'Hello', absoluteBoundingBox: { x: 72, y: 72, width: 90, height: 16 }, fills: [],
+        style: { fontFamily: 'x', fontSize: 16, fontWeight: 400, lineHeightPx: 24, textAutoResize: 'WIDTH_AND_HEIGHT' },
+      }],
+    }],
+  } } } }, '1:1', []).elements;
+
+  it('the root frame pairs to the page wrapper, not body, when a real element is available', () => {
+    const { pairs: p } = pairElements(designEls, pageEls);
+    expect(p.get('1:2')).toBe('card');
+    expect(p.get('1:1')).toBe('wrap');
+  });
+});

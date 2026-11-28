@@ -1,0 +1,10 @@
+{
+  "$comment": "Answer key for the practice pricing card. Here the Figma frame is correct and the mistakes are planted in the page (src/app/demo/pricing-card/page.module.css). figma-nodes.json was exported through the Figma MCP plugin API in the REST /nodes shape on 2026-11-28, while the REST API was rate-limited. Re-record it with scripts/record-figma.ts once the limit clears.",
+  "figma": { "fileKey": "EwUt6aOlPH32JWYOH5Xr6Z", "nodeId": "5:65", "frameName": "Practice / Pricing card", "width": 480, "height": 484 },
+  "bugs": [
+    { "id": 1, "category": "color", "nodeId": "5:75", "layerPath": "Practice / Pricing card › Card › Button/Subscribe", "property": "fill", "figma": "#5A2A86", "page": "#6B3A99", "token": "Ube/700" },
+    { "id": 2, "category": "spacing", "nodeId": "5:66", "layerPath": "Practice / Pricing card › Card", "property": "gap", "figma": 16, "page": 12 },
+    { "id": 3, "category": "typography", "nodeId": "5:69", "layerPath": "Practice / Pricing card › Card › Price", "property": "fontWeight", "figma": 600, "page": 700 },
+    { "id": 4, "category": "radius", "nodeId": "5:75", "layerPath": "Practice / Pricing card › Card › Button/Subscribe", "property": "cornerRadius", "figma": 12, "page": 8 }
+  ]
+}

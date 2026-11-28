@@ -267,3 +267,23 @@ The case study (`docs/case-study.md`) was written from this log.
 - *How do you keep templates from claiming too much?* — They only state measured facts. The one hint they give (the 4px scale) is worded as "more likely", and only appears when exactly one of the two values fits the scale.
 
 **Files changed:** `src/lib/explain/templates.ts`, `src/lib/explain/claude.ts`, `tests/unit/explain.test.ts`, `tests/e2e/answer-key.spec.ts`, `public/examples/mainit-pa-fixture/result.json`, `DECISIONS.md`, `docs/build-log.md`
+
+## Task 13 — Practice example: pricing card (follow-up)
+
+**What was built:** A second, smaller example for rehearsing the tool. The Figma frame **Practice / Pricing card** (node `5:65`) sits next to the Mainit Pa! frame and uses the file's existing styles. It was built through the Figma MCP. Unlike Mainit Pa!, the design is correct here and four mistakes are planted in the page at `/demo/pricing-card`: a hard-coded button colour, a 12px gap instead of 16px, bold instead of semibold on the price, and an 8px radius instead of 12px. A new answer-key test checks 4/4 found with 0 false positives. `docs/practice.md` walks through the run step by step.
+
+**Key decisions:**
+- **Bugs in the page, not in Figma.** That's the common real case: the design is the spec and the code drifted. It also exercises the tool in the opposite direction from Mainit Pa!.
+- **Clean first, then plant.** The page was built to match the frame and the tool reported 0 differences before any bug was added. So every later finding comes from a planted bug, not from a mismatched build.
+- **Fixture exported through the plugin API.** The REST API was still rate-limited (429, about 4 days left). The MCP can't use the `JSON_REST_V1` export, so a small script serialised exactly the fields the normaliser reads into the REST `/nodes` shape. Style IDs use the style keys. The README and the fixture say how to re-record it with the real API.
+- **A real bug found along the way.** The root frame paired with `<body>` instead of the page wrapper, which caused a false "background colour" finding. Fix: `<body>` and `<html>` are only used as a last resort (DECISIONS.md #11).
+
+**Concepts to know:**
+- *Why `<body>` matched:* the tool sets the browser viewport to the frame's size, and `body` is styled to fill the viewport. So its box matches the root frame by construction, whatever the design says. A closer box isn't always the better pair when one side was sized to fit.
+- *Second datasets catch overfitting:* the Mainit Pa! page happened to be exactly as tall as its frame, so this case never came up. A small second example with different proportions found it straight away.
+
+**Interview check:**
+- *How do you know your tool isn't tuned to one demo?* — I added a second design with a different shape and with the bugs on the opposite side. It found one real pairing bug, which I fixed with a general rule and a unit test. Both answer keys now pass.
+- *What if the design changes?* — Re-record the fixture (`scripts/record-figma.ts`) and rerun the answer-key tests. The tests read the recorded data, so they're offline and repeatable.
+
+**Files changed:** `src/app/demo/pricing-card/{page.tsx,page.module.css}`, `src/lib/compare/pair.ts`, `fixtures/pricing-card/{BUGS.md,expected.json,figma-nodes.json,figma-frame.png}`, `tests/e2e/practice-key.spec.ts`, `tests/unit/pair.test.ts`, `docs/practice.md`, `README.md`, `DECISIONS.md`, `docs/build-log.md`

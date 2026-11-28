@@ -1,0 +1,114 @@
+/*
+ * Practice pricing card. Every value comes from Figma frame 5:65 (fixtures/pricing-card/figma-nodes.json).
+ * Built for a 480px viewport, the width of the Figma frame.
+ * Four mistakes are planted on purpose (marked "planted bug"); fixtures/pricing-card/BUGS.md lists them.
+ */
+.page {
+  --cream-50: #fbf4e6;
+  --ink-900: #231a14;
+  --ink-600: #6b5a4b;
+  --crust-600: #9c4e1e;
+  --ube-700: #5a2a86;
+  --white: #ffffff;
+  --font-display: var(--font-fraunces), serif;
+  --font-body: var(--font-bricolage), sans-serif;
+
+  width: 480px;
+  margin: 0 auto;
+  padding: 40px;
+  background: var(--cream-50);
+  color: var(--ink-900);
+  font-family: var(--font-body);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px; /* planted bug 2: design gap is 16px */
+  padding: 32px;
+  border-radius: 20px;
+  background: var(--white);
+}
+
+.label,
+.name,
+.price,
+.description,
+.features,
+.feature {
+  margin: 0;
+}
+
+/* Label/SM */
+.label {
+  color: var(--crust-600);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.04px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Heading/H3 */
+.name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* Price/LG */
+.price {
+  color: var(--ube-700);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700; /* planted bug 3: Price/LG is 600 */
+  line-height: 28px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* Body/MD, stretched to the card's width (FILL in Figma) */
+.description {
+  align-self: stretch;
+  color: var(--ink-600);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+/* Button/MD on Ube/700 */
+.button {
+  padding: 16px 32px;
+  border: 0;
+  border-radius: 8px; /* planted bug 4: design radius is 12px */
+  background-color: #6b3a99; /* planted bug 1: hard-coded Ube/600 instead of var(--ube-700) */
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0;
+  cursor: pointer;
+}

@@ -21,6 +21,8 @@ The repo includes a small demo site, "Mainit Pa!", at `/demo/mainit-pa`. It is t
 
 Result on the recorded fixture: **7 of 7 planted bugs found, 0 false positives.** One of them (a fixed-width text box) produces two findings on the same layer, and one extra width finding on a step card is a real difference that is not in the answer key. Both are explained in [DECISIONS.md](DECISIONS.md) and neither counts as a false positive.
 
+A second, smaller example for practice, a pricing card whose mistakes are in the page rather than in Figma, is described in [docs/practice.md](docs/practice.md). Its own answer-key test finds 4 of 4 with 0 false positives.
+
 The answer-key test checks this on every run. It runs the pipeline on the recorded Figma fixture, requires every bug node to have a top-level finding of the expected category, and fails on any top-level finding outside the bug nodes:
 
 ```
