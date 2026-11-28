@@ -20,7 +20,7 @@
 - Demo frame: file `EwUt6aOlPH32JWYOH5Xr6Z`, node `1:198` (`Desktop / 1440`, 1440×2570).
 - Ignore list for the demo (pixel diff only): layer names `Hero Illustration`, `Art/*`, `Banig Divider`, `Sun Mark`.
 - Tolerances: colour exact RGB; font size, weight and family exact; line height and letter spacing ±0.5; gap and padding ±0.5px; position ±1px; size ±1px (fixed-size layers only); radius exact.
-- Answer-key pass bar: all 7 `expected.json` bugs found (matching figma node id + category), and ≤ 2 top-level false positives.
+- Answer-key pass bar (owner's Done condition): all 7 `expected.json` bugs found as **top-level** findings (matching figma node id + category), and **0** top-level false positives. A false positive is a top-level finding whose `figmaNodeId` is neither a bug node nor an `unlisted` node (`1:611`). Extra findings on a bug node are part of that bug.
 - Budget is 12–20h. Hours per task are given as a guide.
 
 ## Review Focus
@@ -106,7 +106,7 @@ export interface QaResult {
 ```
 - Produces: `parseFigmaUrl(url: string): { fileKey: string; nodeId: string }` (throws `Error` with a message naming what's missing)
 
-- [ ] **Step 1: Scaffold.** Run create-next-app in the repo root, keeping the existing `CLAUDE.md`, `docs/` and `fixtures/`. Add vitest, @playwright/test, tsx and dotenv. Run `npx playwright install chromium`. Add scripts: `test` (vitest run), `e2e` (playwright test), `qa` (tsx scripts/qa.ts). Playwright config: `testDir: tests/e2e`, webServer `npm run build && npm run start -- -p 3100`, `baseURL http://localhost:3100`, `reuseExistingServer: true`.
+- [ ] **Step 1: Scaffold.** create-next-app refuses non-empty directories, so scaffold in a temp dir and move the files into the repo root. Keep the existing `CLAUDE.md`, `PLAN.md`, `DECISIONS.md`, `docs/`, `fixtures/` and `.env.example`, and merge into the existing `.gitignore` (it already has `.env*.local`, `node_modules`). Also add `.superpowers/`. Add vitest, @playwright/test, tsx and dotenv. Run `npx playwright install chromium`. Add scripts: `test` (vitest run), `e2e` (playwright test), `qa` (tsx scripts/qa.ts). Playwright config: `testDir: tests/e2e`, webServer `npm run build && npm run start -- -p 3100`, `baseURL http://localhost:3100`, `reuseExistingServer: true`.
 - [ ] **Step 2: Write the failing tests** in `tests/unit/url.test.ts`:
   - `parses node-id with dash`: `…/design/EwUt6aOlPH32JWYOH5Xr6Z/Untitled?node-id=1-198&t=x` gives `{fileKey:'EwUt6aOlPH32JWYOH5Xr6Z', nodeId:'1:198'}`
   - `parses url-encoded colon`: `node-id=1%3A198` gives `nodeId '1:198'`
@@ -116,7 +116,7 @@ export interface QaResult {
 - [ ] **Step 3: Run** `npm test -- url` and expect FAIL (module not found).
 - [ ] **Step 4: Implement** `parseFigmaUrl` in `src/lib/figma/url.ts` using `new URL()`. Accept both `/design/` and `/file/` paths.
 - [ ] **Step 5: Run** `npm test -- url` and expect 5 passed. Also `npm run build` succeeds.
-- [ ] **Step 6: Ask the owner** to create `.env.local` with `FIGMA_TOKEN` and `ANTHROPIC_API_KEY`. Don't read or print it.
+- [ ] **Step 6: Check `.env.local` exists** (it does, created by the owner). Never read, print or commit it. Add `QA_ALLOW_RUNS=` to `.env.example`.
 - [ ] **Step 7: Log and commit** following `CLAUDE.md` (`feat: scaffold app, shared types, figma url parsing`).
 
 ### Task 2: Figma client, recorded fixture, normalisation (~2h)
@@ -170,7 +170,7 @@ export interface QaResult {
   - `step badges at 32,32` relative to their card, in all three steps, and the three step cards have equal widths (±0.5)
   - `legal text is Ink/600`: `rgb(107, 90, 75)`
   - `nav link not truncated`: "Delivery areas" has `scrollWidth <= clientWidth`
-  - `fonts loaded`: `document.fonts.check('600 22px Fraunces')` and `check('16px "Bricolage Grotesque"')` are both true
+  - `fonts loaded`: `document.fonts.status === 'loaded'`, and among the loaded `FontFace`s (`[...document.fonts].filter(f => f.status === 'loaded')`) there's a family containing `Fraunces` and one containing `Bricolage`. Don't use `document.fonts.check('… Fraunces')`, because `next/font` renames families.
 - [ ] **Step 3: Run** `npm run e2e -- demo-page` and expect FAIL (404).
 - [ ] **Step 4: Build the page** from the Figma values (the `get_design_context` output and the normalised fixture), applying BUGS.md's **Expected** column for the 7 bug sites and making step 3 identical to steps 1–2. Load the fonts with `next/font/google` (`Fraunces` with axes `SOFT`, `WONK`; `Bricolage_Grotesque` with `opsz`, `wdth`), and put colour and text tokens as CSS custom properties. Use semantic HTML (nav, header, section, article, footer).
 - [ ] **Step 5: Run** `npm run e2e -- demo-page` and expect PASS. Then compare it visually against `fixtures/mainit-pa/figma-frame.png` by eye, at the same size.
@@ -240,21 +240,21 @@ export interface QaResult {
 - [ ] **Step 2: Write the failing rule tests** using the real fixtures (normalised Figma + `page-elements.json` + `pairElements`), then `suppressKnockOn`:
   - `finds all 7`: for each bug in `expected.json`, a top-level finding with that `figmaNodeId` and a category in its map — `{1:'color',2:'spacing',3:'typography',4:'radius',5:'position',6:'color',7:'text'}`
   - `bug values`: #1 design `'#5B2A87'` page `'#5A2A86'` token `'Ube/700'`; #2 design `23` page `24`; #3 has two typography findings, `fontSize 21→22` and `fontWeight 700→600`; #4 `12→20`; #5 `'34,35'→'32,32'`; #6 note matches `/1\.8:1/` and `/6\.0:1/`; #7 design `'truncated'` page `'full'`
-  - `few false positives`: top-level findings whose `figmaNodeId` isn't a bug node and not `1:611` number ≤ 2
+  - `no false positives`: zero top-level findings whose `figmaNodeId` isn't a bug node or `1:611`
   - `step 3 width reported`: a `size` finding on `1:611` (368 vs ≈410.7), and the findings on its text children `1:614`/`1:615`, if any, sit in its `related`
   - `no position findings in space-between rows`: no `position` finding on `1:203` (nav Links)
 - [ ] **Step 3: Run** `npm test -- color rules` and expect FAIL.
 - [ ] **Step 4: Implement the rules** (tolerances from Global Constraints) for each paired design element that isn't ignored:
   - **color:** text → `color` vs page `color`; non-text with a fill → `fill` vs page `background`; stroke vs `border`. Skip if the design alpha is 0. For text, add a `note` with both contrast ratios against the nearest ancestor background on each side.
   - **typography:** size, weight, family, lineHeight, letterSpacing; one finding per property.
-  - **spacing:** for auto-layout parents with `!spaceBetween` and ≥ 2 paired children, gap = measured distance between consecutive children's boxes on the main axis. Report once per parent, using the first gap that differs. Padding = the first child's offset from the parent box when alignment is start.
+  - **spacing:** for auto-layout parents with `!spaceBetween` and ≥ 2 paired children, gap = measured distance between consecutive children's boxes on the main axis. Report once per parent, using the first gap that differs. Padding = the first child's offset from the parent box, only when `!spaceBetween`.
   - **position:** only for children of design frames with no `layout`. Offset = child box minus parent box. Report `'x,y'` strings.
   - **size:** only when `fixedWidth`/`fixedHeight`.
   - **radius:** exact.
   - **text:** `truncated` differs, or the normalised text differs.
   - Finding `id` = `${figmaNodeId}:${category}:${property}`.
-- [ ] **Step 5: Implement `suppressKnockOn`.** For each finding, if any ancestor design element has a finding, move it into the `related` of the nearest such ancestor finding.
-- [ ] **Step 6: Run** `npm test` and expect everything to pass. If false positives are over 2, either fix the demo page (if it's a real fidelity gap) or fix the rule. Never loosen a tolerance below what the bugs need.
+- [ ] **Step 5: Implement `suppressKnockOn`.** For each `size` finding, if any ancestor design element has a finding, move it into the `related` of the nearest such ancestor finding. Other categories stay top-level, because position is measured relative to the parent and isn't a knock-on of the parent's size. Bug #5 (`1:612` position, inside `1:611` which has a size finding) must stay top-level. Add a test: `bug5 stays top-level`.
+- [ ] **Step 6: Run** `npm test` and expect everything to pass. If there are any false positives, either fix the demo page (if it's a real fidelity gap) or fix the rule. Never loosen a tolerance below what the bugs need.
 - [ ] **Step 7: Log and commit** (`feat: comparison rules, contrast, knock-on suppression`).
 
 ### Task 7: Pixel diff, pipeline, CLI, answer-key test (~2h)
@@ -264,7 +264,8 @@ export interface QaResult {
 - Test: `tests/unit/diff.test.ts`, `tests/e2e/answer-key.spec.ts`
 
 **Interfaces:**
-- Consumes: everything above. `explainFindings` from Task 8 is injected, defaulting to the template fallback until Task 8 lands.
+- Consumes: everything above.
+- Also creates `src/lib/explain/templates.ts` with `explainWithTemplates(findings: Finding[]): { findings: Finding[]; summary: string; explainedBy: 'template' }` (one short title and explanation per category, containing both values), used as `runQa`'s default `explain`. Task 8 adds the Claude path and makes `explainFindings` the default.
 - Produces:
   - `fitToSize(png: Buffer, width: number, height: number): Buffer` (crops, or pads with white)
   - `pixelDiff(a: Buffer, b: Buffer): { diff: Buffer; mismatchedPixels: number }` (pixelmatch, threshold 0.1)
@@ -273,7 +274,7 @@ export interface QaResult {
   - CLI: `npm run qa -- --figma <url> --page <url> --slug <slug> [--ignore "A,B"] [--fixture <dir>]`
 
 - [ ] **Step 1: Write the failing diff tests:** a 10×20 PNG fitted to 10×10 → 10×10; a 10×5 PNG fitted to 10×10 → 10×10 with white bottom rows; identical images → `mismatchedPixels 0`.
-- [ ] **Step 2: Write the failing answer-key e2e test.** Run `runQa` with `figma` loaded from `fixtures/mainit-pa/` (no network), `pageUrl http://localhost:3100/demo/mainit-pa`, `ignore MAINIT_IGNORE`, `outDir` a temp dir, and `explain` the template fallback. Assert: the 7 bugs are found (same matching as Task 6), ≤ 2 false positives, all four output files exist, and all three PNGs are 1440×2570.
+- [ ] **Step 2: Write the failing answer-key e2e test.** Run `runQa` with `figma` loaded from `fixtures/mainit-pa/` (no network), `pageUrl http://localhost:3100/demo/mainit-pa`, `ignore MAINIT_IGNORE`, `outDir` a temp dir, and `explain` the template fallback. Assert: the 7 bugs are found (same matching as Task 6), 0 false positives, all four output files exist, and all three PNGs are 1440×2570.
 - [ ] **Step 3: Run** `npm test -- diff` and `npm run e2e -- answer-key`, and expect FAIL.
 - [ ] **Step 4: Implement** `diff.ts`, `runQa` (`parseFigmaUrl` → normalise → capture → fit → pair → compare → suppress → diff → explain → write) and the CLI. `--fixture` loads the `figma-nodes.json` and `figma-frame.png` files.
 - [ ] **Step 5: Run** both again and expect PASS.
@@ -282,7 +283,8 @@ export interface QaResult {
 ### Task 8: Explanations: Claude plus template fallback (~1.5h)
 
 **Files:**
-- Create: `src/lib/explain/claude.ts`, `src/lib/explain/templates.ts`
+- Create: `src/lib/explain/claude.ts`
+- Modify: `src/lib/explain/templates.ts` (from Task 7), `src/lib/pipeline.ts` (default explain → `explainFindings`)
 - Test: `tests/unit/explain.test.ts`
 
 **Interfaces:**
