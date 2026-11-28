@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { capturePage } from '@/lib/page/capture';
 
@@ -28,6 +29,11 @@ test('capture mainit-pa', async () => {
   // invisible skipped
   expect(elements.filter((e) => e.box.w === 0 || e.box.h === 0)).toHaveLength(0);
 
-  const out = path.join(process.cwd(), 'fixtures/mainit-pa/page-elements.json');
+  // Re-record the committed fixture only on request (RECORD_FIXTURES=1); otherwise write to a temp dir.
+  const record = process.env.RECORD_FIXTURES === '1';
+  const dir = record ? path.join(process.cwd(), 'fixtures/mainit-pa') : fs.mkdtempSync(path.join(os.tmpdir(), 'qa-capture-'));
+  const out = path.join(dir, 'page-elements.json');
   fs.writeFileSync(out, JSON.stringify(elements, null, 2) + '\n');
+  expect(JSON.parse(fs.readFileSync(out, 'utf8'))).toHaveLength(elements.length);
+  if (!record) fs.rmSync(dir, { recursive: true, force: true });
 });
