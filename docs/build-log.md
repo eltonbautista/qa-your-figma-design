@@ -128,3 +128,24 @@ One entry per completed plan task. See `CLAUDE.md` for the entry format.
 - *Why doesn't the tool say which side is wrong?* — It can't know. Sometimes the design is wrong (all 7 bugs here) and sometimes the code is. It reports neutrally and uses tokens as a hint: "the page matches Ube/700, the design is one shade off".
 
 **Files changed:** `src/lib/compare/color.ts`, `src/lib/compare/rules.ts`, `src/lib/compare/suppress.ts`, `src/lib/figma/normalize.ts`, `tests/unit/color.test.ts`, `tests/unit/rules.test.ts`, `tests/unit/normalize.test.ts`, `DECISIONS.md`, `docs/build-log.md`
+
+## Task 7 — Pixel diff, pipeline, CLI, answer-key test
+
+**What was built:** One function, `runQa`, now runs the whole tool. It parses the Figma link, normalises the design, captures the page, pairs, compares, suppresses knock-ons, makes a pixel-diff heatmap, writes plain-language explanations (templates for now) and saves `result.json` plus three same-size PNGs. A CLI (`npm run qa`) wraps it, and `--fixture` runs it on recorded Figma data with no token. The answer-key browser test runs the real pipeline against the served demo page and prints **"answer key: found 7/7, FP 0"**, which is the project's Done condition, checked end to end.
+
+**Key decisions:**
+- **One pipeline function, injectable parts.** Figma data and the explainer can be passed in, so tests use recorded data and templates (offline, deterministic, free), while real runs fetch live data and call Claude. That's dependency injection without a framework.
+- **Fit the page screenshot to the frame size** by cropping, or padding with white, before diffing. Pixel diff needs identical dimensions, and a page is rarely exactly the frame's height.
+- **One shared answer-key helper** used by both the unit test and the end-to-end test, so "found" and "false positive" mean the same thing everywhere.
+- **Validate the slug before any file I/O** (`^[a-z0-9-]{1,40}$`), so a name can't escape the output folder.
+
+**Concepts to know:**
+- *pixelmatch:* compares two same-size RGBA buffers pixel by pixel, with an anti-aliasing-aware threshold, and paints differences into a third image (the heatmap). Good for "where" something differs, not "what".
+- *Pixel diff vs structured diff:* the pixel diff covers everything visually, including illustrations, but can't say "gap is 23 vs 24". The structured comparison can. The tool uses both.
+- *End-to-end acceptance test:* a test that runs the real system against a known scenario and checks the business outcome (7 found, 0 false), not internal details.
+
+**Interview check:**
+- *How do you know it works and isn't just passing its own tests?* — The acceptance test runs the whole pipeline against a real rendered page in Chromium, using real recorded Figma data, and checks it against an answer key written before the tool existed. A reviewer also checked that the matcher needs both node ID and category, and that only top-level findings count.
+- *Why both a pixel diff and value comparison?* — Pixels show where something looks different, including art the rules skip. Values explain what differs, with exact numbers. Together they give a heatmap for the eye and a precise list for the developer.
+
+**Files changed:** `src/lib/diff.ts`, `src/lib/pipeline.ts`, `src/lib/explain/templates.ts`, `scripts/qa.ts`, `tests/unit/diff.test.ts`, `tests/e2e/answer-key.spec.ts`, `tests/helpers/answer-key.ts`, `tests/unit/rules.test.ts`, `package.json`, `package-lock.json`, `docs/build-log.md`

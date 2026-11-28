@@ -6,24 +6,16 @@ import { pairElements } from '@/lib/compare/pair';
 import { compareElements } from '@/lib/compare/rules';
 import { suppressKnockOn } from '@/lib/compare/suppress';
 import type { Category, Finding, PageElement } from '@/lib/types';
+import { expected, findingsOnBug, falsePositives } from '../helpers/answer-key';
 
 const fx = (f: string) => JSON.parse(fs.readFileSync(path.join(__dirname, '../../fixtures/mainit-pa', f), 'utf8'));
 const { elements: design, tokens } = normalizeFigma(fx('figma-nodes.json'), '1:198', MAINIT_IGNORE);
 const page: PageElement[] = fx('page-elements.json');
-const expected = fx('expected.json') as {
-  bugs: { id: number; nodeId: string }[];
-  unlisted: { nodeId: string }[];
-};
 const { pairs } = pairElements(design, page);
 const raw = compareElements(design, page, pairs, tokens);
 const top = suppressKnockOn(raw, design);
 
-const CATEGORY: Record<number, Category> = {
-  1: 'color', 2: 'spacing', 3: 'typography', 4: 'radius', 5: 'position', 6: 'color', 7: 'text',
-};
-const bugNode = (n: number) => expected.bugs.find((b) => b.id === n)!.nodeId;
-const onBug = (n: number): Finding[] =>
-  top.filter((f) => f.figmaNodeId === bugNode(n) && f.category === CATEGORY[n]);
+const onBug = (n: number): Finding[] => findingsOnBug(top, n);
 const one = (n: number): Finding => {
   const fs = onBug(n);
   expect(fs.length, `bug ${n}`).toBeGreaterThan(0);
@@ -81,8 +73,7 @@ describe('Mainit Pa answer key', () => {
   });
 
   it('no false positives', () => {
-    const allowed = new Set([...expected.bugs.map((b) => b.nodeId), ...expected.unlisted.map((u) => u.nodeId)]);
-    const fps = top.filter((f) => !allowed.has(f.figmaNodeId)).map((f) => `${f.id} ${f.design} → ${f.page}`);
+    const fps = falsePositives(top);
     expect(fps).toEqual([]);
   });
 
