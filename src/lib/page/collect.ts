@@ -15,11 +15,40 @@ export function normalizeFamily(list: string): string {
  * so there is a single implementation.
  */
 export function collectElements(normalize: (list: string) => string): PageElement[] {
+  const transparent = { r: 0, g: 0, b: 0, a: 0 };
+  // Any other CSS colour (oklch(), lab(), color(srgb …), as Tailwind v4 emits) is normalised to
+  // sRGB by painting it on a 1×1 canvas and reading the pixel back.
+  let ctx: CanvasRenderingContext2D | null | undefined;
+  const cache = new Map<string, { r: number; g: number; b: number; a: number }>();
+  const viaCanvas = (s: string) => {
+    if (ctx === undefined) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1;
+      canvas.height = 1;
+      ctx = canvas.getContext('2d', { willReadFrequently: true });
+    }
+    if (!ctx || !CSS.supports('color', s)) return transparent;
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = s;
+    ctx.fillRect(0, 0, 1, 1);
+    const [r, g, b, a8] = ctx.getImageData(0, 0, 1, 1).data;
+    if (a8 === 0) return transparent;
+    return { r, g, b, a: Math.round((a8 / 255) * 100) / 100 };
+  };
   const parseColor = (s: string) => {
-    const m = s.match(/rgba?\(([^)]+)\)/);
-    if (!m) return { r: 0, g: 0, b: 0, a: 0 };
-    const p = m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat);
-    return { r: Math.round(p[0]), g: Math.round(p[1]), b: Math.round(p[2]), a: p.length > 3 ? p[3] : 1 };
+    const m = s.match(/^rgba?\(([^)]+)\)$/);
+    if (m) {
+      const p = m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat);
+      if (p.length >= 3 && p.every((n) => !Number.isNaN(n))) {
+        return { r: Math.round(p[0]), g: Math.round(p[1]), b: Math.round(p[2]), a: p.length > 3 ? p[3] : 1 };
+      }
+    }
+    let c = cache.get(s);
+    if (!c) {
+      c = viaCanvas(s);
+      cache.set(s, c);
+    }
+    return c;
   };
   const selectorOf = (el: Element) => {
     const parts: string[] = [];
