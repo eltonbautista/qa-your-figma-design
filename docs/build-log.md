@@ -1,3 +1,248 @@
 # Build log
 
 One entry per completed plan task. See `CLAUDE.md` for the entry format.
+
+## Task 1 — Scaffold, shared types, Figma URL parsing
+
+**What was built:** A Next.js 16 + TypeScript app (App Router, no Tailwind) with Vitest for unit tests and Playwright Test for browser tests. All the data shapes the tool passes around (design elements, page elements, findings, results) now live in one types file. A small function turns any Figma frame link into the file key and node ID the API needs.
+
+**Key decisions:**
+- **Types first.** The shared types were defined before any logic, so every later task codes against the same contract instead of inventing its own field names. The alternative, letting types emerge task by task, tends to drift once several agents work on separate pieces.
+- **Built-in URL parser.** The link parser uses the browser-standard `URL` class rather than a regex. It decodes `%3A` for free, and the domain check (`figma.com` or a subdomain) is easy to get right. A regex would have been shorter but more fragile.
+- **Two test runners.** Vitest handles fast logic tests and Playwright Test handles browser tests. Each does one job well.
+
+**Concepts to know:**
+- *Figma node ID:* every layer has an ID like `1:198`. In URLs the colon becomes a dash (`node-id=1-198`), so the parser converts it back.
+- *Branch URLs:* a Figma branch has its own key, `/design/<file>/branch/<branchKey>/…`, and the API needs the branch key, not the main file's.
+- *Test-driven development (TDD):* write the test, watch it fail for the expected reason, then write just enough code to pass. The failing run proves the test can catch the bug.
+
+**Interview check:**
+- *Why write the types before any code?* — They're the contract between pipeline stages: normalise → capture → pair → compare. Fixing them early means the stages can be built and tested separately, even by different people or agents.
+- *How do you stop someone passing a lookalike domain?* — Check `hostname === 'figma.com' || hostname.endsWith('.figma.com')` on the parsed URL. A substring check would accept `evilfigma.com`.
+
+**Files changed:** `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `vitest.config.ts`, `playwright.config.ts`, `.gitignore`, `.env.example`, `src/app/*` (scaffold), `src/lib/types.ts`, `src/lib/figma/url.ts`, `tests/unit/url.test.ts`, `AGENTS.md`, `docs/build-log.md`
+
+## Task 2 — Figma client, recorded fixture, normalisation
+
+**What was built:** A small Figma REST client fetches the frame's node tree and its rendered image. A one-off script saved the real Mainit Pa! node tree as a test fixture, reading the token from `.env.local` and never printing it. The normaliser turns Figma's deeply nested JSON into a flat list of elements, each with its position relative to the frame, colours, fonts, radius, sizing and auto-layout settings. It also gathers the file's colour and text styles as named "tokens".
+
+**Key decisions:**
+- **Record the API response once and test against the file**, instead of calling Figma in every test run or hand-writing fake data. The tests run offline with no token, and they check the real data: all 7 planted bug values were read back exactly.
+- **Flatten the tree into a list with parent and child IDs.** Later steps (pairing and comparison) need to look elements up by ID and walk to parents, which a flat list makes simple.
+- **Skip hidden layers and their children entirely, and mark illustration layers as ignored rather than dropping them.** Hidden art variants would otherwise create phantom mismatches. Illustrations stay in the list so the pixel diff can still cover them.
+- **Build tokens from what's actually used.** Each style name is linked to the value of a layer that uses it. That's how the tool later knows `#5A2A86` is `Ube/700` even though bug #1's button isn't linked to it.
+
+**Concepts to know:**
+- *absoluteBoundingBox:* Figma's on-canvas position of a layer. Subtracting the frame's box gives coordinates that line up with a page screenshot taken at the same size.
+- *Auto layout vs fixed/hug/fill sizing:* auto layout is Figma's flexbox. `FIXED` layers have a set size, `HUG` shrinks to fit the content, and `FILL` stretches. Only fixed sizes are worth comparing, because hug and fill depend on rendering.
+- *Paint opacity × colour alpha:* a Figma fill's visible alpha is the colour's own alpha times the paint's opacity.
+- *Fixture recording:* save a real external response once, commit it, and test against it. The tests become fast, deterministic and runnable without credentials.
+
+**Interview check:**
+- *Why not mock the Figma API with hand-written JSON?* — Hand-written mocks encode your assumptions about the API. A recorded response encodes the API's actual shape, including quirks like compound instance IDs (`I1:408;1:192`).
+- *How did you keep the token out of the repo?* — It lives only in a gitignored `.env.local`, loaded by dotenv inside the script. Nothing prints it, and a leak check confirmed the saved fixture doesn't contain it.
+
+**Files changed:** `src/lib/figma/client.ts`, `src/lib/figma/normalize.ts`, `scripts/record-figma.ts`, `fixtures/mainit-pa/figma-nodes.json`, `tests/unit/normalize.test.ts`, `docs/build-log.md`
+
+## Task 3 — Clean Mainit Pa! demo page
+
+**What was built:** A real web page at `/demo/mainit-pa` that rebuilds the Figma landing page the way it *should* have been designed. The 7 planted bugs are corrected (purple button on the Ube/700 token, 24px card gap, matching card titles, radius 20 on every card, aligned step badges, readable footer text, untruncated nav link), and everything else matches Figma exactly. The illustrations are exported from Figma as SVGs, and the fonts load through `next/font`. This page is the "live page" the QA tool compares against.
+
+**Key decisions:**
+- **Build the reference page myself instead of finding a site.** With a page I control, every difference the tool reports is either a planted bug or a fidelity gap I can explain. That's what makes "7 of 7, 0 false positives" meaningful.
+- **Fix bugs through shared markup, not one-off overrides.** All three cards and all three steps use the same component and class, so the clean page has no hidden asymmetries of its own.
+- **Design values as CSS custom properties** named after the Figma styles (`--ube-700`, `--ink-600`), so the CSS reads like the design system.
+- **Added the `opsz` font axis.** Without it, Fraunces rendered slightly wider than in Figma, the headline wrapped to 4 lines and everything below shifted 72px.
+
+**Concepts to know:**
+- *Knock-on differences:* fixing one bug moves other things. Equal-width steps make steps 1–2 narrower than in Figma (410.7 vs 432px), and a full-width nav link shifts its centred neighbours by about 11px. The comparison rules must not report those as separate defects: auto-layout children aren't position-checked, and stretch-to-fill widths aren't size-checked.
+- *Variable font axes:* fonts like Fraunces have adjustable axes (weight, optical size `opsz`, `SOFT`, `WONK`). Different axis settings change glyph widths, and with them line wrapping.
+- *next/font:* Next.js downloads Google Fonts at build time and self-hosts them, renaming the family (e.g. `__Fraunces_abc123`). The tool must normalise that name.
+
+**Interview check:**
+- *Why not test against a real production site?* — I wouldn't know the right answers. A controlled page with known, planted differences turns the demo into a measurable test: recall (did it find all 7?) and precision (did it flag anything else?).
+- *What did you learn from building the reference page?* — Fixing one defect shifts other measurements. That directly shaped the comparison rules: measure positions relative to the parent, and only compare sizes that the design fixes.
+
+**Files changed:** `src/app/demo/mainit-pa/page.tsx`, `page.module.css`, `fonts.ts`, `scripts/export-art.ts`, `public/demo/mainit-pa/*.svg`, `tests/e2e/demo-page.spec.ts`, `docs/build-log.md`
+
+## Task 4 — Page capture
+
+**What was built:** A `capturePage(url, viewport)` function opens the page in headless Chromium at the Figma frame's size and waits for the network and web fonts to settle. It then takes a full-page screenshot and collects every visible element: position, direct text, colours, border, corner radius and font settings. It also normalises the renamed `next/font` families back to their real names. For the demo it produced 90 elements, saved as a fixture for the pairing tests.
+
+**Key decisions:**
+- **Read computed styles in the browser, not CSS source.** `getComputedStyle` gives what the browser actually rendered, whatever the stylesheet or framework. That's the value to compare against Figma.
+- **Wait for `document.fonts.ready`.** Measuring before web fonts load would report fallback fonts and wrong text sizes as mismatches on every text.
+- **Direct text only.** An element's text is its own text nodes, not its children's. Otherwise a `<section>` would "contain" every heading inside it and pair with the wrong layer.
+- **Fixed after review:** when the CLI runs this code through `tsx`, the bundler wraps named functions in a `__name()` helper that doesn't exist in the browser, so `page.evaluate` would crash. A one-line shim injected with the code fixes it, and a unit test reproduces the failure.
+
+**Concepts to know:**
+- *page.evaluate:* Playwright serialises a function to text and runs it inside the page. That's why the function must be self-contained, and why bundler-added helpers can break it.
+- *Computed vs declared style:* the computed value is the final resolved value after the cascade, inheritance and units (e.g. `rgb(90, 42, 134)`, `22px`). Declared values can be `var(--x)` or `1.375rem`.
+- *Document-relative boxes:* `getBoundingClientRect()` is relative to the viewport. Adding the scroll offset gives coordinates that line up with a full-page screenshot.
+
+**Interview check:**
+- *Why did the capture work in tests but not from the CLI?* — Different transpilers. Playwright's test runner uses Babel, while the CLI uses tsx/esbuild with `keepNames`, which injects `__name()` calls. The serialised function referenced a helper that only exists in Node. A shim plus a VM-based regression test fixed it.
+- *How do you avoid flaky measurements?* — Fixed viewport and device scale factor, wait for network idle *and* fonts, and read computed styles rather than guessing from CSS.
+
+**Files changed:** `src/lib/page/capture.ts`, `src/lib/page/collect.ts`, `tests/e2e/capture.spec.ts`, `tests/unit/collect.test.ts`, `tests/unit/capture-source.test.ts`, `fixtures/mainit-pa/page-elements.json`, `docs/build-log.md`
+
+## Task 5 — Pairing design layers with page elements
+
+**What was built:** `pairElements` decides which page element renders each Figma layer. That's the step that makes value-by-value comparison possible. Text layers pair first, by matching text. Repeated labels ("Add" ×3, "Start my suki plan" ×2) go to the closest box, and a truncated design label ("Delivery a…") still matches its full page text. Containers (cards, rows, buttons) then pair bottom-up through the page elements their children landed on. On the demo, every non-ignored text layer and all 8 bug sites pair correctly.
+
+**Key decisions:**
+- **Anchor on text, then build upward.** Text is the most reliable shared signal between a design and a page. Class names and DOM structure differ from Figma's layer tree, but the words are the same. Containers are then found as the lowest common ancestor of their children's page elements, picking the candidate whose box is closest to the design box.
+- **Global greedy by distance** instead of first-match. All (design, page) candidate pairs are sorted by box distance and the closest is taken first, so a repeated label can't steal a nearer match. An optimal assignment (the Hungarian algorithm) would be more rigorous, but greedy is simpler and enough here.
+- **A container may share its only child's element.** On the page, a button's label *is* the button element, while Figma has a button frame with a text layer inside. Allowing the share keeps both the fill and the text comparable.
+- **Unpaired elements are counted, not reported.** A dot, a 1px divider and the art wrappers have no text to anchor on. Skipping them avoids guesses that would become false positives.
+
+**Concepts to know:**
+- *Lowest common ancestor (LCA):* the deepest DOM element containing all the given elements. It's the natural page counterpart for a design group whose children were already found.
+- *Box distance:* the sum of the absolute differences of x, y, width and height. It's a cheap, explainable similarity score for "which of these candidates is the same thing?"
+- *Greedy vs optimal assignment:* greedy takes the best remaining pair each time and can be beaten in contrived cases. The Hungarian algorithm guarantees the minimum total cost at O(n³).
+
+**Interview check:**
+- *What's the hardest part of comparing a design to a page?* — Knowing which element is which. Layer trees and DOM trees don't line up, so I pair on text first and derive containers from their children, using geometry only as a tie-breaker.
+- *How do you handle the same label appearing several times?* — Every candidate gets a box distance, and pairs are assigned globally from the smallest distance up. Each copy lands on its nearest element, and each page element is used once.
+
+**Files changed:** `src/lib/compare/pair.ts`, `tests/unit/pair.test.ts`, `docs/build-log.md`
+
+## Task 6 — Comparison rules, contrast, tokens, knock-on suppression
+
+**What was built:** For every paired element, the tool now checks colour, typography, spacing (gap and padding), position, size, corner radius and text. Each difference becomes a neutral finding, "design: X, page: Y". Colour findings name the nearest design token (e.g. `#5B2A87` is one step off `Ube/700`), and text colour findings include WCAG contrast on both sides ("1.8:1 in design, 6.0:1 on page"). A suppression pass folds knock-on size differences under the finding that caused them. On the real fixtures the result is **all 7 planted bugs as top-level findings and 0 false positives** (10 top-level findings in total: the 7 bugs, an extra width finding on bug #7's node, and the unlisted step-3 width).
+
+**Key decisions:**
+- **Measure geometry, not CSS.** Gap and padding are computed from the children's boxes on both sides, so they compare correctly whether the page uses flex `gap`, margins or grid.
+- **Each check only where it's meaningful.** Size is compared only for layers Figma marks fixed. Position only for children of frames without auto layout. Gap only for packed (not space-between) rows. Each rule exists to stop one specific false positive, such as text that sizes itself, or nav links that a centred row moves around.
+- **Exact colour and font matching.** Bug #1 differs by 1 per RGB channel, so any colour tolerance would miss it. Tolerances only loosen where rendering really varies: ±0.5 on line height and letter spacing, ±1px on position and size.
+- **Fold only size findings.** Folding every category under a parent finding would have hidden bug #5 (a misaligned badge) under the step-3 width finding.
+- **A "hand-sized FILL" heuristic.** Figma shares space equally between "fill" siblings, so a fill child with a different width was overridden by hand and is treated as fixed. That's how the step-3 width is caught. The reviewer noted it doesn't yet account for min/max widths or wrapping rows.
+
+**Concepts to know:**
+- *Precision vs recall:* recall is "did we find all the real bugs?" (7/7) and precision is "is everything we report real?" (0 false positives). Tightening one usually costs the other. Here, each rule's scope is what lets both hold.
+- *WCAG contrast ratio:* linearise sRGB, compute relative luminance `0.2126R + 0.7152G + 0.0722B`, then `(L_light + 0.05) / (L_dark + 0.05)`. AA needs 4.5:1 for body text.
+- *Knock-on suppression:* one root cause (step 3 narrower) produces several symptoms (its text boxes narrower). Grouping them under the root keeps the report readable and the false-positive count honest.
+
+**Interview check:**
+- *How did you get zero false positives without overfitting to the demo?* — No rule names a Mainit layer or node ID (the reviewer grepped for it). Every rule is scoped by layout semantics (fixed vs hug vs fill, auto layout vs absolute, packed vs space-between), and each exists because it prevents a whole class of false positives, not one instance.
+- *Why doesn't the tool say which side is wrong?* — It can't know. Sometimes the design is wrong (all 7 bugs here) and sometimes the code is. It reports neutrally and uses tokens as a hint: "the page matches Ube/700, the design is one shade off".
+
+**Files changed:** `src/lib/compare/color.ts`, `src/lib/compare/rules.ts`, `src/lib/compare/suppress.ts`, `src/lib/figma/normalize.ts`, `tests/unit/color.test.ts`, `tests/unit/rules.test.ts`, `tests/unit/normalize.test.ts`, `DECISIONS.md`, `docs/build-log.md`
+
+## Task 7 — Pixel diff, pipeline, CLI, answer-key test
+
+**What was built:** One function, `runQa`, now runs the whole tool. It parses the Figma link, normalises the design, captures the page, pairs, compares, suppresses knock-ons, makes a pixel-diff heatmap, writes plain-language explanations (templates for now) and saves `result.json` plus three same-size PNGs. A CLI (`npm run qa`) wraps it, and `--fixture` runs it on recorded Figma data with no token. The answer-key browser test runs the real pipeline against the served demo page and prints **"answer key: found 7/7, FP 0"**, which is the project's Done condition, checked end to end.
+
+**Key decisions:**
+- **One pipeline function, injectable parts.** Figma data and the explainer can be passed in, so tests use recorded data and templates (offline, deterministic, free), while real runs fetch live data and call Claude. That's dependency injection without a framework.
+- **Fit the page screenshot to the frame size** by cropping, or padding with white, before diffing. Pixel diff needs identical dimensions, and a page is rarely exactly the frame's height.
+- **One shared answer-key helper** used by both the unit test and the end-to-end test, so "found" and "false positive" mean the same thing everywhere.
+- **Validate the slug before any file I/O** (`^[a-z0-9-]{1,40}$`), so a name can't escape the output folder.
+
+**Concepts to know:**
+- *pixelmatch:* compares two same-size RGBA buffers pixel by pixel, with an anti-aliasing-aware threshold, and paints differences into a third image (the heatmap). Good for "where" something differs, not "what".
+- *Pixel diff vs structured diff:* the pixel diff covers everything visually, including illustrations, but can't say "gap is 23 vs 24". The structured comparison can. The tool uses both.
+- *End-to-end acceptance test:* a test that runs the real system against a known scenario and checks the business outcome (7 found, 0 false), not internal details.
+
+**Interview check:**
+- *How do you know it works and isn't just passing its own tests?* — The acceptance test runs the whole pipeline against a real rendered page in Chromium, using real recorded Figma data, and checks it against an answer key written before the tool existed. A reviewer also checked that the matcher needs both node ID and category, and that only top-level findings count.
+- *Why both a pixel diff and value comparison?* — Pixels show where something looks different, including art the rules skip. Values explain what differs, with exact numbers. Together they give a heatmap for the eye and a precise list for the developer.
+
+**Files changed:** `src/lib/diff.ts`, `src/lib/pipeline.ts`, `src/lib/explain/templates.ts`, `scripts/qa.ts`, `tests/unit/diff.test.ts`, `tests/e2e/answer-key.spec.ts`, `tests/helpers/answer-key.ts`, `tests/unit/rules.test.ts`, `package.json`, `package-lock.json`, `docs/build-log.md`
+
+## Task 8 — Claude explanations with a validated template fallback
+
+**What was built:** When `ANTHROPIC_API_KEY` is set, the tool sends Claude the measured findings and the design tokens as JSON, with no images. Claude returns a title, a plain-English explanation and a likely cause for each finding ID, plus an overall summary. The response must match a JSON schema. Any ID Claude returns that wasn't measured is dropped, and Claude can only fill in explanation text, never the measured values. If there's no key, the call fails or the response is malformed, the run falls back to template wording and still succeeds.
+
+**Key decisions:**
+- **Claude explains; code measures.** Claude never sees the screenshots and can't add findings. It rewrites only `explanation` fields keyed by IDs the code produced. That rules out hallucinated defects, which was the design's main anti-goal.
+- **Structured output via JSON schema** (`output_config.format`) rather than parsing free text. It's then validated by hand, because the schema shapes the response but code still checks it.
+- **Templates first, Claude on top.** The template version is built first and Claude's items overwrite it per finding, so a partial response degrades one finding at a time, not the whole report.
+- **Fail fast and quietly.** 30s timeout, no retries, and a one-line warning that logs only the error class, never messages that might echo headers.
+- **Model:** default `claude-opus-5-5` with `effort: 'low'`, following the claude-api skill. It can be overridden with `CLAUDE_MODEL`.
+
+**Concepts to know:**
+- *Grounding / constrained generation:* give the model only verified facts and restrict what it can write back. The output can be wrong in wording but not in substance.
+- *Structured outputs:* a JSON schema in the request makes the model return parseable data. You still validate, because types, empty strings and unknown IDs are application rules.
+- *Prompt injection:* layer names and text from a Figma file end up in the prompt. Because the response can only change explanation strings, a malicious file can at worst produce misleading wording, not fake findings.
+- *Dependency injection for tests:* a narrow `AnthropicLike` interface lets unit tests pass a mock client, so tests are offline and free.
+
+**Interview check:**
+- *How do you stop the LLM from hallucinating defects?* — It never decides what's wrong. The code measures and assigns IDs, and Claude only writes text for those IDs. Unknown IDs are dropped and measured fields can't be overwritten.
+- *What happens if the API is down?* — Every failure path (no key, timeout, error, malformed JSON, missing items) falls back to template text. The QA run still produces a complete result marked `explainedBy: 'template'`.
+
+**Files changed:** `src/lib/explain/claude.ts`, `src/lib/pipeline.ts`, `tests/unit/explain.test.ts`, `package.json`, `package-lock.json`, `docs/build-log.md`
+
+## Task 9 — Results viewer
+
+**What was built:** The public face of the tool. The home page lists the saved examples with their finding counts. Each result page shows the design and the page screenshot in one compare area with three modes: **Slider** (drag to reveal design over page), **Overlay** (adjustable opacity) and **Diff** (the pixelmatch heatmap). Beside it, the findings list is grouped by category with colour swatches, design → page values and token hints. Clicking a finding outlines its box on the images, and knock-on findings fold into a "related" toggle. A committed example (`mainit-pa-fixture`), generated from recorded data with template text, means the site works with no keys.
+
+**Key decisions:**
+- **Fully static.** Pages read `result.json` at build time with `generateStaticParams`, so the hosted demo needs no server code, Playwright or secrets. Unknown slugs return a real 404.
+- **Outlines positioned in percentages** of the frame size (`x / frame.width * 100%`) inside a container with the frame's aspect ratio. Outlines stay aligned at any screen width without measuring the DOM in JavaScript.
+- **Slider via `clip-path: inset()`** on the top image, driven by a labelled range input. It's accessible, cheap to animate and has no canvas.
+- **Turned off `cacheComponents`/`partialPrefetching`** (the Next 16 starter defaults). With them on, an unknown slug returned 200 instead of 404, and `dynamicParams = false` isn't allowed.
+- **A quiet "inspection instrument" look:** one UI typeface (IBM Plex Sans), a neutral palette with category colours as a consistent key, dark mode via `prefers-color-scheme`, visible focus rings and reduced-motion respected.
+
+**Concepts to know:**
+- *Static generation (SSG):* HTML is built once at deploy time from files, served from a CDN, cheap and fast, with nothing to attack at runtime.
+- *`clip-path: inset(0 X% 0 0)`:* hides the right X% of an element. Moving X with a slider creates a before/after reveal.
+- *Accessible custom controls:* real `<button>`s with `aria-pressed`, a `<label>` tied to the range input and `:focus-visible` styles. Keyboard and screen-reader users get the same tool.
+
+**Interview check:**
+- *Why not let visitors run their own comparisons?* — That needs a Playwright-capable server, shared API keys and abuse protection. For a portfolio, saved results show the same capability at no cost or risk, and anyone can run the full tool locally from the repo.
+- *How do the outlines stay aligned on mobile?* — Boxes are stored in frame pixels and rendered as percentages of a container with the frame's aspect ratio, so they scale with the image.
+
+**Note:** the capture browser test rewrites `fixtures/mainit-pa/page-elements.json` on each run. This run only changed the `body` element's font and colour, and the answer-key result was unaffected.
+
+**Files changed:** `src/app/page.tsx`, `src/app/page.module.css`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/results/[slug]/*`, `src/components/{ResultsViewer,CompareView,FindingsList}.tsx` (+ CSS modules), `src/lib/examples.ts`, `next.config.ts`, `public/examples/mainit-pa-fixture/*`, starter SVGs removed, `fixtures/mainit-pa/page-elements.json`, `tests/e2e/viewer.spec.ts`, `docs/build-log.md`
+
+## Task 10 — Local-only run form
+
+**What was built:** A `/run` page with a form (Figma URL, page URL, slug, optional ignore list) and a `POST /api/run` route that calls the same `runQa` pipeline as the CLI, then redirects to the new result. It only works when `QA_ALLOW_RUNS=true`. Otherwise the route returns 403, the page shows "Runs are disabled on this deployment", and the home page hides the link. The hosted demo stays read-only.
+
+**Key decisions:**
+- **One pipeline, two front doors.** The CLI and the API route both call `runQa`, so there's no second implementation to drift.
+- **Guard first.** The flag check is the very first line of the handler, before the request body is read or any URL parsed. On the hosted site nothing reaches Playwright.
+- **Validate at the edge.** The slug regex (blocks path traversal into `public/examples/`), the Figma URL (reusing `parseFigmaUrl`'s messages) and http(s)-only page URLs are all checked before running.
+- **Dynamic import of the pipeline** inside the handler, so the static build never pulls Playwright into the page bundles.
+
+**Concepts to know:**
+- *Feature flag via environment variable:* the same code ships everywhere, and the environment decides what's enabled. Here that means local runs on, hosted runs off.
+- *Prerendered vs per-request:* `/run` is prerendered, so it reads the flag at build time. The API route reads it on every request, and that per-request check is the real security boundary.
+- *SSRF (server-side request forgery):* a server that fetches user-supplied URLs can be pointed at internal addresses. Accepted risk here because the route only runs on the owner's machine, opt-in.
+
+**Interview check:**
+- *How do you make sure the public site can't be used to run Playwright?* — The route refuses unless `QA_ALLOW_RUNS=true`, checked first on every request. The hosted deployment never sets it, and the pipeline is only imported inside the handler after the check.
+- *Why have both a CLI and a form?* — The CLI is scriptable and testable. The form is friendlier for demos. Both are thin wrappers around one function.
+
+**Files changed:** `src/app/run/page.tsx` (+ form component and styles), `src/app/api/run/route.ts`, `src/app/page.tsx`, `tests/unit/run-route.test.ts`, `docs/build-log.md`
+
+## Task 11 — Real run, README, final review fixes, case study
+
+**What was built:** A README covering what the tool is, how it works, the answer key, running it locally, tests, deploying and limitations, with a screenshot of the viewer. A final whole-branch review on the most capable model then led to one fix wave:
+- a fixed-height root frame no longer swallows other findings;
+- non-rgb colours (`oklch`, `lab`, `color()`) are normalised through a 1×1 canvas;
+- the answer-key test can no longer pass on an empty key;
+- the capture test no longer rewrites the committed fixture;
+- `/api/run` rejects cross-site and malformed requests;
+- `explainedBy` reports honestly;
+- the README was corrected.
+
+The case study (`docs/case-study.md`) was written from this log.
+
+**Key decisions:**
+- **No fake "live" example.** The fresh live run was blocked: Figma's API returned HTTP 429 with a ~4.6-day retry-after on the Starter plan, after the earlier recording and export calls. Rather than copying the fixture result under the live name, the README says the live re-run is pending. The Done condition still rests on real data, because the fixture *is* a live API response recorded earlier the same day.
+- **One fix wave, then one re-review**, instead of fixing findings one by one. That's cheaper and keeps the reviewed scope clear.
+- **No deploy.** Publishing to Vercel is public and needs the owner's account, so the app is deploy-ready and the steps are documented.
+
+**Concepts to know:**
+- *API rate limits:* a 429 with `Retry-After` means "stop until then". Recorded fixtures are exactly what keep development and tests going when an API says no.
+- *CSRF on local tools:* a browser page can POST `text/plain` to `localhost` without a CORS preflight. Requiring `application/json` and checking `Origin` blocks it.
+- *Colour spaces in CSS:* modern CSS colours (`oklch`) are computed and reported as-is by Chrome, so any tool that reads computed colours must convert them to sRGB before comparing.
+
+**Interview check:**
+- *What did the final review catch that per-task reviews missed?* — Cross-cutting cases. A fixed-height root frame would become a fold host for every size finding, which only shows up when you think about the whole pipeline on a different design. Also modern colour formats that the demo never used.
+- *What would you do differently?* — Budget API calls. I'd export art and record fixtures in one pass, and cache responses locally, to avoid exhausting a low rate-limit tier.
+
+**Files changed:** `README.md`, `docs/images/viewer.png`, `src/lib/compare/{rules,suppress}.ts`, `src/lib/page/collect.ts`, `src/app/api/run/route.ts`, `src/lib/explain/claude.ts`, `tests/e2e/{answer-key,capture,collect-colors}.spec.ts`, `tests/helpers/answer-key.ts`, `tests/unit/{rules,run-route,explain}.test.ts`, `docs/case-study.md`, `docs/build-log.md`

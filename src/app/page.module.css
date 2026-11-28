@@ -1,0 +1,131 @@
+.main {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 48px 16px 80px;
+}
+
+@media (min-width: 720px) {
+  .main {
+    padding: 88px 32px 96px;
+  }
+}
+
+.intro {
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.title {
+  margin-top: 12px;
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  max-width: 20ch;
+}
+
+.lead {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+
+.sectionHeading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.list {
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: 8px;
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.card:hover .slug {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cardTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.slug {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.cardSummary {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--cat);
+}
+
+.cardMeta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  word-break: break-all;
+}
+
+.footnote {
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.footnote a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

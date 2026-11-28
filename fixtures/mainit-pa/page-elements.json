@@ -1,0 +1,3257 @@
+[
+  {
+    "id": "0",
+    "selector": "body:nth-of-type(1)",
+    "tag": "body",
+    "parentId": null,
+    "childIds": [
+      "1"
+    ],
+    "box": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2570
+    },
+    "font": {
+      "family": "IBM Plex Sans",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 19.2,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 23,
+      "g": 24,
+      "b": 27,
+      "a": 1
+    },
+    "background": {
+      "r": 244,
+      "g": 244,
+      "b": 241,
+      "a": 1
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "1",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2)",
+    "tag": "div",
+    "parentId": "0",
+    "childIds": [
+      "2",
+      "12",
+      "87"
+    ],
+    "box": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2570
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 251,
+      "g": 244,
+      "b": 230,
+      "a": 1
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "2",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > header:nth-of-type(1)",
+    "tag": "header",
+    "parentId": "1",
+    "childIds": [
+      "3",
+      "6",
+      "11"
+    ],
+    "box": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 92
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "3",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > header:nth-of-type(1) > a:nth-of-type(1)",
+    "tag": "a",
+    "parentId": "2",
+    "childIds": [
+      "4",
+      "5"
+    ],
+    "box": {
+      "x": 80,
+      "y": 30,
+      "w": 174.171875,
+      "h": 32
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "4",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > header:nth-of-type(1) > a:nth-of-type(1) > img:nth-of-type(1)",
+    "tag": "img",
+    "parentId": "3",
+    "childIds": [],
+    "box": {
+      "x": 80,
+      "y": 30,
+      "w": 32,
+      "h": 32
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "5",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > header:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+    "tag": "span",
+    "parentId": "3",
+    "childIds": [],
+    "box": {
+      "x": 120,
+      "y": 30,
+      "w": 134.171875,
+      "h": 32
+    },
+    "text": "Mainit Pa!",
+    "font": {
+      "family": "Fraunces",
+      "size": 26,
+      "weight": 900,
+      "lineHeight": 32,
+      "letterSpacing": -0.26
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "6",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > header:nth-of-type(1) > nav:nth-of-type(1)",
+    "tag": "nav",
+    "parentId": "2",
+    "childIds": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "box": {
+      "x": 544.109375,
+      "y": 34,
+      "w": 418.96875,
+      "h": 24
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "7",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+    "tag": "a",
+    "parentId": "6",
+    "childIds": [],
+    "box": {
+      "x": 544.109375,
+      "y": 34,
+      "w": 42.140625,
+      "h": 24
+    },
+    "text": "Menu",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "8",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+    "tag": "a",
+    "parentId": "6",
+    "childIds": [],
+    "box": {
+      "x": 618.25,
+      "y": 34,
+      "w": 97.59375,
+      "h": 24
+    },
+    "text": "How it works",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "9",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+    "tag": "a",
+    "parentId": "6",
+    "childIds": [],
+    "box": {
+      "x": 747.84375,
+      "y": 34,
+      "w": 106.46875,
+      "h": 24
+    },
+    "text": "Delivery areas",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "10",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(4)",
+    "tag": "a",
+    "parentId": "6",
+    "childIds": [],
+    "box": {
+      "x": 886.3125,
+      "y": 34,
+      "w": 76.765625,
+      "h": 24
+    },
+    "text": "Suki plans",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "11",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > header:nth-of-type(1) > a:nth-of-type(2)",
+    "tag": "a",
+    "parentId": "2",
+    "childIds": [],
+    "box": {
+      "x": 1253.015625,
+      "y": 24,
+      "w": 106.984375,
+      "h": 44
+    },
+    "text": "Order na",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 600,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 1
+    },
+    "background": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "radius": 999,
+    "truncated": false
+  },
+  {
+    "id": "12",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1)",
+    "tag": "main",
+    "parentId": "1",
+    "childIds": [
+      "13",
+      "28",
+      "29",
+      "62",
+      "82"
+    ],
+    "box": {
+      "x": 0,
+      "y": 92,
+      "w": 1440,
+      "h": 2382
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "13",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1)",
+    "tag": "section",
+    "parentId": "12",
+    "childIds": [
+      "14",
+      "27"
+    ],
+    "box": {
+      "x": 0,
+      "y": 92,
+      "w": 1440,
+      "h": 700
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "14",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1)",
+    "tag": "div",
+    "parentId": "13",
+    "childIds": [
+      "15",
+      "18",
+      "19",
+      "20",
+      "23"
+    ],
+    "box": {
+      "x": 80,
+      "y": 158,
+      "w": 640,
+      "h": 536
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "15",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+    "tag": "p",
+    "parentId": "14",
+    "childIds": [
+      "16",
+      "17"
+    ],
+    "box": {
+      "x": 80,
+      "y": 158,
+      "w": 308.3125,
+      "h": 32
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 156,
+      "g": 78,
+      "b": 30,
+      "a": 1
+    },
+    "background": {
+      "r": 253,
+      "g": 240,
+      "b": 210,
+      "a": 1
+    },
+    "radius": 999,
+    "truncated": false
+  },
+  {
+    "id": "16",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) > span:nth-of-type(1)",
+    "tag": "span",
+    "parentId": "15",
+    "childIds": [],
+    "box": {
+      "x": 96,
+      "y": 170,
+      "w": 8,
+      "h": 8
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 156,
+      "g": 78,
+      "b": 30,
+      "a": 1
+    },
+    "background": {
+      "r": 156,
+      "g": 78,
+      "b": 30,
+      "a": 1
+    },
+    "radius": 50,
+    "truncated": false
+  },
+  {
+    "id": "17",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1) > span:nth-of-type(2)",
+    "tag": "span",
+    "parentId": "15",
+    "childIds": [],
+    "box": {
+      "x": 112,
+      "y": 166,
+      "w": 260.3125,
+      "h": 16
+    },
+    "text": "Baked at 3AM · At your door by 6",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 13,
+      "weight": 600,
+      "lineHeight": 16,
+      "letterSpacing": 1.04
+    },
+    "color": {
+      "r": 156,
+      "g": 78,
+      "b": 30,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "18",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > h1:nth-of-type(1)",
+    "tag": "h1",
+    "parentId": "14",
+    "childIds": [],
+    "box": {
+      "x": 80,
+      "y": 214,
+      "w": 640,
+      "h": 228
+    },
+    "text": "Pandesal, still warm when it reaches your door.",
+    "font": {
+      "family": "Fraunces",
+      "size": 72,
+      "weight": 900,
+      "lineHeight": 76,
+      "letterSpacing": -1.44
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "19",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(2)",
+    "tag": "p",
+    "parentId": "14",
+    "childIds": [],
+    "box": {
+      "x": 80,
+      "y": 466,
+      "w": 640,
+      "h": 84
+    },
+    "text": "Hand-rolled every night in our Marikina bakehouse and dropped at your gate in a paper supot before your first kape. No more lining up at the panaderya in tsinelas.",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 18,
+      "weight": 400,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 107,
+      "g": 90,
+      "b": 75,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "20",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+    "tag": "div",
+    "parentId": "14",
+    "childIds": [
+      "21",
+      "22"
+    ],
+    "box": {
+      "x": 80,
+      "y": 574,
+      "w": 413.09375,
+      "h": 64
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "21",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+    "tag": "a",
+    "parentId": "20",
+    "childIds": [],
+    "box": {
+      "x": 80,
+      "y": 584,
+      "w": 203.859375,
+      "h": 52
+    },
+    "text": "Start my suki plan",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 600,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 1
+    },
+    "background": {
+      "r": 90,
+      "g": 42,
+      "b": 134,
+      "a": 1
+    },
+    "radius": 999,
+    "truncated": false
+  },
+  {
+    "id": "22",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+    "tag": "a",
+    "parentId": "20",
+    "childIds": [],
+    "box": {
+      "x": 295.859375,
+      "y": 582,
+      "w": 197.234375,
+      "h": 56
+    },
+    "text": "See today's bake",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 600,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "border": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "radius": 999,
+    "truncated": false
+  },
+  {
+    "id": "23",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+    "tag": "div",
+    "parentId": "14",
+    "childIds": [
+      "24",
+      "25",
+      "26"
+    ],
+    "box": {
+      "x": 80,
+      "y": 662,
+      "w": 416.640625,
+      "h": 32
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "24",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+    "tag": "span",
+    "parentId": "23",
+    "childIds": [],
+    "box": {
+      "x": 80,
+      "y": 670,
+      "w": 171,
+      "h": 24
+    },
+    "text": "★ 4.9 from 2,300+ suki",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 107,
+      "g": 90,
+      "b": 75,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "25",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+    "tag": "span",
+    "parentId": "23",
+    "childIds": [],
+    "box": {
+      "x": 267,
+      "y": 674,
+      "w": 1,
+      "h": 16
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 168,
+      "g": 131,
+      "b": 79,
+      "a": 1
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "26",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(3)",
+    "tag": "span",
+    "parentId": "23",
+    "childIds": [],
+    "box": {
+      "x": 284,
+      "y": 670,
+      "w": 212.640625,
+      "h": 24
+    },
+    "text": "Now in 9 Metro Manila cities",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 107,
+      "g": 90,
+      "b": 75,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "27",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1) > img:nth-of-type(1)",
+    "tag": "img",
+    "parentId": "13",
+    "childIds": [],
+    "box": {
+      "x": 768,
+      "y": 156,
+      "w": 592,
+      "h": 540
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "28",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > img:nth-of-type(1)",
+    "tag": "img",
+    "parentId": "12",
+    "childIds": [],
+    "box": {
+      "x": 0,
+      "y": 792,
+      "w": 1440,
+      "h": 28
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "29",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2)",
+    "tag": "section",
+    "parentId": "12",
+    "childIds": [
+      "30",
+      "34"
+    ],
+    "box": {
+      "x": 0,
+      "y": 820,
+      "w": 1440,
+      "h": 838
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "30",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1)",
+    "tag": "div",
+    "parentId": "29",
+    "childIds": [
+      "31",
+      "32",
+      "33"
+    ],
+    "box": {
+      "x": 80,
+      "y": 916,
+      "w": 1280,
+      "h": 120
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "31",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+    "tag": "p",
+    "parentId": "30",
+    "childIds": [],
+    "box": {
+      "x": 80,
+      "y": 916,
+      "w": 101.9375,
+      "h": 16
+    },
+    "text": "Today's bake",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 13,
+      "weight": 600,
+      "lineHeight": 16,
+      "letterSpacing": 1.04
+    },
+    "color": {
+      "r": 156,
+      "g": 78,
+      "b": 30,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "32",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > h2:nth-of-type(1)",
+    "tag": "h2",
+    "parentId": "30",
+    "childIds": [],
+    "box": {
+      "x": 80,
+      "y": 944,
+      "w": 463.875,
+      "h": 52
+    },
+    "text": "Fresh out of the pugon.",
+    "font": {
+      "family": "Fraunces",
+      "size": 44,
+      "weight": 600,
+      "lineHeight": 52,
+      "letterSpacing": -0.44
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "33",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(2)",
+    "tag": "p",
+    "parentId": "30",
+    "childIds": [],
+    "box": {
+      "x": 80,
+      "y": 1008,
+      "w": 387.0625,
+      "h": 28
+    },
+    "text": "Order by 9PM tonight, wake up to it tomorrow.",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 18,
+      "weight": 400,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 107,
+      "g": 90,
+      "b": 75,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "34",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2)",
+    "tag": "div",
+    "parentId": "29",
+    "childIds": [
+      "35",
+      "44",
+      "53"
+    ],
+    "box": {
+      "x": 80,
+      "y": 1084,
+      "w": 1280,
+      "h": 478
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "35",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(1)",
+    "tag": "article",
+    "parentId": "34",
+    "childIds": [
+      "36",
+      "38"
+    ],
+    "box": {
+      "x": 80,
+      "y": 1084,
+      "w": 410.65625,
+      "h": 478
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 1
+    },
+    "border": {
+      "r": 210,
+      "g": 180,
+      "b": 140,
+      "a": 1
+    },
+    "radius": 20,
+    "truncated": false
+  },
+  {
+    "id": "36",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1)",
+    "tag": "div",
+    "parentId": "35",
+    "childIds": [
+      "37"
+    ],
+    "box": {
+      "x": 97,
+      "y": 1101,
+      "w": 376.65625,
+      "h": 260
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 253,
+      "g": 240,
+      "b": 210,
+      "a": 1
+    },
+    "radius": 12,
+    "truncated": false
+  },
+  {
+    "id": "37",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > img:nth-of-type(1)",
+    "tag": "img",
+    "parentId": "36",
+    "childIds": [],
+    "box": {
+      "x": 103,
+      "y": 1101,
+      "w": 368,
+      "h": 260
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "38",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(2)",
+    "tag": "div",
+    "parentId": "35",
+    "childIds": [
+      "39",
+      "40",
+      "41"
+    ],
+    "box": {
+      "x": 97,
+      "y": 1377,
+      "w": 376.65625,
+      "h": 160
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "39",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(2) > h3:nth-of-type(1)",
+    "tag": "h3",
+    "parentId": "38",
+    "childIds": [],
+    "box": {
+      "x": 105,
+      "y": 1385,
+      "w": 360.65625,
+      "h": 28
+    },
+    "text": "Pandesal",
+    "font": {
+      "family": "Fraunces",
+      "size": 22,
+      "weight": 600,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "40",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+    "tag": "p",
+    "parentId": "38",
+    "childIds": [],
+    "box": {
+      "x": 105,
+      "y": 1421,
+      "w": 360.65625,
+      "h": 48
+    },
+    "text": "The classic. Crusty outside, pillowy inside, rolled in breadcrumbs.",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 107,
+      "g": 90,
+      "b": 75,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "41",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+    "tag": "div",
+    "parentId": "38",
+    "childIds": [
+      "42",
+      "43"
+    ],
+    "box": {
+      "x": 105,
+      "y": 1477,
+      "w": 360.65625,
+      "h": 60
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "42",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+    "tag": "span",
+    "parentId": "41",
+    "childIds": [],
+    "box": {
+      "x": 105,
+      "y": 1501,
+      "w": 81.15625,
+      "h": 28
+    },
+    "text": "₱5 / pc",
+    "font": {
+      "family": "Fraunces",
+      "size": 24,
+      "weight": 600,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 156,
+      "g": 78,
+      "b": 30,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "43",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(1)",
+    "tag": "button",
+    "parentId": "41",
+    "childIds": [],
+    "box": {
+      "x": 394.890625,
+      "y": 1493,
+      "w": 70.765625,
+      "h": 44
+    },
+    "text": "Add",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 600,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 1
+    },
+    "background": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "radius": 999,
+    "truncated": false
+  },
+  {
+    "id": "44",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(2)",
+    "tag": "article",
+    "parentId": "34",
+    "childIds": [
+      "45",
+      "47"
+    ],
+    "box": {
+      "x": 514.65625,
+      "y": 1084,
+      "w": 410.671875,
+      "h": 478
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 1
+    },
+    "border": {
+      "r": 210,
+      "g": 180,
+      "b": 140,
+      "a": 1
+    },
+    "radius": 20,
+    "truncated": false
+  },
+  {
+    "id": "45",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(1)",
+    "tag": "div",
+    "parentId": "44",
+    "childIds": [
+      "46"
+    ],
+    "box": {
+      "x": 531.65625,
+      "y": 1101,
+      "w": 376.671875,
+      "h": 260
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 236,
+      "g": 225,
+      "b": 245,
+      "a": 1
+    },
+    "radius": 12,
+    "truncated": false
+  },
+  {
+    "id": "46",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(1) > img:nth-of-type(1)",
+    "tag": "img",
+    "parentId": "45",
+    "childIds": [],
+    "box": {
+      "x": 537.65625,
+      "y": 1101,
+      "w": 368,
+      "h": 260
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "47",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(2)",
+    "tag": "div",
+    "parentId": "44",
+    "childIds": [
+      "48",
+      "49",
+      "50"
+    ],
+    "box": {
+      "x": 531.65625,
+      "y": 1377,
+      "w": 376.671875,
+      "h": 160
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "48",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(2) > h3:nth-of-type(1)",
+    "tag": "h3",
+    "parentId": "47",
+    "childIds": [],
+    "box": {
+      "x": 539.65625,
+      "y": 1385,
+      "w": 360.671875,
+      "h": 28
+    },
+    "text": "Ube Cheese Pandesal",
+    "font": {
+      "family": "Fraunces",
+      "size": 22,
+      "weight": 600,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "49",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1)",
+    "tag": "p",
+    "parentId": "47",
+    "childIds": [],
+    "box": {
+      "x": 539.65625,
+      "y": 1421,
+      "w": 360.671875,
+      "h": 48
+    },
+    "text": "Purple yam dough with a melty cheese core. Yes, the viral one.",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 107,
+      "g": 90,
+      "b": 75,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "50",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)",
+    "tag": "div",
+    "parentId": "47",
+    "childIds": [
+      "51",
+      "52"
+    ],
+    "box": {
+      "x": 539.65625,
+      "y": 1477,
+      "w": 360.671875,
+      "h": 60
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "51",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+    "tag": "span",
+    "parentId": "50",
+    "childIds": [],
+    "box": {
+      "x": 539.65625,
+      "y": 1501,
+      "w": 92.96875,
+      "h": 28
+    },
+    "text": "₱18 / pc",
+    "font": {
+      "family": "Fraunces",
+      "size": 24,
+      "weight": 600,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 156,
+      "g": 78,
+      "b": 30,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "52",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(1)",
+    "tag": "button",
+    "parentId": "50",
+    "childIds": [],
+    "box": {
+      "x": 829.5625,
+      "y": 1493,
+      "w": 70.765625,
+      "h": 44
+    },
+    "text": "Add",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 600,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 1
+    },
+    "background": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "radius": 999,
+    "truncated": false
+  },
+  {
+    "id": "53",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(3)",
+    "tag": "article",
+    "parentId": "34",
+    "childIds": [
+      "54",
+      "56"
+    ],
+    "box": {
+      "x": 949.328125,
+      "y": 1084,
+      "w": 410.671875,
+      "h": 478
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 1
+    },
+    "border": {
+      "r": 210,
+      "g": 180,
+      "b": 140,
+      "a": 1
+    },
+    "radius": 20,
+    "truncated": false
+  },
+  {
+    "id": "54",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(1)",
+    "tag": "div",
+    "parentId": "53",
+    "childIds": [
+      "55"
+    ],
+    "box": {
+      "x": 966.328125,
+      "y": 1101,
+      "w": 376.671875,
+      "h": 260
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 235,
+      "g": 211,
+      "b": 168,
+      "a": 1
+    },
+    "radius": 12,
+    "truncated": false
+  },
+  {
+    "id": "55",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(1) > img:nth-of-type(1)",
+    "tag": "img",
+    "parentId": "54",
+    "childIds": [],
+    "box": {
+      "x": 972.328125,
+      "y": 1101,
+      "w": 368,
+      "h": 260
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "56",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(2)",
+    "tag": "div",
+    "parentId": "53",
+    "childIds": [
+      "57",
+      "58",
+      "59"
+    ],
+    "box": {
+      "x": 966.328125,
+      "y": 1377,
+      "w": 376.671875,
+      "h": 160
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "57",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(2) > h3:nth-of-type(1)",
+    "tag": "h3",
+    "parentId": "56",
+    "childIds": [],
+    "box": {
+      "x": 974.328125,
+      "y": 1385,
+      "w": 360.671875,
+      "h": 28
+    },
+    "text": "Ensaymada",
+    "font": {
+      "family": "Fraunces",
+      "size": 22,
+      "weight": 600,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "58",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(2) > p:nth-of-type(1)",
+    "tag": "p",
+    "parentId": "56",
+    "childIds": [],
+    "box": {
+      "x": 974.328125,
+      "y": 1421,
+      "w": 360.671875,
+      "h": 48
+    },
+    "text": "Buttery coil, sugar crust and a snowfall of grated queso on top.",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 107,
+      "g": 90,
+      "b": 75,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "59",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1)",
+    "tag": "div",
+    "parentId": "56",
+    "childIds": [
+      "60",
+      "61"
+    ],
+    "box": {
+      "x": 974.328125,
+      "y": 1477,
+      "w": 360.671875,
+      "h": 60
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "60",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+    "tag": "span",
+    "parentId": "59",
+    "childIds": [],
+    "box": {
+      "x": 974.328125,
+      "y": 1501,
+      "w": 96.15625,
+      "h": 28
+    },
+    "text": "₱45 / pc",
+    "font": {
+      "family": "Fraunces",
+      "size": 24,
+      "weight": 600,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 156,
+      "g": 78,
+      "b": 30,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "61",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(1)",
+    "tag": "button",
+    "parentId": "59",
+    "childIds": [],
+    "box": {
+      "x": 1264.234375,
+      "y": 1493,
+      "w": 70.765625,
+      "h": 44
+    },
+    "text": "Add",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 600,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 1
+    },
+    "background": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "radius": 999,
+    "truncated": false
+  },
+  {
+    "id": "62",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3)",
+    "tag": "section",
+    "parentId": "12",
+    "childIds": [
+      "63",
+      "66"
+    ],
+    "box": {
+      "x": 0,
+      "y": 1658,
+      "w": 1440,
+      "h": 564
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 90,
+      "g": 42,
+      "b": 134,
+      "a": 1
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "63",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1)",
+    "tag": "div",
+    "parentId": "62",
+    "childIds": [
+      "64",
+      "65"
+    ],
+    "box": {
+      "x": 80,
+      "y": 1754,
+      "w": 1280,
+      "h": 80
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "64",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > p:nth-of-type(1)",
+    "tag": "p",
+    "parentId": "63",
+    "childIds": [],
+    "box": {
+      "x": 80,
+      "y": 1754,
+      "w": 56.578125,
+      "h": 16
+    },
+    "text": "Paano?",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 13,
+      "weight": 600,
+      "lineHeight": 16,
+      "letterSpacing": 1.04
+    },
+    "color": {
+      "r": 244,
+      "g": 182,
+      "b": 63,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "65",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(1) > h2:nth-of-type(1)",
+    "tag": "h2",
+    "parentId": "63",
+    "childIds": [],
+    "box": {
+      "x": 80,
+      "y": 1782,
+      "w": 644.796875,
+      "h": 52
+    },
+    "text": "Three steps to a warmer umaga.",
+    "font": {
+      "family": "Fraunces",
+      "size": 44,
+      "weight": 600,
+      "lineHeight": 52,
+      "letterSpacing": -0.44
+    },
+    "color": {
+      "r": 251,
+      "g": 244,
+      "b": 230,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "66",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1)",
+    "tag": "ol",
+    "parentId": "62",
+    "childIds": [
+      "67",
+      "72",
+      "77"
+    ],
+    "box": {
+      "x": 80,
+      "y": 1882,
+      "w": 1280,
+      "h": 244
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "67",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(1)",
+    "tag": "li",
+    "parentId": "66",
+    "childIds": [
+      "68",
+      "70",
+      "71"
+    ],
+    "box": {
+      "x": 80,
+      "y": 1882,
+      "w": 410.65625,
+      "h": 244
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 107,
+      "g": 58,
+      "b": 153,
+      "a": 1
+    },
+    "radius": 20,
+    "truncated": false
+  },
+  {
+    "id": "68",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(1)",
+    "tag": "span",
+    "parentId": "67",
+    "childIds": [
+      "69"
+    ],
+    "box": {
+      "x": 112,
+      "y": 1914,
+      "w": 48,
+      "h": 48
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 244,
+      "g": 182,
+      "b": 63,
+      "a": 1
+    },
+    "radius": 999,
+    "truncated": false
+  },
+  {
+    "id": "69",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+    "tag": "span",
+    "parentId": "68",
+    "childIds": [],
+    "box": {
+      "x": 130.890625,
+      "y": 1924,
+      "w": 10.21875,
+      "h": 28
+    },
+    "text": "1",
+    "font": {
+      "family": "Fraunces",
+      "size": 22,
+      "weight": 600,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "70",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(1) > h3:nth-of-type(1)",
+    "tag": "h3",
+    "parentId": "67",
+    "childIds": [],
+    "box": {
+      "x": 112,
+      "y": 1978,
+      "w": 346.65625,
+      "h": 28
+    },
+    "text": "Pick your bake",
+    "font": {
+      "family": "Fraunces",
+      "size": 22,
+      "weight": 600,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 251,
+      "g": 244,
+      "b": 230,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "71",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(1) > p:nth-of-type(1)",
+    "tag": "p",
+    "parentId": "67",
+    "childIds": [],
+    "box": {
+      "x": 112,
+      "y": 2022,
+      "w": 346.65625,
+      "h": 48
+    },
+    "text": "Mix pandesal, ube cheese and ensaymada — any dozen you like.",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 236,
+      "g": 225,
+      "b": 245,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "72",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(2)",
+    "tag": "li",
+    "parentId": "66",
+    "childIds": [
+      "73",
+      "75",
+      "76"
+    ],
+    "box": {
+      "x": 514.65625,
+      "y": 1882,
+      "w": 410.671875,
+      "h": 244
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 107,
+      "g": 58,
+      "b": 153,
+      "a": 1
+    },
+    "radius": 20,
+    "truncated": false
+  },
+  {
+    "id": "73",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(1)",
+    "tag": "span",
+    "parentId": "72",
+    "childIds": [
+      "74"
+    ],
+    "box": {
+      "x": 546.65625,
+      "y": 1914,
+      "w": 48,
+      "h": 48
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 244,
+      "g": 182,
+      "b": 63,
+      "a": 1
+    },
+    "radius": 999,
+    "truncated": false
+  },
+  {
+    "id": "74",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(1)",
+    "tag": "span",
+    "parentId": "73",
+    "childIds": [],
+    "box": {
+      "x": 563.875,
+      "y": 1924,
+      "w": 13.546875,
+      "h": 28
+    },
+    "text": "2",
+    "font": {
+      "family": "Fraunces",
+      "size": 22,
+      "weight": 600,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "75",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(2) > h3:nth-of-type(1)",
+    "tag": "h3",
+    "parentId": "72",
+    "childIds": [],
+    "box": {
+      "x": 546.65625,
+      "y": 1978,
+      "w": 346.671875,
+      "h": 28
+    },
+    "text": "Choose your time",
+    "font": {
+      "family": "Fraunces",
+      "size": 22,
+      "weight": 600,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 251,
+      "g": 244,
+      "b": 230,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "76",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(2) > p:nth-of-type(1)",
+    "tag": "p",
+    "parentId": "72",
+    "childIds": [],
+    "box": {
+      "x": 546.65625,
+      "y": 2022,
+      "w": 346.671875,
+      "h": 48
+    },
+    "text": "Drop-off windows from 5:30 to 7:00 AM, Monday to Saturday.",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 236,
+      "g": 225,
+      "b": 245,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "77",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(3)",
+    "tag": "li",
+    "parentId": "66",
+    "childIds": [
+      "78",
+      "80",
+      "81"
+    ],
+    "box": {
+      "x": 949.328125,
+      "y": 1882,
+      "w": 410.671875,
+      "h": 244
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 107,
+      "g": 58,
+      "b": 153,
+      "a": 1
+    },
+    "radius": 20,
+    "truncated": false
+  },
+  {
+    "id": "78",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(1)",
+    "tag": "span",
+    "parentId": "77",
+    "childIds": [
+      "79"
+    ],
+    "box": {
+      "x": 981.328125,
+      "y": 1914,
+      "w": 48,
+      "h": 48
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 244,
+      "g": 182,
+      "b": 63,
+      "a": 1
+    },
+    "radius": 999,
+    "truncated": false
+  },
+  {
+    "id": "79",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(1)",
+    "tag": "span",
+    "parentId": "78",
+    "childIds": [],
+    "box": {
+      "x": 999.125,
+      "y": 1924,
+      "w": 12.390625,
+      "h": 28
+    },
+    "text": "3",
+    "font": {
+      "family": "Fraunces",
+      "size": 22,
+      "weight": 600,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "80",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(3) > h3:nth-of-type(1)",
+    "tag": "h3",
+    "parentId": "77",
+    "childIds": [],
+    "box": {
+      "x": 981.328125,
+      "y": 1978,
+      "w": 346.671875,
+      "h": 28
+    },
+    "text": "Wake up to it",
+    "font": {
+      "family": "Fraunces",
+      "size": 22,
+      "weight": 600,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 251,
+      "g": 244,
+      "b": 230,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "81",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(3) > p:nth-of-type(1)",
+    "tag": "p",
+    "parentId": "77",
+    "childIds": [],
+    "box": {
+      "x": 981.328125,
+      "y": 2022,
+      "w": 346.671875,
+      "h": 48
+    },
+    "text": "Your supot waits at the gate, still warm. Kape not included.",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 236,
+      "g": 225,
+      "b": 245,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "82",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(4)",
+    "tag": "section",
+    "parentId": "12",
+    "childIds": [
+      "83",
+      "86"
+    ],
+    "box": {
+      "x": 0,
+      "y": 2222,
+      "w": 1440,
+      "h": 252
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 210,
+      "g": 180,
+      "b": 140,
+      "a": 1
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "83",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(4) > div:nth-of-type(1)",
+    "tag": "div",
+    "parentId": "82",
+    "childIds": [
+      "84",
+      "85"
+    ],
+    "box": {
+      "x": 80,
+      "y": 2302,
+      "w": 505.671875,
+      "h": 92
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "84",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(4) > div:nth-of-type(1) > h2:nth-of-type(1)",
+    "tag": "h2",
+    "parentId": "83",
+    "childIds": [],
+    "box": {
+      "x": 80,
+      "y": 2302,
+      "w": 238.15625,
+      "h": 52
+    },
+    "text": "Be our suki.",
+    "font": {
+      "family": "Fraunces",
+      "size": 44,
+      "weight": 600,
+      "lineHeight": 52,
+      "letterSpacing": -0.44
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "85",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(4) > div:nth-of-type(1) > p:nth-of-type(1)",
+    "tag": "p",
+    "parentId": "83",
+    "childIds": [],
+    "box": {
+      "x": 80,
+      "y": 2366,
+      "w": 505.671875,
+      "h": 28
+    },
+    "text": "Your first week of pandesal is libre. Pause or cancel anytime.",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 18,
+      "weight": 400,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "86",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(4) > a:nth-of-type(1)",
+    "tag": "a",
+    "parentId": "82",
+    "childIds": [],
+    "box": {
+      "x": 1156.140625,
+      "y": 2322,
+      "w": 203.859375,
+      "h": 52
+    },
+    "text": "Start my suki plan",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 600,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 1
+    },
+    "background": {
+      "r": 90,
+      "g": 42,
+      "b": 134,
+      "a": 1
+    },
+    "radius": 999,
+    "truncated": false
+  },
+  {
+    "id": "87",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > footer:nth-of-type(1)",
+    "tag": "footer",
+    "parentId": "1",
+    "childIds": [
+      "88",
+      "89"
+    ],
+    "box": {
+      "x": 0,
+      "y": 2474,
+      "w": 1440,
+      "h": 96
+    },
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 251,
+      "g": 244,
+      "b": 230,
+      "a": 1
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "88",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > footer:nth-of-type(1) > p:nth-of-type(1)",
+    "tag": "p",
+    "parentId": "87",
+    "childIds": [],
+    "box": {
+      "x": 80,
+      "y": 2506,
+      "w": 134.171875,
+      "h": 32
+    },
+    "text": "Mainit Pa!",
+    "font": {
+      "family": "Fraunces",
+      "size": 26,
+      "weight": 900,
+      "lineHeight": 32,
+      "letterSpacing": -0.26
+    },
+    "color": {
+      "r": 35,
+      "g": 26,
+      "b": 20,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  },
+  {
+    "id": "89",
+    "selector": "body:nth-of-type(1) > div:nth-of-type(2) > footer:nth-of-type(1) > p:nth-of-type(2)",
+    "tag": "p",
+    "parentId": "87",
+    "childIds": [],
+    "box": {
+      "x": 895.265625,
+      "y": 2510,
+      "w": 464.734375,
+      "h": 24
+    },
+    "text": "© 2026 Mainit Pa! Bakehouse · Marikina City · A fictional brand",
+    "font": {
+      "family": "Bricolage Grotesque",
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "color": {
+      "r": 107,
+      "g": 90,
+      "b": 75,
+      "a": 1
+    },
+    "background": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0
+    },
+    "radius": 0,
+    "truncated": false
+  }
+]

@@ -1,0 +1,7 @@
+.form { display: flex; flex-direction: column; gap: 20px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; }
+.field input { font: inherit; font-weight: 400; padding: 10px 12px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.field input:focus-visible, .button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.button { align-self: flex-start; font: inherit; font-weight: 600; padding: 10px 18px; color: var(--accent-ink); background: var(--accent); border: 0; border-radius: var(--radius); cursor: pointer; }
+.button:disabled { opacity: 0.6; cursor: progress; }
+.error { color: var(--cat-text); font-size: 14px; }
