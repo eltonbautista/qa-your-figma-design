@@ -8,7 +8,7 @@ import { pairElements } from '@/lib/compare/pair';
 import { compareElements } from '@/lib/compare/rules';
 import { suppressKnockOn } from '@/lib/compare/suppress';
 import { fitToSize, pixelDiff } from '@/lib/diff';
-import { explainWithTemplates } from '@/lib/explain/templates';
+import { explainFindings } from '@/lib/explain/claude';
 import type { Finding, QaResult, Token } from '@/lib/types';
 
 export type FigmaSource = { raw: unknown; image: Buffer };
@@ -57,7 +57,7 @@ export async function runQa(opts: RunQaOptions): Promise<QaResult> {
   const top = suppressKnockOn(raw, design);
   const { diff } = pixelDiff(figmaPng, pagePng);
 
-  const explain = opts.explain ?? (async (f: Finding[]) => explainWithTemplates(f));
+  const explain = opts.explain ?? explainFindings;
   const explained = await explain(top, tokens);
 
   const result: QaResult = {

@@ -149,3 +149,26 @@ One entry per completed plan task. See `CLAUDE.md` for the entry format.
 - *Why both a pixel diff and value comparison?* — Pixels show where something looks different, including art the rules skip. Values explain what differs, with exact numbers. Together they give a heatmap for the eye and a precise list for the developer.
 
 **Files changed:** `src/lib/diff.ts`, `src/lib/pipeline.ts`, `src/lib/explain/templates.ts`, `scripts/qa.ts`, `tests/unit/diff.test.ts`, `tests/e2e/answer-key.spec.ts`, `tests/helpers/answer-key.ts`, `tests/unit/rules.test.ts`, `package.json`, `package-lock.json`, `docs/build-log.md`
+
+## Task 8 — Claude explanations with a validated template fallback
+
+**What was built:** When `ANTHROPIC_API_KEY` is set, the tool sends Claude the measured findings and the design tokens as JSON, with no images. Claude returns a title, a plain-English explanation and a likely cause for each finding ID, plus an overall summary. The response must match a JSON schema. Any ID Claude returns that wasn't measured is dropped, and Claude can only fill in explanation text, never the measured values. If there's no key, the call fails or the response is malformed, the run falls back to template wording and still succeeds.
+
+**Key decisions:**
+- **Claude explains; code measures.** Claude never sees the screenshots and can't add findings. It rewrites only `explanation` fields keyed by IDs the code produced. That rules out hallucinated defects, which was the design's main anti-goal.
+- **Structured output via JSON schema** (`output_config.format`) rather than parsing free text. It's then validated by hand, because the schema shapes the response but code still checks it.
+- **Templates first, Claude on top.** The template version is built first and Claude's items overwrite it per finding, so a partial response degrades one finding at a time, not the whole report.
+- **Fail fast and quietly.** 30s timeout, no retries, and a one-line warning that logs only the error class, never messages that might echo headers.
+- **Model:** default `claude-opus-5-5` with `effort: 'low'`, following the claude-api skill. It can be overridden with `CLAUDE_MODEL`.
+
+**Concepts to know:**
+- *Grounding / constrained generation:* give the model only verified facts and restrict what it can write back. The output can be wrong in wording but not in substance.
+- *Structured outputs:* a JSON schema in the request makes the model return parseable data. You still validate, because types, empty strings and unknown IDs are application rules.
+- *Prompt injection:* layer names and text from a Figma file end up in the prompt. Because the response can only change explanation strings, a malicious file can at worst produce misleading wording, not fake findings.
+- *Dependency injection for tests:* a narrow `AnthropicLike` interface lets unit tests pass a mock client, so tests are offline and free.
+
+**Interview check:**
+- *How do you stop the LLM from hallucinating defects?* — It never decides what's wrong. The code measures and assigns IDs, and Claude only writes text for those IDs. Unknown IDs are dropped and measured fields can't be overwritten.
+- *What happens if the API is down?* — Every failure path (no key, timeout, error, malformed JSON, missing items) falls back to template text. The QA run still produces a complete result marked `explainedBy: 'template'`.
+
+**Files changed:** `src/lib/explain/claude.ts`, `src/lib/pipeline.ts`, `tests/unit/explain.test.ts`, `package.json`, `package-lock.json`, `docs/build-log.md`

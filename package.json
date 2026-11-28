@@ -12,6 +12,7 @@
     "qa": "tsx scripts/qa.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
     "next": "16.4.6",
     "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
