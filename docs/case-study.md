@@ -38,6 +38,8 @@ One function, `runQa`, runs this pipeline. A CLI (`npm run qa`) and a local-only
 - **Exact colour and font matching.** Bug #1 differs by one unit per RGB channel, so any colour tolerance would hide it.
 - **Knock-on suppression folds only size findings.** One root cause (a narrower step card) shouldn't produce a list of symptoms. But folding every category would have hidden a real bug (a misaligned badge) under its parent.
 - **Neutral wording.** The tool reports "design: 23px, page: 24px" and doesn't decide which side is wrong. Tokens give a hint: "the page matches Ube/700; the design is one shade off".
+- **Templates first, Claude optional.** I chose not to pay for API calls, so I made the built-in templates good enough to be the default. Each finding gets a sentence that names the layer, rounds the numbers, says which side matches a design token exactly, flags contrast below WCAG AA, and points out when only one value is on the 4px spacing scale. The code already knows all of this, so an LLM would mostly be restating it.
+- **A second example with the bugs on the other side.** Mainit Pa! has its mistakes in Figma. I added a small pricing card whose Figma frame is correct and whose page has four mistakes, which is the more common real case. I built the page clean first and confirmed 0 findings, then planted the bugs.
 - **Read-only hosted demo.** Letting visitors run comparisons would need a Playwright-capable server, shared keys and abuse protection. Saved results show the same capability at no cost or risk.
 - **Trade-offs I accepted:** desktop only (one viewport), elements without text often stay unpaired, and the "hand-sized fill" heuristic (DECISIONS.md #8) ignores min/max widths. These are written up as limitations.
 
@@ -52,23 +54,27 @@ I built this with Claude Code, and I used it in a structured way rather than jus
   - I narrowed scope to design-vs-page and left Figma-only lint (detached styles, layer names) as future work.
   - I kept API keys out of the chat entirely: they live only in a gitignored `.env.local` that I created myself.
   - When I later gave a brief to "just point the tool at a Figma frame", I recorded in DECISIONS.md how that was reconciled with the approved design instead of silently changing direction.
+  - I chose not to add an Anthropic API key, to avoid charges, and had the templates improved instead of hand-editing one example's explanations.
   - I accepted one heuristic an implementer proposed (treat a mismatched "fill" sibling as hand-sized) after checking the reasoning against the data, and recorded it with its risk.
 - **How I verified the work:**
   - Most tasks had a test written to fail first. In one task (the pipeline) the test and code were written together, and a reviewer confirmed afterwards that the tests would have failed without the implementation. Every task had an independent reviewer that read the diff, and fix rounds when needed. Review caught a real crash: the page-capture code broke when run from the CLI because of a bundler helper.
   - The final review found a case where a fixed-height root frame would swallow other findings. It was fixed with a regression test.
   - The answer key was written before the tool existed, and the acceptance test runs the whole pipeline against the real rendered page.
+  - The second example found a bug the first couldn't. The tool paired the outer frame with the page's `<body>`, because the tool sizes the browser window to the frame and `<body>` fills the window, so its box always matches. That produced a false "background colour differs" finding. I wrote a failing unit test, then a general rule: `<body>` and `<html>` are only used as a last resort.
 
 ## Testing and QA approach
 
 - **Unit tests (Vitest):** URL parsing, Figma normalisation, the DOM collector helpers, pairing, every comparison rule, contrast maths, suppression, pixel diff sizing, Claude output validation (unknown IDs dropped, failures fall back), and the run route's guards. They run on recorded fixtures, so they're offline and need no keys.
-- **Browser tests (Playwright):** the clean demo page renders the corrected values, capture reads styles correctly, the viewer's slider/overlay/diff/highlight work, and the **answer-key test** runs the full pipeline against the served page with recorded Figma data.
+- **Browser tests (Playwright):** the clean demo page renders the corrected values, capture reads styles correctly, the viewer's slider/overlay/diff/highlight work, and two **answer-key tests** run the full pipeline against the served pages with recorded Figma data: Mainit Pa! (7 bugs) and the pricing card (4 bugs).
 - **Recorded fixtures:** the real Figma API response was recorded once and committed, with a check that the token wasn't in it.
 - **Manual checks:** looking at the viewer in light, dark and mobile widths, and reading the findings against BUGS.md.
 
 ## Results
 
 - **7 of 7 planted bugs found, 0 false positives**, as defined in the plan. Ten top-level findings in total: the 7 bugs, a second finding on bug #7's node (its width), and step 3's narrower width, which wasn't in the answer key but is a real difference.
-- 83 unit tests and 19 browser tests, all passing.
+- On the practice pricing card: **4 of 4 found, 0 false positives.**
+- 93 unit tests and 20 browser tests, all passing.
+- Plain-language explanations with no API key, for example: *"The space between items in 'Cards' is 23px in the design and 24px on the page. 24px is on the 4px spacing scale and 23px isn't, so 23px is more likely the mistake."*
 - A static results viewer with slider, overlay and diff modes, grouped findings, token hints and contrast notes, deployed at https://qa-your-figma-design.vercel.app. On the live site `/run` shows as disabled and `/api/run` returns 403, as intended.
 
 ## Limitations
@@ -77,7 +83,7 @@ I built this with Claude Code, and I used it in a structured way rather than jus
 - Pairing relies on text. Decorative elements without text are usually unpaired and only covered by the pixel diff.
 - It compares design to page. It doesn't lint the Figma file itself (detached styles, layer names, missing auto layout).
 - The "hand-sized fill" heuristic doesn't account for min/max widths or wrapping rows.
-- The saved example uses template explanations. A fresh live run was blocked because Figma's API rate-limited the token. The Claude path is unit-tested with a mock but hasn't been run live in this repo.
+- The saved examples use template explanations. I chose not to pay for API calls, so the Claude path is unit-tested with a mock but hasn't run live. A fresh live Figma run was also blocked because Figma's API rate-limited the token, so the practice card's Figma data was exported through the Figma MCP in the API's format. It can be re-recorded with one command once the limit clears.
 
 ## What I'd build next
 
@@ -94,7 +100,7 @@ I built this with Claude Code, and I used it in a structured way rather than jus
 2. **What was the hardest part?**
    Pairing. Figma's layer tree and the DOM don't match. I anchor on text, assign repeated labels by nearest box using a global closest-first greedy, then pair containers as the lowest common ancestor of their children's elements.
 3. **How did you get zero false positives without overfitting?**
-   No rule mentions a demo layer, and a reviewer grepped to confirm it. Each rule is scoped by layout semantics (fixed vs hug vs fill, auto layout vs absolute, packed vs space-between) so it applies to any design. A "knock-on" rule groups symptoms under their cause.
+   No rule mentions a demo layer, and a reviewer grepped to confirm it. Each rule is scoped by layout semantics (fixed vs hug vs fill, auto layout vs absolute, packed vs space-between) so it applies to any design. A "knock-on" rule groups symptoms under their cause. To check, I added a second, differently shaped design with the bugs in the page instead of in Figma. It found 4 of 4 with 0 false positives, after I fixed one real pairing bug that the first demo couldn't trigger.
 4. **How do you stop the LLM from hallucinating defects?**
    It never decides what's wrong. Code measures and assigns IDs, and Claude only writes text for those IDs via a JSON schema. Unknown IDs are dropped, measured values can't be overwritten, and any failure falls back to templates.
 5. **How do you know the tool works?**
@@ -106,6 +112,6 @@ I built this with Claude Code, and I used it in a structured way rather than jus
 8. **What did code review catch?**
    A crash that only appeared from the CLI (a bundler-injected `__name` helper inside a function serialised into the browser), a case where a fixed-height root frame would swallow other findings, and an answer-key test that could have passed vacuously. Each got a regression test.
 9. **What are the main limitations?**
-   Desktop only, text-anchored pairing, design-vs-page only, one heuristic that ignores min/max widths, and the Claude path hasn't run live in this repo.
+   Desktop only, text-anchored pairing, design-vs-page only, one heuristic that ignores min/max widths, and the Claude path hasn't run live, because I chose not to pay for API calls. The templates cover it.
 10. **How did you use AI, and what did you decide yourself?**
     I used a brainstorm → design → plan → build-with-review workflow. I decided the audience, the comparison approach, the scope (no Figma lint), the demo strategy and how secrets were handled. I reviewed rulings the agents made and recorded them in DECISIONS.md. The agents wrote most of the code. Tests, reviews and the answer key are how I verified it.
