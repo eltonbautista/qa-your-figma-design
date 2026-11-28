@@ -172,3 +172,27 @@ One entry per completed plan task. See `CLAUDE.md` for the entry format.
 - *What happens if the API is down?* — Every failure path (no key, timeout, error, malformed JSON, missing items) falls back to template text. The QA run still produces a complete result marked `explainedBy: 'template'`.
 
 **Files changed:** `src/lib/explain/claude.ts`, `src/lib/pipeline.ts`, `tests/unit/explain.test.ts`, `package.json`, `package-lock.json`, `docs/build-log.md`
+
+## Task 9 — Results viewer
+
+**What was built:** The public face of the tool. The home page lists the saved examples with their finding counts. Each result page shows the design and the page screenshot in one compare area with three modes: **Slider** (drag to reveal design over page), **Overlay** (adjustable opacity) and **Diff** (the pixelmatch heatmap). Beside it, the findings list is grouped by category with colour swatches, design → page values and token hints. Clicking a finding outlines its box on the images, and knock-on findings fold into a "related" toggle. A committed example (`mainit-pa-fixture`), generated from recorded data with template text, means the site works with no keys.
+
+**Key decisions:**
+- **Fully static.** Pages read `result.json` at build time with `generateStaticParams`, so the hosted demo needs no server code, Playwright or secrets. Unknown slugs return a real 404.
+- **Outlines positioned in percentages** of the frame size (`x / frame.width * 100%`) inside a container with the frame's aspect ratio. Outlines stay aligned at any screen width without measuring the DOM in JavaScript.
+- **Slider via `clip-path: inset()`** on the top image, driven by a labelled range input. It's accessible, cheap to animate and has no canvas.
+- **Turned off `cacheComponents`/`partialPrefetching`** (the Next 16 starter defaults). With them on, an unknown slug returned 200 instead of 404, and `dynamicParams = false` isn't allowed.
+- **A quiet "inspection instrument" look:** one UI typeface (IBM Plex Sans), a neutral palette with category colours as a consistent key, dark mode via `prefers-color-scheme`, visible focus rings and reduced-motion respected.
+
+**Concepts to know:**
+- *Static generation (SSG):* HTML is built once at deploy time from files, served from a CDN, cheap and fast, with nothing to attack at runtime.
+- *`clip-path: inset(0 X% 0 0)`:* hides the right X% of an element. Moving X with a slider creates a before/after reveal.
+- *Accessible custom controls:* real `<button>`s with `aria-pressed`, a `<label>` tied to the range input and `:focus-visible` styles. Keyboard and screen-reader users get the same tool.
+
+**Interview check:**
+- *Why not let visitors run their own comparisons?* — That needs a Playwright-capable server, shared API keys and abuse protection. For a portfolio, saved results show the same capability at no cost or risk, and anyone can run the full tool locally from the repo.
+- *How do the outlines stay aligned on mobile?* — Boxes are stored in frame pixels and rendered as percentages of a container with the frame's aspect ratio, so they scale with the image.
+
+**Note:** the capture browser test rewrites `fixtures/mainit-pa/page-elements.json` on each run. This run only changed the `body` element's font and colour, and the answer-key result was unaffected.
+
+**Files changed:** `src/app/page.tsx`, `src/app/page.module.css`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/results/[slug]/*`, `src/components/{ResultsViewer,CompareView,FindingsList}.tsx` (+ CSS modules), `src/lib/examples.ts`, `next.config.ts`, `public/examples/mainit-pa-fixture/*`, starter SVGs removed, `fixtures/mainit-pa/page-elements.json`, `tests/e2e/viewer.spec.ts`, `docs/build-log.md`

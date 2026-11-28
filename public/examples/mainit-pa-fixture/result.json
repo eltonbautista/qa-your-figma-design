@@ -1,0 +1,358 @@
+{
+  "slug": "mainit-pa-fixture",
+  "figmaUrl": "https://www.figma.com/design/EwUt6aOlPH32JWYOH5Xr6Z/Untitled?node-id=1-198",
+  "pageUrl": "http://localhost:3100/demo/mainit-pa",
+  "createdAt": "2026-11-28T03:56:39.178Z",
+  "frame": {
+    "width": 1440,
+    "height": 2570
+  },
+  "findings": [
+    {
+      "id": "1:206:text:truncation",
+      "category": "text",
+      "figmaNodeId": "1:206",
+      "layerPath": "Desktop / 1440 › Nav › Links › Delivery areas",
+      "selector": "body:nth-of-type(1) > div:nth-of-type(2) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+      "property": "truncation",
+      "design": "truncated",
+      "page": "full",
+      "designBox": {
+        "x": 760,
+        "y": 34,
+        "w": 84,
+        "h": 24
+      },
+      "pageBox": {
+        "x": 747.84375,
+        "y": 34,
+        "w": 106.46875,
+        "h": 24
+      },
+      "related": [],
+      "explanation": {
+        "title": "Text differs from design",
+        "explanation": "truncation: design is truncated, page is full.",
+        "likelyCause": "The text content or truncation behaviour differs from the design."
+      }
+    },
+    {
+      "id": "1:206:size:width",
+      "category": "size",
+      "figmaNodeId": "1:206",
+      "layerPath": "Desktop / 1440 › Nav › Links › Delivery areas",
+      "selector": "body:nth-of-type(1) > div:nth-of-type(2) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+      "property": "width",
+      "design": 84,
+      "page": 106.47,
+      "designBox": {
+        "x": 760,
+        "y": 34,
+        "w": 84,
+        "h": 24
+      },
+      "pageBox": {
+        "x": 747.84375,
+        "y": 34,
+        "w": 106.46875,
+        "h": 24
+      },
+      "related": [],
+      "explanation": {
+        "title": "Size differs from design",
+        "explanation": "width: design is 84, page is 106.47.",
+        "likelyCause": "The element has a different width or height than the design."
+      }
+    },
+    {
+      "id": "1:218:color:fill",
+      "category": "color",
+      "figmaNodeId": "1:218",
+      "layerPath": "Desktop / 1440 › Hero › Hero Copy › CTAs › Button/Primary",
+      "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+      "property": "fill",
+      "design": "#5B2A87",
+      "page": "#5A2A86",
+      "designBox": {
+        "x": 80,
+        "y": 584,
+        "w": 204,
+        "h": 52
+      },
+      "pageBox": {
+        "x": 80,
+        "y": 584,
+        "w": 203.859375,
+        "h": 52
+      },
+      "token": "Ube/700",
+      "related": [],
+      "explanation": {
+        "title": "Colour differs from design",
+        "explanation": "fill: design is #5B2A87, page is #5A2A86.",
+        "likelyCause": "A colour value was hard-coded or mistyped instead of using the design token."
+      }
+    },
+    {
+      "id": "1:344:spacing:gap",
+      "category": "spacing",
+      "figmaNodeId": "1:344",
+      "layerPath": "Desktop / 1440 › Today's Bake › Cards",
+      "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2)",
+      "property": "gap",
+      "design": 23,
+      "page": 24,
+      "designBox": {
+        "x": 80,
+        "y": 1084,
+        "w": 1280,
+        "h": 478
+      },
+      "pageBox": {
+        "x": 80,
+        "y": 1084,
+        "w": 1280,
+        "h": 478
+      },
+      "related": [],
+      "explanation": {
+        "title": "Spacing differs from design",
+        "explanation": "gap: design is 23, page is 24.",
+        "likelyCause": "A gap or padding value was set differently from the design."
+      }
+    },
+    {
+      "id": "I1:408;1:192:typography:fontSize",
+      "category": "typography",
+      "figmaNodeId": "I1:408;1:192",
+      "layerPath": "Desktop / 1440 › Today's Bake › Cards › ProductCard › Content › Title",
+      "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(2) > h3:nth-of-type(1)",
+      "property": "fontSize",
+      "design": 21,
+      "page": 22,
+      "designBox": {
+        "x": 539.3333740234375,
+        "y": 1385,
+        "w": 361.33331298828125,
+        "h": 28
+      },
+      "pageBox": {
+        "x": 539.65625,
+        "y": 1385,
+        "w": 360.671875,
+        "h": 28
+      },
+      "related": [],
+      "explanation": {
+        "title": "Typography differs from design",
+        "explanation": "fontSize: design is 21, page is 22.",
+        "likelyCause": "A font property was set differently from the design."
+      }
+    },
+    {
+      "id": "I1:408;1:192:typography:fontWeight",
+      "category": "typography",
+      "figmaNodeId": "I1:408;1:192",
+      "layerPath": "Desktop / 1440 › Today's Bake › Cards › ProductCard › Content › Title",
+      "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(2) > div:nth-of-type(2) > h3:nth-of-type(1)",
+      "property": "fontWeight",
+      "design": 700,
+      "page": 600,
+      "designBox": {
+        "x": 539.3333740234375,
+        "y": 1385,
+        "w": 361.33331298828125,
+        "h": 28
+      },
+      "pageBox": {
+        "x": 539.65625,
+        "y": 1385,
+        "w": 360.671875,
+        "h": 28
+      },
+      "related": [],
+      "explanation": {
+        "title": "Typography differs from design",
+        "explanation": "fontWeight: design is 700, page is 600.",
+        "likelyCause": "A font property was set differently from the design."
+      }
+    },
+    {
+      "id": "1:534:radius:cornerRadius",
+      "category": "radius",
+      "figmaNodeId": "1:534",
+      "layerPath": "Desktop / 1440 › Today's Bake › Cards › ProductCard",
+      "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > article:nth-of-type(3)",
+      "property": "cornerRadius",
+      "design": 12,
+      "page": 20,
+      "designBox": {
+        "x": 948.6666259765625,
+        "y": 1084,
+        "w": 411.33331298828125,
+        "h": 478
+      },
+      "pageBox": {
+        "x": 949.328125,
+        "y": 1084,
+        "w": 410.671875,
+        "h": 478
+      },
+      "related": [],
+      "explanation": {
+        "title": "Corner radius differs from design",
+        "explanation": "cornerRadius: design is 12, page is 20.",
+        "likelyCause": "A border-radius value differs from the design."
+      }
+    },
+    {
+      "id": "1:611:size:width",
+      "category": "size",
+      "figmaNodeId": "1:611",
+      "layerPath": "Desktop / 1440 › How It Works › Steps › Frame 47",
+      "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(3)",
+      "property": "width",
+      "design": 368,
+      "page": 410.67,
+      "designBox": {
+        "x": 992,
+        "y": 1882,
+        "w": 368,
+        "h": 244
+      },
+      "pageBox": {
+        "x": 949.328125,
+        "y": 1882,
+        "w": 410.671875,
+        "h": 244
+      },
+      "related": [
+        {
+          "id": "1:614:size:width",
+          "category": "size",
+          "figmaNodeId": "1:614",
+          "layerPath": "Desktop / 1440 › How It Works › Steps › Frame 47 › Wake up to it",
+          "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(3) > h3:nth-of-type(1)",
+          "property": "width",
+          "design": 304,
+          "page": 346.67,
+          "designBox": {
+            "x": 1024,
+            "y": 1978,
+            "w": 304,
+            "h": 28
+          },
+          "pageBox": {
+            "x": 981.328125,
+            "y": 1978,
+            "w": 346.671875,
+            "h": 28
+          },
+          "related": [],
+          "explanation": {
+            "title": "Size differs from design",
+            "explanation": "width: design is 304, page is 346.67.",
+            "likelyCause": "The element has a different width or height than the design."
+          }
+        },
+        {
+          "id": "1:615:size:width",
+          "category": "size",
+          "figmaNodeId": "1:615",
+          "layerPath": "Desktop / 1440 › How It Works › Steps › Frame 47 › Your supot waits at the gate, st",
+          "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(3) > p:nth-of-type(1)",
+          "property": "width",
+          "design": 304,
+          "page": 346.67,
+          "designBox": {
+            "x": 1024,
+            "y": 2022,
+            "w": 304,
+            "h": 48
+          },
+          "pageBox": {
+            "x": 981.328125,
+            "y": 2022,
+            "w": 346.671875,
+            "h": 48
+          },
+          "related": [],
+          "explanation": {
+            "title": "Size differs from design",
+            "explanation": "width: design is 304, page is 346.67.",
+            "likelyCause": "The element has a different width or height than the design."
+          }
+        }
+      ],
+      "explanation": {
+        "title": "Size differs from design",
+        "explanation": "width: design is 368, page is 410.67.",
+        "likelyCause": "The element has a different width or height than the design."
+      }
+    },
+    {
+      "id": "1:612:position:offset",
+      "category": "position",
+      "figmaNodeId": "1:612",
+      "layerPath": "Desktop / 1440 › How It Works › Steps › Frame 47 › Frame 12",
+      "selector": "body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > section:nth-of-type(3) > ol:nth-of-type(1) > li:nth-of-type(3) > span:nth-of-type(1)",
+      "property": "offset",
+      "design": "34,35",
+      "page": "32,32",
+      "designBox": {
+        "x": 1026,
+        "y": 1917,
+        "w": 48,
+        "h": 48
+      },
+      "pageBox": {
+        "x": 981.328125,
+        "y": 1914,
+        "w": 48,
+        "h": 48
+      },
+      "related": [],
+      "explanation": {
+        "title": "Position differs from design",
+        "explanation": "offset: design is 34,35, page is 32,32.",
+        "likelyCause": "The element is offset from where the design places it."
+      }
+    },
+    {
+      "id": "1:624:color:color",
+      "category": "color",
+      "figmaNodeId": "1:624",
+      "layerPath": "Desktop / 1440 › Footer › Legal",
+      "selector": "body:nth-of-type(1) > div:nth-of-type(2) > footer:nth-of-type(1) > p:nth-of-type(2)",
+      "property": "color",
+      "design": "#D2B48C",
+      "page": "#6B5A4B",
+      "designBox": {
+        "x": 895,
+        "y": 2510,
+        "w": 465,
+        "h": 24
+      },
+      "pageBox": {
+        "x": 895.265625,
+        "y": 2510,
+        "w": 464.734375,
+        "h": 24
+      },
+      "token": "Supot/300",
+      "note": "Contrast: design 1.8:1 against #FBF4E6, page 6.0:1 against #FBF4E6",
+      "related": [],
+      "explanation": {
+        "title": "Colour differs from design",
+        "explanation": "color: design is #D2B48C, page is #6B5A4B. Contrast: design 1.8:1 against #FBF4E6, page 6.0:1 against #FBF4E6",
+        "likelyCause": "A colour value was hard-coded or mistyped instead of using the design token."
+      }
+    }
+  ],
+  "unpaired": {
+    "design": 5,
+    "page": 13
+  },
+  "summary": "10 differences found: 1 text, 2 size, 2 colour, 1 spacing, 2 typography, 1 radius, 1 position",
+  "explainedBy": "template"
+}

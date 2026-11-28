@@ -1,69 +1,56 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import { listExamples } from '@/lib/examples';
+import { CATEGORY_LABEL, categoryVar, countByCategory } from '@/lib/categories';
+import styles from './page.module.css';
+import type { CSSProperties } from 'react';
 
 export default function Home() {
+  const examples = listExamples();
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className={styles.main}>
+      <header className={styles.intro}>
+        <p className={styles.eyebrow}>Figma-to-code QA</p>
+        <h1 className={styles.title}>Where the built page drifts from the design</h1>
+        <p className={styles.lead}>
+          The tool reads a Figma frame and a live page, pairs each design layer with the element that renders it, and
+          lists every difference in colour, type, spacing, size, position, radius and text. Each finding is outlined on
+          the two screenshots so you can see it, not just read it.
+        </p>
+      </header>
+
+      <section aria-labelledby="examples-heading">
+        <h2 id="examples-heading" className={styles.sectionHeading}>Saved comparisons</h2>
+        {examples.length === 0 && <p>No saved comparisons yet. Run <code>npm run qa</code> to make one.</p>}
+        <ul className={styles.list}>
+          {examples.map((r) => (
+            <li key={r.slug}>
+              <Link href={`/results/${r.slug}`} className={styles.card}>
+                <span className={styles.cardTop}>
+                  <span className={styles.slug}>{r.slug}</span>
+                  <span className={styles.count}>{r.findings.length} findings</span>
+                </span>
+                <span className={styles.cardSummary}>{r.summary}</span>
+                <span className={styles.keys}>
+                  {countByCategory(r.findings).map(({ category, count }) => (
+                    <span key={category} className={styles.key} style={{ '--cat': categoryVar(category) } as CSSProperties}>
+                      <span className={styles.dot} aria-hidden="true" />
+                      {CATEGORY_LABEL[category]} {count}
+                    </span>
+                  ))}
+                </span>
+                <span className={styles.cardMeta}>
+                  {r.pageUrl.replace(/^https?:\/\//, '')} · <time dateTime={r.createdAt}>{r.createdAt.slice(0, 10)}</time>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <p className={styles.footnote}>
+        The page under test is <Link href="/demo/mainit-pa">a demo bakery landing page</Link> with seven planted defects.
+      </p>
+    </main>
   );
 }

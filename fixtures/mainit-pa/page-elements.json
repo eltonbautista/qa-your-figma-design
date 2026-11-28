@@ -14,7 +14,7 @@
       "h": 2570
     },
     "font": {
-      "family": "Arial",
+      "family": "IBM Plex Sans",
       "size": 16,
       "weight": 400,
       "lineHeight": 19.2,
@@ -22,14 +22,14 @@
     },
     "color": {
       "r": 23,
-      "g": 23,
-      "b": 23,
+      "g": 24,
+      "b": 27,
       "a": 1
     },
     "background": {
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 244,
+      "g": 244,
+      "b": 241,
       "a": 1
     },
     "radius": 0,
