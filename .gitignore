@@ -1,0 +1,11 @@
+.env*.local
+node_modules
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+/test-results
+/playwright-report
+/coverage
+.superpowers/
