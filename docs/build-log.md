@@ -64,3 +64,24 @@ One entry per completed plan task. See `CLAUDE.md` for the entry format.
 - *What did you learn from building the reference page?* — Fixing one defect shifts other measurements. That directly shaped the comparison rules: measure positions relative to the parent, and only compare sizes that the design fixes.
 
 **Files changed:** `src/app/demo/mainit-pa/page.tsx`, `page.module.css`, `fonts.ts`, `scripts/export-art.ts`, `public/demo/mainit-pa/*.svg`, `tests/e2e/demo-page.spec.ts`, `docs/build-log.md`
+
+## Task 4 — Page capture
+
+**What was built:** A `capturePage(url, viewport)` function opens the page in headless Chromium at the Figma frame's size and waits for the network and web fonts to settle. It then takes a full-page screenshot and collects every visible element: position, direct text, colours, border, corner radius and font settings. It also normalises the renamed `next/font` families back to their real names. For the demo it produced 90 elements, saved as a fixture for the pairing tests.
+
+**Key decisions:**
+- **Read computed styles in the browser, not CSS source.** `getComputedStyle` gives what the browser actually rendered, whatever the stylesheet or framework. That's the value to compare against Figma.
+- **Wait for `document.fonts.ready`.** Measuring before web fonts load would report fallback fonts and wrong text sizes as mismatches on every text.
+- **Direct text only.** An element's text is its own text nodes, not its children's. Otherwise a `<section>` would "contain" every heading inside it and pair with the wrong layer.
+- **Fixed after review:** when the CLI runs this code through `tsx`, the bundler wraps named functions in a `__name()` helper that doesn't exist in the browser, so `page.evaluate` would crash. A one-line shim injected with the code fixes it, and a unit test reproduces the failure.
+
+**Concepts to know:**
+- *page.evaluate:* Playwright serialises a function to text and runs it inside the page. That's why the function must be self-contained, and why bundler-added helpers can break it.
+- *Computed vs declared style:* the computed value is the final resolved value after the cascade, inheritance and units (e.g. `rgb(90, 42, 134)`, `22px`). Declared values can be `var(--x)` or `1.375rem`.
+- *Document-relative boxes:* `getBoundingClientRect()` is relative to the viewport. Adding the scroll offset gives coordinates that line up with a full-page screenshot.
+
+**Interview check:**
+- *Why did the capture work in tests but not from the CLI?* — Different transpilers. Playwright's test runner uses Babel, while the CLI uses tsx/esbuild with `keepNames`, which injects `__name()` calls. The serialised function referenced a helper that only exists in Node. A shim plus a VM-based regression test fixed it.
+- *How do you avoid flaky measurements?* — Fixed viewport and device scale factor, wait for network idle *and* fonts, and read computed styles rather than guessing from CSS.
+
+**Files changed:** `src/lib/page/capture.ts`, `src/lib/page/collect.ts`, `tests/e2e/capture.spec.ts`, `tests/unit/collect.test.ts`, `tests/unit/capture-source.test.ts`, `fixtures/mainit-pa/page-elements.json`, `docs/build-log.md`
