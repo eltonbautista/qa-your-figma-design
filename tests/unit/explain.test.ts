@@ -88,6 +88,18 @@ describe('explainFindings', () => {
     expect(out.findings[1].explanation!.explanation).toContain('DESIGNVAL'); // template text
   });
 
+  it('no usable items -> template', async () => {
+    vi.stubEnv('ANTHROPIC_API_KEY', 'test-key');
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    for (const items of [[], [item('made-up')], [{ id: 'a', title: 1 }]]) {
+      const { client } = mockClient(JSON.stringify({ summary: 'S', items }));
+      const out = await explainFindings([finding('a')], [], client);
+      expect(out.explainedBy).toBe('template');
+      expect(out.findings[0].explanation!.explanation).toContain('DESIGNVAL');
+    }
+    warn.mockRestore();
+  });
+
   it('prompt has no images and lists every finding id', async () => {
     vi.stubEnv('ANTHROPIC_API_KEY', 'test-key');
     const child = finding('c:color:p');

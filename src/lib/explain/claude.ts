@@ -128,6 +128,7 @@ export async function explainFindings(findings: Finding[], tokens: Token[], clie
 
     const known = new Set(flatten(findings).map((f) => f.id));
     const byId = new Map(parsed.items.filter((i) => known.has(i.id)).map((i) => [i.id, i]));
+    if (byId.size === 0) throw new Error('no usable items');
     // Fill from templates first so any finding Claude skipped keeps template text.
     const out = fallback.findings.map((f) => apply(f, byId));
     return { findings: out, summary: parsed.summary || fallback.summary, explainedBy: 'claude' };
