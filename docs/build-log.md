@@ -43,3 +43,24 @@ One entry per completed plan task. See `CLAUDE.md` for the entry format.
 - *How did you keep the token out of the repo?* — It lives only in a gitignored `.env.local`, loaded by dotenv inside the script. Nothing prints it, and a leak check confirmed the saved fixture doesn't contain it.
 
 **Files changed:** `src/lib/figma/client.ts`, `src/lib/figma/normalize.ts`, `scripts/record-figma.ts`, `fixtures/mainit-pa/figma-nodes.json`, `tests/unit/normalize.test.ts`, `docs/build-log.md`
+
+## Task 3 — Clean Mainit Pa! demo page
+
+**What was built:** A real web page at `/demo/mainit-pa` that rebuilds the Figma landing page the way it *should* have been designed. The 7 planted bugs are corrected (purple button on the Ube/700 token, 24px card gap, matching card titles, radius 20 on every card, aligned step badges, readable footer text, untruncated nav link), and everything else matches Figma exactly. The illustrations are exported from Figma as SVGs, and the fonts load through `next/font`. This page is the "live page" the QA tool compares against.
+
+**Key decisions:**
+- **Build the reference page myself instead of finding a site.** With a page I control, every difference the tool reports is either a planted bug or a fidelity gap I can explain. That's what makes "7 of 7, 0 false positives" meaningful.
+- **Fix bugs through shared markup, not one-off overrides.** All three cards and all three steps use the same component and class, so the clean page has no hidden asymmetries of its own.
+- **Design values as CSS custom properties** named after the Figma styles (`--ube-700`, `--ink-600`), so the CSS reads like the design system.
+- **Added the `opsz` font axis.** Without it, Fraunces rendered slightly wider than in Figma, the headline wrapped to 4 lines and everything below shifted 72px.
+
+**Concepts to know:**
+- *Knock-on differences:* fixing one bug moves other things. Equal-width steps make steps 1–2 narrower than in Figma (410.7 vs 432px), and a full-width nav link shifts its centred neighbours by about 11px. The comparison rules must not report those as separate defects: auto-layout children aren't position-checked, and stretch-to-fill widths aren't size-checked.
+- *Variable font axes:* fonts like Fraunces have adjustable axes (weight, optical size `opsz`, `SOFT`, `WONK`). Different axis settings change glyph widths, and with them line wrapping.
+- *next/font:* Next.js downloads Google Fonts at build time and self-hosts them, renaming the family (e.g. `__Fraunces_abc123`). The tool must normalise that name.
+
+**Interview check:**
+- *Why not test against a real production site?* — I wouldn't know the right answers. A controlled page with known, planted differences turns the demo into a measurable test: recall (did it find all 7?) and precision (did it flag anything else?).
+- *What did you learn from building the reference page?* — Fixing one defect shifts other measurements. That directly shaped the comparison rules: measure positions relative to the parent, and only compare sizes that the design fixes.
+
+**Files changed:** `src/app/demo/mainit-pa/page.tsx`, `page.module.css`, `fonts.ts`, `scripts/export-art.ts`, `public/demo/mainit-pa/*.svg`, `tests/e2e/demo-page.spec.ts`, `docs/build-log.md`

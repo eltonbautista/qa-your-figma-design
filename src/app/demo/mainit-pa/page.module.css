@@ -1,0 +1,470 @@
+/*
+ * Mainit Pa! demo page. Every value comes from Figma frame 1:198 (fixtures/mainit-pa/figma-nodes.json).
+ * Built for a 1440px viewport, the size of the Figma frame.
+ */
+.page {
+  /* Colour styles */
+  --cream-50: #fbf4e6;
+  --mango-100: #fdf0d2;
+  --mango-400: #f4b63f;
+  --ink-900: #231a14;
+  --ink-600: #6b5a4b;
+  --crust-600: #9c4e1e;
+  --supot-300: #d2b48c;
+  --supot-500: #a8834f;
+  --crumb-200: #ebd3a8;
+  --ube-100: #ece1f5;
+  --ube-600: #6b3a99;
+  --ube-700: #5a2a86;
+  --white: #ffffff;
+
+  /* Text styles: family, size, weight, line height (px), letter spacing (px) */
+  --font-display: var(--font-fraunces), serif;
+  --font-body: var(--font-bricolage), sans-serif;
+
+  width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream-50);
+  color: var(--ink-900);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Text styles ---------- */
+
+/* Brand/Logo */
+.logoText {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 32px;
+  letter-spacing: -0.26px;
+  color: var(--ink-900);
+  white-space: nowrap;
+}
+
+/* Label/SM */
+.label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.04px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Display/XL */
+.headline {
+  font-family: var(--font-display);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 76px;
+  letter-spacing: -1.44px;
+  color: var(--ink-900);
+}
+
+/* Heading/H2 */
+.h2 {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 52px;
+  letter-spacing: -0.44px;
+  color: var(--ink-900);
+  white-space: nowrap;
+}
+
+/* Heading/H3 */
+.h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0;
+  color: var(--ink-900);
+}
+
+/* Body/LG */
+.subhead,
+.lead,
+.ctaLead {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: 0;
+  color: var(--ink-600);
+}
+
+.lead,
+.ctaLead {
+  white-space: nowrap;
+}
+
+.ctaLead {
+  color: var(--ink-900);
+}
+
+/* Body/MD */
+.body,
+.link,
+.trustText,
+.legal {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: var(--ink-600);
+}
+
+.link,
+.trustText,
+.legal {
+  white-space: nowrap;
+}
+
+/* Price/LG */
+.price {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0;
+  color: var(--crust-600);
+  white-space: nowrap;
+}
+
+.onUbe {
+  color: var(--cream-50);
+}
+
+/* ---------- Buttons (Button/MD text) ---------- */
+
+.button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.buttonSmall {
+  padding: 12px 20px;
+  background-color: var(--ink-900);
+  color: var(--white);
+}
+
+.buttonPrimary {
+  padding: 16px 32px;
+  background-color: var(--ube-700);
+  color: var(--white);
+}
+
+/* The 2px inside stroke counts toward layout in Figma, so it adds to the 16/32 padding */
+.buttonGhost {
+  padding: 16px 32px;
+  border: 2px solid var(--ink-900);
+  background-color: transparent;
+  color: var(--ink-900);
+}
+
+/* ---------- Nav ---------- */
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 80px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sunMark {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.link {
+  color: var(--ink-900);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 64px 80px 96px;
+}
+
+.heroCopy {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 640px;
+}
+
+.eyebrowPill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--mango-100);
+  color: var(--crust-600);
+}
+
+.dot {
+  display: block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--crust-600);
+}
+
+.headline,
+.subhead {
+  align-self: stretch;
+}
+
+.ctas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.trust {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.divider {
+  display: block;
+  flex: none;
+  width: 1px;
+  height: 16px;
+  background: var(--supot-500);
+}
+
+.heroArt {
+  display: block;
+  flex: none;
+  width: 592px;
+  height: 540px;
+}
+
+.banig {
+  display: block;
+  width: 1440px;
+  height: 28px;
+}
+
+/* ---------- Section header (shared) ---------- */
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.eyebrow {
+  color: var(--crust-600);
+}
+
+.eyebrowMango {
+  color: var(--mango-400);
+}
+
+/* ---------- Today's Bake ---------- */
+
+.bake {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 96px 80px;
+}
+
+.cards {
+  display: flex;
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px 16px 24px;
+  border: 1px solid var(--supot-300);
+  border-radius: 20px;
+  background: var(--white);
+}
+
+.cardImage {
+  position: relative;
+  height: 260px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tintMango {
+  background: var(--mango-100);
+}
+
+.tintUbe {
+  background: var(--ube-100);
+}
+
+.tintCrumb {
+  background: var(--crumb-200);
+}
+
+.cardArt {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  display: block;
+  width: 368px;
+  height: 260px;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 8px 0;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+}
+
+/* ---------- How It Works ---------- */
+
+.how {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 96px 80px;
+  background: var(--ube-700);
+}
+
+.steps {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+  height: 244px;
+  padding: 32px;
+  border-radius: 20px;
+  background: var(--ube-600);
+  overflow: hidden;
+}
+
+.step > .h3,
+.step > .body {
+  align-self: stretch;
+}
+
+.badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--mango-400);
+}
+
+.badgeNumber {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--ink-900);
+}
+
+.stepBody {
+  color: var(--ube-100);
+}
+
+/* ---------- CTA Band ---------- */
+
+.ctaBand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px;
+  background: var(--supot-300);
+}
+
+.ctaCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 80px;
+  background: var(--cream-50);
+}
+
+.legal {
+  color: var(--ink-600);
+}
