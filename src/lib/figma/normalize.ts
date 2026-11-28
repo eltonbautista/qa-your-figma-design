@@ -31,6 +31,32 @@ function fontOf(s: FNode): Font {
   };
 }
 
+/**
+ * Figma shares an auto-layout parent's free space equally between its FILL children on the main
+ * axis. A FILL child whose size disagrees with the size most of its FILL siblings share was sized
+ * by hand (stale geometry), so treat it as fixed. With no clear majority nothing is changed.
+ */
+function markHandSizedFill(elements: DesignElement[], fillW: Set<string>, fillH: Set<string>): void {
+  const byId = new Map(elements.map((e) => [e.id, e]));
+  for (const parent of elements) {
+    if (!parent.layout) continue;
+    const row = parent.layout.direction === 'row';
+    const fills = row ? fillW : fillH;
+    const kids = parent.childIds.map((id) => byId.get(id)!).filter((k) => fills.has(k.id));
+    if (kids.length < 3) continue;
+    const sizeOf = (k: DesignElement) => Math.round((row ? k.box.w : k.box.h) * 100) / 100;
+    const counts = new Map<number, number>();
+    for (const k of kids) counts.set(sizeOf(k), (counts.get(sizeOf(k)) ?? 0) + 1);
+    const [majority, n] = [...counts].sort((a, b) => b[1] - a[1])[0];
+    if (n * 2 <= kids.length) continue;
+    for (const k of kids) {
+      if (sizeOf(k) === majority) continue;
+      if (row) k.fixedWidth = true;
+      else k.fixedHeight = true;
+    }
+  }
+}
+
 export function normalizeFigma(
   raw: unknown,
   nodeId: string,
@@ -45,6 +71,8 @@ export function normalizeFigma(
   const elements: DesignElement[] = [];
   const tokens: Token[] = [];
   const seen = new Set<string>();
+  const fillW = new Set<string>();
+  const fillH = new Set<string>();
 
   const walk = (n: FNode, parentId: string | null, parentPath: string, parentIgnored: boolean): void => {
     const path = parentPath ? `${parentPath} › ${n.name}` : n.name;
@@ -56,6 +84,8 @@ export function normalizeFigma(
     const visibleChildren: FNode[] = (n.children ?? []).filter((c: FNode) => c.visible !== false);
     const isText = n.type === 'TEXT';
     const paint = solid(n.fills);
+    if (n.layoutSizingHorizontal === 'FILL') fillW.add(n.id);
+    if (n.layoutSizingVertical === 'FILL') fillH.add(n.id);
     const el: DesignElement = {
       id: n.id,
       name: n.name,
@@ -75,6 +105,9 @@ export function normalizeFigma(
       el.truncated = n.style.textTruncation === 'ENDING';
       el.fixedWidth = n.style.textAutoResize !== 'WIDTH_AND_HEIGHT';
       el.fixedHeight = !['WIDTH_AND_HEIGHT', 'HEIGHT'].includes(n.style.textAutoResize);
+      // A text layer stretched by its auto-layout parent follows the parent, not a fixed size.
+      if (n.layoutSizingHorizontal === 'FILL') el.fixedWidth = false;
+      if (n.layoutSizingVertical === 'FILL') el.fixedHeight = false;
     } else {
       if (paint) el.fill = paint;
       if (n.layoutSizingHorizontal) el.fixedWidth = n.layoutSizingHorizontal === 'FIXED';
@@ -108,5 +141,6 @@ export function normalizeFigma(
   };
 
   walk(root, null, '', false);
+  markHandSizedFill(elements, fillW, fillH);
   return { frame, elements, tokens };
 }

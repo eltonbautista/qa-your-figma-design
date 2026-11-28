@@ -106,3 +106,25 @@ One entry per completed plan task. See `CLAUDE.md` for the entry format.
 - *How do you handle the same label appearing several times?* — Every candidate gets a box distance, and pairs are assigned globally from the smallest distance up. Each copy lands on its nearest element, and each page element is used once.
 
 **Files changed:** `src/lib/compare/pair.ts`, `tests/unit/pair.test.ts`, `docs/build-log.md`
+
+## Task 6 — Comparison rules, contrast, tokens, knock-on suppression
+
+**What was built:** For every paired element, the tool now checks colour, typography, spacing (gap and padding), position, size, corner radius and text. Each difference becomes a neutral finding, "design: X, page: Y". Colour findings name the nearest design token (e.g. `#5B2A87` is one step off `Ube/700`), and text colour findings include WCAG contrast on both sides ("1.8:1 in design, 6.0:1 on page"). A suppression pass folds knock-on size differences under the finding that caused them. On the real fixtures the result is **all 7 planted bugs as top-level findings and 0 false positives** (10 top-level findings in total: the 7 bugs, an extra width finding on bug #7's node, and the unlisted step-3 width).
+
+**Key decisions:**
+- **Measure geometry, not CSS.** Gap and padding are computed from the children's boxes on both sides, so they compare correctly whether the page uses flex `gap`, margins or grid.
+- **Each check only where it's meaningful.** Size is compared only for layers Figma marks fixed. Position only for children of frames without auto layout. Gap only for packed (not space-between) rows. Each rule exists to stop one specific false positive, such as text that sizes itself, or nav links that a centred row moves around.
+- **Exact colour and font matching.** Bug #1 differs by 1 per RGB channel, so any colour tolerance would miss it. Tolerances only loosen where rendering really varies: ±0.5 on line height and letter spacing, ±1px on position and size.
+- **Fold only size findings.** Folding every category under a parent finding would have hidden bug #5 (a misaligned badge) under the step-3 width finding.
+- **A "hand-sized FILL" heuristic.** Figma shares space equally between "fill" siblings, so a fill child with a different width was overridden by hand and is treated as fixed. That's how the step-3 width is caught. The reviewer noted it doesn't yet account for min/max widths or wrapping rows.
+
+**Concepts to know:**
+- *Precision vs recall:* recall is "did we find all the real bugs?" (7/7) and precision is "is everything we report real?" (0 false positives). Tightening one usually costs the other. Here, each rule's scope is what lets both hold.
+- *WCAG contrast ratio:* linearise sRGB, compute relative luminance `0.2126R + 0.7152G + 0.0722B`, then `(L_light + 0.05) / (L_dark + 0.05)`. AA needs 4.5:1 for body text.
+- *Knock-on suppression:* one root cause (step 3 narrower) produces several symptoms (its text boxes narrower). Grouping them under the root keeps the report readable and the false-positive count honest.
+
+**Interview check:**
+- *How did you get zero false positives without overfitting to the demo?* — No rule names a Mainit layer or node ID (the reviewer grepped for it). Every rule is scoped by layout semantics (fixed vs hug vs fill, auto layout vs absolute, packed vs space-between), and each exists because it prevents a whole class of false positives, not one instance.
+- *Why doesn't the tool say which side is wrong?* — It can't know. Sometimes the design is wrong (all 7 bugs here) and sometimes the code is. It reports neutrally and uses tokens as a hint: "the page matches Ube/700, the design is one shade off".
+
+**Files changed:** `src/lib/compare/color.ts`, `src/lib/compare/rules.ts`, `src/lib/compare/suppress.ts`, `src/lib/figma/normalize.ts`, `tests/unit/color.test.ts`, `tests/unit/rules.test.ts`, `tests/unit/normalize.test.ts`, `DECISIONS.md`, `docs/build-log.md`

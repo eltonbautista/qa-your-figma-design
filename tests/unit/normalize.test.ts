@@ -61,4 +61,28 @@ describe('normalizeFigma', () => {
     expect(h3?.font?.size).toBe(22);
     expect(h3?.font?.weight).toBe(600);
   });
+  it('FILL text is not fixed width', () => {
+    expect(el('1:604').fixedWidth).toBe(false);
+    expect(el('I1:408;1:192').fixedWidth).toBe(false);
+    expect(el('1:604').fixedHeight).toBe(false);
+  });
+  it('FILL text vertical is not fixed height', () => {
+    const r = JSON.parse(JSON.stringify(raw));
+    type N = { id: string; children?: N[]; style: { textAutoResize: string }; layoutSizingVertical?: string };
+    const find = (n: N): N | undefined => (n.id === '1:604' ? n : (n.children ?? []).map(find).find(Boolean));
+    const t = find(r.nodes['1:198'].document)!;
+    t.style.textAutoResize = 'NONE';
+    t.layoutSizingVertical = 'FILL';
+    const e = normalizeFigma(r, '1:198', MAINIT_IGNORE).elements.find((x) => x.id === '1:604')!;
+    expect(e.fixedHeight).toBe(false);
+    expect(e.fixedWidth).toBe(false);
+  });
+  it('FILL child out of step with its FILL siblings is treated as fixed', () => {
+    // Steps: 1:601 and 1:606 FILL at 432, 1:611 FILL but 368 — Figma would make FILL siblings equal,
+    // so 368 was set by hand and is effectively fixed. The majority stays not fixed.
+    expect(el('1:611').fixedWidth).toBe(true);
+    expect(el('1:601').fixedWidth).toBe(false);
+    expect(el('1:606').fixedWidth).toBe(false);
+    expect(el('1:345').fixedWidth).toBe(false);
+  });
 });
