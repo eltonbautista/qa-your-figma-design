@@ -217,3 +217,32 @@ One entry per completed plan task. See `CLAUDE.md` for the entry format.
 - *Why have both a CLI and a form?* — The CLI is scriptable and testable. The form is friendlier for demos. Both are thin wrappers around one function.
 
 **Files changed:** `src/app/run/page.tsx` (+ form component and styles), `src/app/api/run/route.ts`, `src/app/page.tsx`, `tests/unit/run-route.test.ts`, `docs/build-log.md`
+
+## Task 11 — Real run, README, final review fixes, case study
+
+**What was built:** A README covering what the tool is, how it works, the answer key, running it locally, tests, deploying and limitations, with a screenshot of the viewer. A final whole-branch review on the most capable model then led to one fix wave:
+- a fixed-height root frame no longer swallows other findings;
+- non-rgb colours (`oklch`, `lab`, `color()`) are normalised through a 1×1 canvas;
+- the answer-key test can no longer pass on an empty key;
+- the capture test no longer rewrites the committed fixture;
+- `/api/run` rejects cross-site and malformed requests;
+- `explainedBy` reports honestly;
+- the README was corrected.
+
+The case study (`docs/case-study.md`) was written from this log.
+
+**Key decisions:**
+- **No fake "live" example.** The fresh live run was blocked: Figma's API returned HTTP 429 with a ~4.6-day retry-after on the Starter plan, after the earlier recording and export calls. Rather than copying the fixture result under the live name, the README says the live re-run is pending. The Done condition still rests on real data, because the fixture *is* a live API response recorded earlier the same day.
+- **One fix wave, then one re-review**, instead of fixing findings one by one. That's cheaper and keeps the reviewed scope clear.
+- **No deploy.** Publishing to Vercel is public and needs the owner's account, so the app is deploy-ready and the steps are documented.
+
+**Concepts to know:**
+- *API rate limits:* a 429 with `Retry-After` means "stop until then". Recorded fixtures are exactly what keep development and tests going when an API says no.
+- *CSRF on local tools:* a browser page can POST `text/plain` to `localhost` without a CORS preflight. Requiring `application/json` and checking `Origin` blocks it.
+- *Colour spaces in CSS:* modern CSS colours (`oklch`) are computed and reported as-is by Chrome, so any tool that reads computed colours must convert them to sRGB before comparing.
+
+**Interview check:**
+- *What did the final review catch that per-task reviews missed?* — Cross-cutting cases. A fixed-height root frame would become a fold host for every size finding, which only shows up when you think about the whole pipeline on a different design. Also modern colour formats that the demo never used.
+- *What would you do differently?* — Budget API calls. I'd export art and record fixtures in one pass, and cache responses locally, to avoid exhausting a low rate-limit tier.
+
+**Files changed:** `README.md`, `docs/images/viewer.png`, `src/lib/compare/{rules,suppress}.ts`, `src/lib/page/collect.ts`, `src/app/api/run/route.ts`, `src/lib/explain/claude.ts`, `tests/e2e/{answer-key,capture,collect-colors}.spec.ts`, `tests/helpers/answer-key.ts`, `tests/unit/{rules,run-route,explain}.test.ts`, `docs/case-study.md`, `docs/build-log.md`
