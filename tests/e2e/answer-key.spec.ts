@@ -6,10 +6,13 @@ import { PNG } from 'pngjs';
 import { runQa } from '@/lib/pipeline';
 import { MAINIT_IGNORE } from '@/lib/figma/normalize';
 import { explainWithTemplates } from '@/lib/explain/templates';
-import { FIXTURE_DIR, expected, falsePositives, missingBugs } from '../helpers/answer-key';
+import { CATEGORY, FIXTURE_DIR, expected, falsePositives, missingBugs } from '../helpers/answer-key';
 
 test('answer key: all 7 bugs found, 0 false positives', async () => {
   test.setTimeout(120_000);
+  // Guard against a vacuous pass: the key must list all 7 bugs, each with a category to check.
+  expect(expected.bugs, 'expected.bugs').toHaveLength(7);
+  for (const b of expected.bugs) expect(CATEGORY[b.id], `CATEGORY for bug ${b.id}`).toBeDefined();
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-answer-key-'));
   const figma = {
     raw: JSON.parse(fs.readFileSync(path.join(FIXTURE_DIR, 'figma-nodes.json'), 'utf8')),
@@ -28,7 +31,8 @@ test('answer key: all 7 bugs found, 0 false positives', async () => {
   expect(missingBugs(result.findings), 'missing bugs').toEqual([]);
   expect(falsePositives(result.findings), 'false positives').toEqual([]);
   expect(result.explainedBy).toBe('template');
-  console.log(`answer key: found ${expected.bugs.length - missingBugs(result.findings).length}/7, FP ${falsePositives(result.findings).length}`);
+  const total = expected.bugs.length;
+  console.log(`answer key: found ${total - missingBugs(result.findings).length}/${total}, FP ${falsePositives(result.findings).length}`);
 
   for (const f of ['result.json', 'figma.png', 'page.png', 'diff.png']) {
     expect(fs.existsSync(path.join(outDir, f)), f).toBe(true);

@@ -144,8 +144,9 @@ export function compareElements(
       }
     }
 
-    // size (fixed-size layers only; never for a layer sharing its parent's page element)
-    if (!shared) {
+    // size (fixed-size layers only; never for a layer sharing its parent's page element, and never
+    // for the root frame: it pairs to the page's outer wrapper, whose height follows the content)
+    if (!shared && d.parentId !== null) {
       if (d.fixedWidth && Math.abs(d.box.w - p.box.w) > TOLERANCE.size) {
         add(d, p, 'size', 'width', round2(d.box.w), round2(p.box.w));
       }

@@ -6,7 +6,7 @@ import { pairElements } from '@/lib/compare/pair';
 import { compareElements } from '@/lib/compare/rules';
 import { suppressKnockOn } from '@/lib/compare/suppress';
 import type { Category, Finding, PageElement } from '@/lib/types';
-import { expected, findingsOnBug, falsePositives } from '../helpers/answer-key';
+import { CATEGORY, expected, findingsOnBug, falsePositives, missingBugs, bugNode } from '../helpers/answer-key';
 
 const fx = (f: string) => JSON.parse(fs.readFileSync(path.join(__dirname, '../../fixtures/mainit-pa', f), 'utf8'));
 const { elements: design, tokens } = normalizeFigma(fx('figma-nodes.json'), '1:198', MAINIT_IGNORE);
@@ -37,6 +37,10 @@ describe('compareElements', () => {
 });
 
 describe('Mainit Pa answer key', () => {
+  it('answer key is complete (no vacuous pass)', () => {
+    expect(expected.bugs).toHaveLength(7);
+    for (const b of expected.bugs) expect(CATEGORY[b.id], `bug ${b.id}`).toBeDefined();
+  });
   it('finds all 7', () => {
     for (const b of expected.bugs) expect(onBug(b.id).length, `bug ${b.id}`).toBeGreaterThan(0);
   });
@@ -120,5 +124,37 @@ describe('suppressKnockOn', () => {
   it('keeps size top-level when no ancestor has a finding', () => {
     const out = suppressKnockOn([mk('1:614', 'size', 'width')], design);
     expect(out).toHaveLength(1);
+  });
+  it('never uses the root frame as a fold host', () => {
+    const root = design.find((d) => d.parentId === null)!;
+    const rootFill = mk(root.id, 'color', 'fill');
+    const stepWidth = mk('1:611', 'size', 'width');
+    const out = suppressKnockOn([rootFill, stepWidth], design);
+    expect(out.map((f) => f.id)).toEqual([rootFill.id, stepWidth.id]);
+    expect(out[0].related).toEqual([]);
+  });
+});
+
+describe('root frame size', () => {
+  // Probe: the root frame has a fixed height and the page's outer wrapper is 200px taller.
+  const root = design.find((d) => d.parentId === null)!;
+  const rootPageId = pairs.get(root.id)!;
+  const forcedDesign = design.map((d) => (d.id === root.id ? { ...d, fixedHeight: true } : d));
+  const tallerPage = page.map((p) => (p.id === rootPageId ? { ...p, box: { ...p.box, h: p.box.h + 200 } } : p));
+  const probeRaw = compareElements(forcedDesign, tallerPage, pairs, tokens);
+  const probeTop = suppressKnockOn(probeRaw, forcedDesign);
+
+  it('is never size-checked', () => {
+    expect(probeRaw.some((f) => f.figmaNodeId === root.id && f.category === 'size')).toBe(false);
+    expect(probeTop.some((f) => f.figmaNodeId === root.id)).toBe(false);
+  });
+  it('does not swallow bug #7 or step-3 size findings', () => {
+    const topLevel = (node: string) => probeTop.some((f) => f.figmaNodeId === node && f.category === 'size' && f.property === 'width');
+    expect(topLevel(bugNode(7)), 'bug 7 width').toBe(true);
+    expect(topLevel('1:611'), '1:611 width').toBe(true);
+  });
+  it('answer key still 7/7, FP 0', () => {
+    expect(missingBugs(probeTop)).toEqual([]);
+    expect(falsePositives(probeTop)).toEqual([]);
   });
 });

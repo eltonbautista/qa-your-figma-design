@@ -1,8 +1,8 @@
 import type { DesignElement, Finding } from '@/lib/types';
 
 /**
- * Fold knock-on `size` findings into the nearest design ancestor that has a finding of its own
- * (a child resized because its parent was resized). Every other category stays top-level:
+ * Fold knock-on `size` findings into the nearest non-root design ancestor that has a finding of its
+ * own (a child resized because its parent was resized). Every other category stays top-level:
  * position, spacing etc. are measured relative to the parent, so they are not knock-ons.
  * Returns top-level findings in their original order, with folded findings in `related`.
  */
@@ -14,9 +14,11 @@ export function suppressKnockOn(findings: Finding[], design: DesignElement[]): F
 
   const host = (f: Finding): Finding | undefined => {
     for (let id = designById.get(f.figmaNodeId)?.parentId ?? null; id !== null; ) {
-      const h = firstByNode.get(id);
+      const parentId = designById.get(id)?.parentId ?? null;
+      // The root frame is never a host: any finding on it would swallow every size finding.
+      const h = parentId === null ? undefined : firstByNode.get(id);
       if (h) return h;
-      id = designById.get(id)?.parentId ?? null;
+      id = parentId;
     }
     return undefined;
   };
