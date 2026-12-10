@@ -13,8 +13,10 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
+    "@sparticuz/chromium": "^158.0.1",
     "next": "16.4.6",
     "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.65.1",
     "pngjs": "^7.0.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"
