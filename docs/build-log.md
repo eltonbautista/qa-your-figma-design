@@ -345,3 +345,21 @@ The case study (`docs/case-study.md`) was written from this log.
 - *What is the most dangerous bug in a QA tool?* — Saying "all good" when it checked nothing. A false alarm costs a minute; a false pass costs trust.
 
 **Files changed:** `src/lib/check.ts`, `src/lib/compare/{pair,rules}.ts`, `src/lib/figma/{normalize,url}.ts`, `src/lib/pipeline.ts`, `src/lib/types.ts`, `src/lib/explain/templates.ts`, `tests/unit/check.test.ts`
+
+## Public launch 4 — Import a design from a Figma SVG export, no token needed
+
+**What was built:** A frame exported from Figma as SVG can be compared directly. The importer reads text, fonts, sizes, colours, corner radii and positions. On the Mainit Pa! frame it finds all 7 planted bugs, the same as the API route.
+
+**Key decisions:**
+- **SVG as the no-token route.** Figma's API allows View seats up to 20 calls a month and needs a token. Exporting is free. A PNG has no measurable values, and `.fig` is an undocumented format.
+- **Work out parents from geometry.** An SVG has no auto layout, so each layer belongs to the smallest rectangle around it.
+- **Report each shift once.** Without auto layout, one taller section moves everything below it. The first layer that shows a shift is reported and later ones with the same shift are skipped.
+- **Say "not known" instead of guessing.** Figma leaves the weight of variable fonts out of the file, so weight is only compared when it is stated.
+
+**Concepts to know:**
+- *Baseline vs box:* SVG places text by the line the letters sit on, CSS by the box around them. The page side is converted to a baseline so both measure the same thing.
+
+**Interview check:**
+- *What does the SVG route miss?* — Padding and gaps are inferred instead of read, token names are gone, and weight is sometimes absent. The interface says so.
+
+**Files changed:** `src/lib/design/svg.ts`, `fixtures/mainit-pa/figma-frame.svg`, `tests/unit/svg.test.ts`, `tests/e2e/svg-key.spec.ts`, `tests/helpers/svg.ts`
