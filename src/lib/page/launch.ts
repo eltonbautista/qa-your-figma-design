@@ -44,10 +44,24 @@ export function fontConfig(fontsDir = FONTS_DIR): string {
 /** Flags in the package's defaults that weaken the browser and are not needed to take a screenshot. */
 const DROP_FLAGS = new Set(['--disable-web-security', '--allow-running-insecure-content', "--headless='shell'"]);
 
+/**
+ * Unpacks Chromium once per server. The package returns the path as soon as the file exists, so a
+ * second visitor arriving mid-unpack would otherwise start half a browser.
+ */
+let unpacked: Promise<string> | null = null;
+async function chromiumPath(): Promise<string> {
+  const { default: serverless } = await import('@sparticuz/chromium');
+  unpacked ??= serverless.executablePath();
+  return unpacked.catch((e) => {
+    unpacked = null;
+    throw e;
+  });
+}
+
 /** Chromium built for serverless functions, used on Vercel. */
 export const launchServerlessChromium: Launch = async ({ proxyServer } = {}) => {
   const { default: serverless } = await import('@sparticuz/chromium');
-  const executablePath = await serverless.executablePath();
+  const executablePath = await chromiumPath();
   const dir = path.join(os.tmpdir(), 'qa-fonts');
   fs.mkdirSync(dir, { recursive: true });
   const conf = path.join(dir, 'fonts.conf');

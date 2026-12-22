@@ -3,7 +3,7 @@ import { UserFacingError } from '@/lib/user-error';
 
 const API = 'https://api.figma.com/v1';
 const TIMEOUT_MS = 45_000;
-const MAX_JSON = 80 * 1024 * 1024;
+const MAX_JSON = 50 * 1024 * 1024;
 const MAX_IMAGE = 25 * 1024 * 1024;
 
 function wait(seconds: number): string {

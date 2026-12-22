@@ -42,13 +42,15 @@ export async function POST(request: Request): Promise<Response> {
     const checked = await checkPageUrl(target.url, { allowPrivate });
     if (!checked.ok) throw new UserFacingError(checked.reason);
 
-    return ndjson(async (send) => {
+    return ndjson(async (send, gone) => {
       const release = await slots.take(30_000, () => send({ type: 'stage', stage: 'waiting' }));
       let proxy: GuardProxy | null = null;
       try {
+        if (gone.aborted) return;
         if (!allowPrivate) proxy = await startGuardProxy();
         const capture = await capturePage(checked.url.href, viewportFor(design.frame), {
           proxyServer: proxy?.server,
+          signal: gone,
           onStage: (stage) => send({ type: 'stage', stage }),
         });
         send({ type: 'stage', stage: 'comparing' });

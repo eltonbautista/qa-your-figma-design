@@ -55,8 +55,9 @@ export function errorResponse(e: unknown, where: string): Response {
  * Streams one JSON object per line. Progress reaches the browser as it happens, and a streamed
  * response isn't held to Vercel's 4.5 MB limit, which full-page screenshots can pass.
  */
-export function ndjson(work: (send: (line: object) => void) => Promise<void>, where: string): Response {
+export function ndjson(work: (send: (line: object) => void, gone: AbortSignal) => Promise<void>, where: string): Response {
   const encoder = new TextEncoder();
+  const gone = new AbortController();
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       let open = true;
@@ -69,11 +70,14 @@ export function ndjson(work: (send: (line: object) => void) => Promise<void>, wh
         }
       };
       try {
-        await work(send);
+        await work(send, gone.signal);
       } catch (e) {
         send({ type: 'error', message: publicError(e, where).message });
       }
-      if (open) controller.close();
+      if (open && !gone.signal.aborted) controller.close();
+    },
+    cancel() {
+      gone.abort(); // the visitor closed the tab
     },
   });
   return new Response(stream, { headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' } });

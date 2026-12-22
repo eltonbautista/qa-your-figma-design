@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { applyIgnore, checkDesign, isConclusive } from '@/lib/check';
 import { similarity } from '@/lib/compare/pair';
+import { parsePage } from '@/lib/page/parse';
 import { parseFigmaLink } from '@/lib/figma/url';
 import type { DesignElement, PageElement, RGBA } from '@/lib/types';
 
@@ -82,4 +83,25 @@ it('thousands of identical labels finish quickly', () => {
   const t0 = Date.now();
   run([d('root', null, { childIds: many.map((m) => m.id) }), ...many], [p('0', null), ...page]);
   expect(Date.now() - t0).toBeLessThan(3000);
+});
+
+describe('a page that lies about itself', () => {
+  const raw = (o: object) => ({ id: '0', parentId: null, childIds: ['0'], tag: 'div', selector: '', box: {}, font: {}, ...o });
+  it('cannot create loops, duplicates or orphans', () => {
+    const out = parsePage([raw({ parentId: '0' }), raw({ childIds: ['1', '0'] }), raw({}), raw({ id: '1', parentId: '0' }), raw({ id: '2', parentId: '9' }), null, 7]);
+    expect(out.map((e) => [e.id, e.parentId, e.childIds])).toEqual([['0', null, ['1']], ['1', '0', []]]);
+  });
+  it('cannot send endless text or a non-list', () => {
+    expect(parsePage([raw({ text: 'x'.repeat(1e6) })])[0].text).toHaveLength(2000);
+    expect(parsePage({ length: 5 })).toEqual([]);
+  });
+});
+
+it('thousands of long, nearly equal texts finish quickly', () => {
+  const long = (i: number) => `${'lorem ipsum dolor '.repeat(100)}${i}`;
+  const many = Array.from({ length: 300 }, (_, i) => text(`t${i}`, long(i)));
+  const page = Array.from({ length: 5000 }, (_, i) => p(String(i + 1), '0', { text: `${long(i)} b` }));
+  const t0 = Date.now();
+  run([d('root', null, { childIds: many.map((m) => m.id) }), ...many], [p('0', null), ...page]);
+  expect(Date.now() - t0).toBeLessThan(4000);
 });

@@ -110,6 +110,7 @@ npm run e2e     # browser tests: capture, checker, viewer, answer keys
 - **Some sites block automated browsers.** You get an error or a "this doesn't look like the same screen" result.
 - **Fonts.** The server has web fonts plus stand-ins for Arial, Times and Courier. Pages using other system fonts can wrap differently.
 - **Animated or personalised pages** can differ between checks.
+- Designs up to 12,000px tall, and up to 1,000 rows in a result.
 - Size findings fold under any ancestor that has a finding, so a child's own size difference can end up inside its parent's.
 - The root frame's height isn't checked, since page height follows the content.
 - Two accepted risks: Chromium runs without its own sandbox on Vercel, as serverless hosts require (its environment variables are hidden from it and nothing is stored on the machine), and rate limits are per server instance.

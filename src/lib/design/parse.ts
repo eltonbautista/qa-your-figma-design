@@ -1,7 +1,7 @@
 import type { Box, DesignElement, DesignFont, DesignSource, RGBA, Token } from '@/lib/types';
 import { UserFacingError } from '@/lib/user-error';
 
-export const DESIGN_LIMITS = { minWidth: 200, maxWidth: 4000, maxHeight: 20_000, elements: 6000, tokens: 1000, text: 5000, name: 300, path: 2000 } as const;
+export const DESIGN_LIMITS = { minWidth: 200, maxWidth: 4000, maxHeight: 12_000, elements: 6000, tokens: 1000, text: 5000, name: 300, path: 2000 } as const;
 
 type Obj = Record<string, unknown>;
 const bad = (what: string): never => {
@@ -84,10 +84,11 @@ export function parseDesign(raw: unknown): DesignSource {
 
   // Parents must come first. That also rules out loops, which the comparison would follow forever.
   const seen = new Set<string>();
-  const all = new Set(elements.map((e) => e.id));
+  const byId = new Map(elements.map((e) => [e.id, e]));
   for (const e of elements) {
     if (seen.has(e.id) || (e.parentId !== null && !seen.has(e.parentId))) bad('layer order');
-    if (!e.childIds.every((c) => all.has(c) && !seen.has(c) && c !== e.id)) bad('children');
+    // Each child belongs to one parent. Otherwise a small file could describe millions of pairs.
+    if (new Set(e.childIds).size !== e.childIds.length || !e.childIds.every((c) => byId.get(c)?.parentId === e.id)) bad('children');
     seen.add(e.id);
   }
 

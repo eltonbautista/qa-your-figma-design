@@ -72,6 +72,20 @@ describe('guard proxy', () => {
     expect(lookup).toHaveBeenCalledTimes(1);
   });
 
+  it('survives a site that answers with an impossible status', async () => {
+    const port = await listen(net.createServer((s) => s.end('HTTP/1.1 099 X\r\nContent-Length: 0\r\n\r\n')));
+    const p = await proxy({ allow: () => true });
+    await talk(p, `GET http://127.0.0.1:${port}/ HTTP/1.1\r\nHost: x\r\n\r\n`);
+    expect(await talk(p, 'CONNECT 10.0.0.1:x HTTP/1.1\r\n\r\n')).toMatch(/403|400/);
+  });
+
+  it('looks each host up once and limits how many a page can use', async () => {
+    const lookup = vi.fn(async () => ['10.0.0.1']);
+    const p = await proxy({ lookup, maxHosts: 3 });
+    for (const h of ['a', 'a', 'b', 'c', 'd', 'e']) await talk(p, `CONNECT ${h}.test:443 HTTP/1.1\r\n\r\n`);
+    expect(lookup).toHaveBeenCalledTimes(3);
+  });
+
   it('cuts a page that downloads too much', async () => {
     const port = await listen(http.createServer((_, r) => r.end(Buffer.alloc(500_000))));
     const p = await proxy({ allow: () => true, maxBytes: 100_000 });

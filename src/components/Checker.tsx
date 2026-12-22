@@ -95,7 +95,7 @@ export function Checker({ demo = false }: { demo?: boolean }) {
   const start = () => {
     if (busy) return;
     if (isDemo.current) return void run(designs, () => 'demo', DEMO_IGNORE);
-    const urlFor = (d: ImportedDesign) => withScheme((perFrame && ownUrls[d.key]) || pageUrl);
+    const urlFor = (d: ImportedDesign) => withScheme((perFrame && designs.length > 1 && ownUrls[d.key]) || pageUrl);
     if (designs.length === 0) return setError('Add a design first (step 1).');
     if (designs.some((d) => !urlFor(d))) return setError('Add the link to your website (step 2).');
     void run(designs, urlFor, ignore.split(',').map((s) => s.trim()).filter(Boolean));
@@ -105,16 +105,19 @@ export function Checker({ demo = false }: { demo?: boolean }) {
     setError(null);
     setDesigns((d) => [...d, ...more]);
   };
+  const forget = (key: string) => setOutcomes((o) => Object.fromEntries(Object.entries(o).filter(([k]) => k !== key)));
   const remove = (key: string) => {
     setDesigns((d) => d.filter((x) => x.key !== key));
-    setOutcomes((o) => Object.fromEntries(Object.entries(o).filter(([k]) => k !== key)));
+    forget(key);
   };
-  const rescale = (key: string, scale: number) =>
+  const rescale = (key: string, scale: number) => {
+    forget(key); // the old result was made at the old size
     setDesigns((list) => list.map((d) => {
       if (d.key !== key || !d.scale) return d;
       const natural = { width: d.design.frame.width * d.scale, height: d.design.frame.height * d.scale };
       return { ...d, scale, design: pngDesign(d.design.name, natural, scale) };
     }));
+  };
   const reset = () => {
     isDemo.current = false;
     setDesigns([]);

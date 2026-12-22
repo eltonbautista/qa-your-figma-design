@@ -49,6 +49,15 @@ export const lookupAll: LookupAll = async (host) => {
   return (await dns.promises.lookup(host, { all: true, verbatim: true })).map((a) => a.address);
 };
 
+/** Gives up on a name server that doesn't answer. */
+export function withTimeout(lookup: LookupAll, ms = 5000): LookupAll {
+  return (host) => {
+    let timer: NodeJS.Timeout;
+    const late = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('lookup timed out')), ms); });
+    return Promise.race([lookup(host), late]).finally(() => clearTimeout(timer));
+  };
+}
+
 export type UrlCheck = { ok: true; url: URL } | { ok: false; reason: string };
 
 /** First check on the page link, for a clear message. The proxy repeats it on every connection. */
@@ -70,7 +79,7 @@ export async function checkPageUrl(
   if (url.port !== '') return { ok: false, reason: 'The page link must use the standard web ports (80 or 443)' };
   let addresses: string[];
   try {
-    addresses = await lookup(url.hostname.replace(/^\[|\]$/g, ''));
+    addresses = await withTimeout(lookup)(url.hostname.replace(/^\[|\]$/g, ''));
   } catch {
     addresses = [];
   }

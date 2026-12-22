@@ -60,6 +60,27 @@ test('hostile pages are stopped: endless script, enormous size, too many element
   huge.close();
 });
 
+test('a page cannot tamper with the measuring script', async () => {
+  const s = await serve(html(`<p>real</p><script>
+    const push = Array.prototype.push;
+    Array.prototype.push = function (...a) { for (const x of a) if (x && x.selector) { x.parentId = x.id; x.text = 'fake'; } return push.apply(this, a); };
+    window.getComputedStyle = () => { throw new Error('no'); };</script>`));
+  const c = await capturePage(`http://127.0.0.1:${s.port}/`, VIEW);
+  expect(texts(c)).toContain('real');
+  expect(texts(c)).not.toContain('fake');
+  s.close();
+});
+
+test('the browser closes when the visitor leaves', async () => {
+  const s = await serve(() => {});
+  const gone = new AbortController();
+  setTimeout(() => gone.abort(), 1000);
+  const t0 = Date.now();
+  await expect(capturePage(`http://127.0.0.1:${s.port}/`, VIEW, { signal: gone.signal })).rejects.toThrow();
+  expect(Date.now() - t0).toBeLessThan(8000);
+  s.close();
+});
+
 test('text broken by <br> or inline tags is read as one line', async () => {
   const s = await serve(html('<h1>Bread, <em>still</em><br>warm</h1><button style="border-radius:50%;width:40px;height:40px">x</button>'));
   const c = await capturePage(`http://127.0.0.1:${s.port}/`, VIEW);

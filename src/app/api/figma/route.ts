@@ -3,7 +3,7 @@ import { downloadImage, fetchFigmaFrames, fetchFigmaImageUrls, fetchFigmaNodes, 
 import { normalizeFigma } from '@/lib/figma/normalize';
 import { parseFigmaLink } from '@/lib/figma/url';
 import { errorResponse, ndjson, publicError, readJson } from '@/lib/http';
-import { clientKey, RateLimiter } from '@/lib/limits';
+import { clientKey, RateLimiter, Slots } from '@/lib/limits';
 import { UserFacingError } from '@/lib/user-error';
 import type { DesignSource } from '@/lib/types';
 
@@ -13,6 +13,8 @@ export const maxDuration = 120;
 const MAX_FRAMES = 8;
 const NODE_ID = /^I?\d+:\d+(;\d+:\d+)*$/;
 const limiter = new RateLimiter({ max: 30, windowMs: 10 * 60_000 });
+/** Each import can hold tens of megabytes, and one server has 2 GB for everyone. */
+const slots = new Slots(3, 10);
 
 /**
  * Imports designs from Figma with the visitor's own token, which is used for these calls only and
@@ -41,6 +43,15 @@ export async function POST(request: Request): Promise<Response> {
     const ids = picked.length > 0 ? picked : link.nodeId && link.nodeId !== '0:1' ? [link.nodeId] : [];
 
     return ndjson(async (send) => {
+      const release = await slots.take(30_000);
+      try {
+        await run(send);
+      } finally {
+        release();
+      }
+    }, 'figma');
+
+    async function run(send: (line: object) => void) {
       if (ids.length === 0) {
         send({ type: 'frames', ...(await fetchFigmaFrames(link.fileKey, token)) });
         return;
@@ -77,7 +88,7 @@ export async function POST(request: Request): Promise<Response> {
           send({ type: 'skipped', id, message: publicError(e, 'figma image').message });
         }
       }
-    }, 'figma');
+    }
   } catch (e) {
     return errorResponse(e, 'figma');
   }

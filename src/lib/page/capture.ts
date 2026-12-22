@@ -2,6 +2,7 @@ import type { Browser, Page } from 'playwright-core';
 import type { PageElement } from '@/lib/types';
 import { UserFacingError } from '@/lib/user-error';
 import { collectElements, normalizeFamily } from './collect';
+import { parsePage } from './parse';
 import { defaultLaunch, type Launch } from './launch';
 
 /**
@@ -15,7 +16,12 @@ export function buildEvaluateSource(
   return `(() => { var __name = (f) => f; return (${collect.toString()})(${normalize.toString()}); })()`;
 }
 
+/** Also the tallest design accepted, so a design never runs past the end of the screenshot. */
+export const MAX_PAGE_HEIGHT = 12_000;
+
 export interface CaptureOptions {
+  /** Closes the browser early, for a visitor who left. */
+  signal?: AbortSignal;
   launch?: Launch;
   proxyServer?: string;
   navTimeoutMs?: number;
@@ -41,6 +47,25 @@ const CONSENT = [
   '.cky-consent-container', '.cky-overlay', '.cc-window', '#cookiescript_injected', '#iubenda-cs-banner',
   '.osano-cm-window', '#axeptio_overlay', '.fc-consent-root', '#cmpbox', '#cmpbox2', '#cc-main', '#klaro',
 ].join(',');
+
+/**
+ * Runs the measuring script in an isolated world: same document, but its own copy of every built-in.
+ * The page can't change what `Array.push` or `getComputedStyle` do there to feed us made-up data.
+ */
+async function readElements(page: Page): Promise<PageElement[]> {
+  const cdp = await page.context().newCDPSession(page);
+  const { frameTree } = await cdp.send('Page.getFrameTree');
+  const { executionContextId } = await cdp.send('Page.createIsolatedWorld', { frameId: frameTree.frame.id, worldName: 'measure' });
+  const { result, exceptionDetails } = await cdp.send('Runtime.evaluate', {
+    // Ship both functions as source so collectElements stays self-contained
+    // and normalizeFamily keeps a single implementation.
+    expression: buildEvaluateSource(),
+    contextId: executionContextId,
+    returnByValue: true,
+  });
+  if (exceptionDetails) throw new Error(`measuring failed: ${exceptionDetails.exception?.description ?? exceptionDetails.text}`);
+  return parsePage(result.value);
+}
 
 /** Scroll through the page once so lazy images load and scroll-in animations finish, then go back up. */
 async function wakeLazyContent(page: Page, maxHeight: number): Promise<void> {
@@ -69,7 +94,7 @@ export async function capturePage(
   viewport: { width: number; height: number },
   opts: CaptureOptions = {},
 ): Promise<Capture> {
-  const { launch = defaultLaunch, proxyServer, navTimeoutMs = 30_000, idleTimeoutMs = 8_000, maxScreenshotHeight = 10_000, deadlineMs = 75_000, onStage } = opts;
+  const { launch = defaultLaunch, proxyServer, navTimeoutMs = 30_000, idleTimeoutMs = 8_000, maxScreenshotHeight = MAX_PAGE_HEIGHT, deadlineMs = 75_000, onStage, signal } = opts;
   onStage?.('opening');
   const browser: Browser = await launch({ proxyServer });
   let expired = false;
@@ -77,6 +102,9 @@ export async function capturePage(
     expired = true;
     void browser.close().catch(() => {});
   }, deadlineMs);
+  const leave = () => void browser.close().catch(() => {});
+  if (signal?.aborted) leave();
+  signal?.addEventListener('abort', leave, { once: true });
   try {
     const context = await browser.newContext({
       viewport,
@@ -125,15 +153,14 @@ export async function capturePage(
       // Always clip: a page can be far wider than the window as well as far taller.
       clip: { x: 0, y: 0, width: viewport.width, height: Math.max(1, Math.min(pageHeight, maxScreenshotHeight)) },
     });
-    // Ship both functions as source so collectElements stays self-contained
-    // and normalizeFamily keeps a single implementation.
-    const elements = (await page.evaluate(buildEvaluateSource())) as PageElement[];
+    const elements = await readElements(page);
     return { screenshot, elements, title: await page.title(), finalUrl: page.url() };
   } catch (e) {
     if (expired) throw new UserFacingError('The page kept the browser busy for too long, so the check was stopped.', 422);
     throw e;
   } finally {
     clearTimeout(deadline);
+    signal?.removeEventListener('abort', leave);
     await browser.close().catch(() => {});
   }
 }

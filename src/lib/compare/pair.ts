@@ -15,14 +15,19 @@ export function normalizeText(s: string): string {
     .trim();
 }
 
+/** Letter pairs of the start of a text. The first 200 letters are enough to recognise it. */
+function letterPairs(s: string): string[] {
+  const t = normalizeText(s.slice(0, 400)).replace(/ /g, '').slice(0, 200);
+  return Array.from({ length: Math.max(0, t.length - 1) }, (_, i) => t.slice(i, i + 2));
+}
+
 /** Shared letter pairs, 0 (nothing in common) to 1 (same letters in the same order). */
 export function similarity(a: string, b: string): number {
-  const grams = (s: string) => {
-    const t = normalizeText(s).replace(/ /g, '');
-    return Array.from({ length: Math.max(0, t.length - 1) }, (_, i) => t.slice(i, i + 2));
-  };
-  const left = grams(a);
-  const right = grams(b);
+  return pairOverlap(letterPairs(a), letterPairs(b));
+}
+function pairOverlap(left: string[], right: string[]): number {
+  // Very different lengths can't be similar, so skip the counting.
+  if (Math.min(left.length, right.length) * 3 < Math.max(left.length, right.length)) return 0;
   if (left.length === 0 || right.length === 0) return 0;
   const counts = new Map<string, number>();
   for (const g of right) counts.set(g, (counts.get(g) ?? 0) + 1);
@@ -46,6 +51,8 @@ function overlap(a: Box, b: Box): number {
 
 /** Upper limit on candidate matches, so thousands of identical labels can't exhaust memory or time. */
 const MAX_EDGES = 300_000;
+/** Comparing letters is the slow step, so it has a lower limit. Real pages need a few thousand. */
+const MAX_SIMILARITY = 50_000;
 const SIMILAR_TEXT = 0.6;
 const SAME_PLACE = 0.6;
 /** Edited copy is only matched this close to where the design puts it (sum of x and y distance). */
@@ -59,12 +66,19 @@ function pairChangedCopy(design: DesignElement[], page: PageElement[], pairs: Pa
   const left = page.filter((p) => !usedPage.has(p.id) && normalizeText(p.fullText ?? p.text ?? '') !== '');
   const edges: { d: string; p: string; score: number }[] = [];
   let compared = 0;
+  const grams = new Map<string, string[]>();
+  const pageGrams = (p: PageElement) => {
+    let g = grams.get(p.id);
+    if (!g) grams.set(p.id, (g = letterPairs(p.fullText ?? p.text ?? '')));
+    return g;
+  };
   for (const d of design) {
     if (d.ignored || d.text === undefined || pairs.has(d.id) || normalizeText(d.text) === '') continue;
+    const wanted = letterPairs(d.text);
     for (const p of left) {
-      if (++compared > MAX_EDGES) break;
+      if (edges.length >= MAX_EDGES) break;
       const near = Math.abs(d.box.x - p.box.x) + Math.abs(d.box.y - p.box.y) <= NEARBY_PX;
-      const sim = !near ? 0 : similarity(d.text, p.fullText ?? p.text ?? '');
+      const sim = near && compared++ < MAX_SIMILARITY ? pairOverlap(wanted, pageGrams(p)) : 0;
       const place = d.font?.size === p.font.size ? overlap(d.box, p.box) : 0;
       if ((near && sim >= SIMILAR_TEXT) || place >= SAME_PLACE) edges.push({ d: d.id, p: p.id, score: sim + place });
     }

@@ -442,3 +442,23 @@ The case study (`docs/case-study.md`) was written from this log.
 - *It passed on your machine. Why bother with CI?* — It failed on Linux for a reason I couldn't see on a Mac, and it would have hit anyone running the tool there.
 
 **Files changed:** `.github/workflows/ci.yml`, `scripts/smoke.ts`, `src/lib/page/launch.ts`, `README.md`, `DECISIONS.md`, `docs/{OWNER-TODO,case-study}.md`
+
+## Public launch 9 — Security review 2, by an independent agent
+
+**What was built:** A second reviewer that hadn't written the code went through it and found 12 problems. All 12 are fixed, and the serious ones have tests.
+
+**Key decisions:**
+- **Measure the page from an isolated world.** The measuring script ran alongside the page's own code, so a page could redefine `Array.push` and feed back parent links that form a loop. The comparison would then never end, freezing every visitor on that server. An isolated world has its own untouched built-ins.
+- **Validate it anyway.** Data from the browser is now checked like data from the visitor.
+- **Cap the slow step separately.** My first cap counted comparisons but each one could be 7,000 letters long. The reviewer measured about 170 seconds of blocking. Now it compares 200 letters and stops at 50,000.
+- **Unpack Chromium once.** Two visitors arriving at a new server together could have started a half-unpacked browser.
+
+**Concepts to know:**
+- *Isolated world:* a second JavaScript environment on the same page, used by browser extensions. Same document, separate globals.
+- *Blocking the event loop:* Node runs JavaScript on one thread. One slow synchronous loop stops every request, and timers too, so a timeout can't rescue it.
+- *Uncaught exception:* an error thrown inside a callback skips the surrounding try/catch and can end the whole process.
+
+**Interview check:**
+- *Your first review missed these. Why?* — I looked at what visitors send and treated what my own script returned as trusted. The script ran on the attacker's page, so its output was attacker input too.
+
+**Files changed:** `src/lib/page/{parse,capture,launch}.ts`, `src/lib/compare/pair.ts`, `src/lib/{check,http}.ts`, `src/lib/design/parse.ts`, `src/lib/safety/{address,proxy}.ts`, `src/lib/figma/client.ts`, `src/app/api/{check,figma}/route.ts`, `src/components/Checker.tsx`, tests

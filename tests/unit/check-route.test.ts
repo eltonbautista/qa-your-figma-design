@@ -82,6 +82,7 @@ describe('parseDesign', () => {
     ['a loop', { elements: [{ ...root, parentId: 'r' }] }],
     ['a child that is its own ancestor', { elements: [{ ...root, childIds: ['r'] }] }],
     ['a missing child', { elements: [{ ...root, childIds: ['zz'] }] }],
+    ['layers sharing a child', { elements: [{ ...root, childIds: ['a', 'b'] }, { ...root, id: 'a', parentId: 'r', childIds: ['b'] }, { ...root, id: 'b', parentId: 'r' }] }],
     ['duplicate ids', { elements: [root, root] }],
     ['a non-number', { elements: [{ ...root, box: { x: 'a', y: 0, w: 1, h: 1 } }] }],
     ['a tiny frame', { frame: { width: 24, height: 24 } }],

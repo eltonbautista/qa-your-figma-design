@@ -24,13 +24,16 @@ export function applyIgnore(elements: DesignElement[], patterns: string[]): Desi
   });
 }
 
+/** Enough for any real page. Keeps a made-up design from producing hundreds of megabytes. */
+const MAX_FINDINGS = 1000;
+
 /** Compares a design with a captured page. Pure: no network, no browser, no files. */
 export function checkDesign(
   design: Pick<DesignSource, 'elements' | 'tokens'>,
   page: PageElement[],
 ): { findings: Finding[]; unpaired: QaResult['unpaired']; coverage: Coverage } {
   const { pairs, unpaired } = pairElements(design.elements, page);
-  const findings = suppressKnockOn(compareElements(design.elements, page, pairs, design.tokens), design.elements);
+  const findings = suppressKnockOn(compareElements(design.elements, page, pairs, design.tokens).slice(0, MAX_FINDINGS), design.elements);
   const texts = design.elements.filter((d) => !d.ignored && d.text !== undefined && d.text.trim() !== '');
   const missing = texts.filter((d) => !pairs.has(d.id));
   return {
