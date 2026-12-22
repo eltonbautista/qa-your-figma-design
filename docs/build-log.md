@@ -287,3 +287,23 @@ The case study (`docs/case-study.md`) was written from this log.
 - *What if the design changes?* — Re-record the fixture (`scripts/record-figma.ts`) and rerun the answer-key tests. The tests read the recorded data, so they're offline and repeatable.
 
 **Files changed:** `src/app/demo/pricing-card/{page.tsx,page.module.css}`, `src/lib/compare/pair.ts`, `fixtures/pricing-card/{BUGS.md,expected.json,figma-nodes.json,figma-frame.png}`, `tests/e2e/practice-key.spec.ts`, `tests/unit/pair.test.ts`, `docs/practice.md`, `README.md`, `DECISIONS.md`, `docs/build-log.md`
+
+## Public launch 1 — Guard proxy: opening a stranger's link safely
+
+**What was built:** The hosted tool opens web addresses that strangers type in. A small proxy now sits between the browser and the internet and refuses anything that isn't an ordinary public website. A separate first check gives a clear message for bad links.
+
+**Key decisions:**
+- **A proxy, not only a check on the typed link.** A public page can redirect to an internal address, or load an image from one. The proxy sees every connection.
+- **Look up the name once, connect to that exact address.** Otherwise a hostname can resolve to a safe address for the check and an internal one for the connection (DNS rebinding).
+- **IPv6: allow only the public range**, rather than listing bad ranges, because a block list is easy to leave incomplete.
+- **Download cap (80 MB)** so one page can't use up the free bandwidth.
+
+**Concepts to know:**
+- *SSRF (server-side request forgery):* tricking a server into fetching something only it can reach, such as the cloud metadata address 169.254.169.254.
+- *Forward proxy and CONNECT:* for https the browser asks the proxy for a raw tunnel to `host:443`. The proxy can't read the traffic but can refuse the destination.
+
+**Interview check:**
+- *Why isn't validating the URL enough?* — The check runs once on one string; the browser then makes dozens of connections, including redirects, to addresses I never saw.
+- *How do you know it works?* — A test serves a page that redirects to, embeds an image from, and opens a WebSocket to a "secret" server, and asserts the secret server got zero requests.
+
+**Files changed:** `src/lib/safety/{address,proxy}.ts`, `src/lib/user-error.ts`, `tests/unit/{address,proxy}.test.ts`
