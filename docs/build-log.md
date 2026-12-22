@@ -423,3 +423,22 @@ The case study (`docs/case-study.md`) was written from this log.
 - *How did you reduce friction?* — I counted what a visitor must do before the first result: demo, one click; upload, no token or account; link, one token. Then I tested each wrong turn.
 
 **Files changed:** `src/app/{page,check/page}.tsx`, `src/components/{Checker,DesignStep,CheckResult,CompareView,FindingsList,ResultsViewer}.tsx`, `src/lib/client/*`, `src/lib/report.ts`, `tests/e2e/checker.spec.ts`; removed `/run`
+
+## Public launch 8 — CI, a smoke test, and docs for strangers
+
+**What was built:** Every push now runs all tests on Linux, and runs the built site inside AWS's Lambda image with Vercel's memory, CPU and disk limits. The README explains the tool to someone who has never seen it. `docs/OWNER-TODO.md` lists what only I can do.
+
+**Key decisions:**
+- **Test the hosted setup without the host.** Preview builds are behind my Vercel login, so a container with the same operating system, limits and read-only disk is the closest check. It found all 7 bugs in 5.9 s cold and 3.1 s warm.
+- **One smoke script for both.** `npm run smoke -- <address>` works on CI and on the live site.
+- **Turn off font hinting everywhere.** CI showed that desktop Chromium on Linux rounds letter widths, which made buttons 4px wider and produced false findings.
+
+**Concepts to know:**
+- *Smoke test:* a short check that the main path works on a real deployment, as opposed to testing every case.
+- *Font hinting:* nudging letters onto whole pixels for sharpness, which changes their widths.
+- *Cold start:* the first request to a new server instance, which also has to unpack Chromium.
+
+**Interview check:**
+- *It passed on your machine. Why bother with CI?* — It failed on Linux for a reason I couldn't see on a Mac, and it would have hit anyone running the tool there.
+
+**Files changed:** `.github/workflows/ci.yml`, `scripts/smoke.ts`, `src/lib/page/launch.ts`, `README.md`, `DECISIONS.md`, `docs/{OWNER-TODO,case-study}.md`

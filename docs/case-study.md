@@ -27,7 +27,7 @@ flowchart LR
   W --> V[Static Next.js viewer<br/>slider · overlay · diff · findings]
 ```
 
-One function, `runQa`, runs this pipeline. A CLI (`npm run qa`) and a local-only form at `/run` both call it. The hosted site only reads the saved results, so it needs no server code, no Playwright and no keys.
+One function, `runQa`, runs this pipeline. The CLI (`npm run qa`) calls it. In December 2026 I opened the tool to the public: the website now runs the same comparison for anyone, in two steps (`/api/figma` imports, `/api/check` compares), and stores nothing. See [Public launch](#public-launch).
 
 ## Key decisions and trade-offs
 
@@ -75,7 +75,7 @@ I built this with Claude Code, and I used it in a structured way rather than jus
 - On the practice pricing card: **4 of 4 found, 0 false positives.**
 - 93 unit tests and 20 browser tests, all passing.
 - Plain-language explanations with no API key, for example: *"The space between items in 'Cards' is 23px in the design and 24px on the page. 24px is on the 4px spacing scale and 23px isn't, so 23px is more likely the mistake."*
-- A static results viewer with slider, overlay and diff modes, grouped findings, token hints and contrast notes, deployed at https://qa-your-figma-design.vercel.app. On the live site `/run` shows as disabled and `/api/run` returns 403, as intended.
+- A static results viewer with slider, overlay and diff modes, grouped findings, token hints and contrast notes, deployed at https://qa-your-figma-design.vercel.app. At first the live site only showed saved results; see [Public launch](#public-launch) for what changed.
 
 ## Limitations
 
@@ -115,3 +115,17 @@ I built this with Claude Code, and I used it in a structured way rather than jus
    Desktop only, text-anchored pairing, design-vs-page only, one heuristic that ignores min/max widths, and the Claude path hasn't run live, because I chose not to pay for API calls. The templates cover it.
 10. **How did you use AI, and what did you decide yourself?**
     I used a brainstorm → design → plan → build-with-review workflow. I decided the audience, the comparison approach, the scope (no Figma lint), the demo strategy and how secrets were handled. I reviewed rulings the agents made and recorded them in DECISIONS.md. The agents wrote most of the code. Tests, reviews and the answer key are how I verified it.
+
+## Public launch
+
+The first version only I could run. To let anyone use it, three things had to change.
+
+**Getting a design in without friction.** A Figma token is a lot to ask of someone who wants to try a tool, and view-only seats get up to 20 API calls a month. So I added a second way in: a frame exported as SVG. It keeps text, fonts, colours and positions but loses auto layout, so I work out parents from geometry. On the original answer key it shows all 7 planted bugs. On a second design it wasn't built against, it shows 3 of 4, because Figma leaves font weight out of the file.
+
+**Opening strangers' links safely.** A server that opens any address can be pointed at internal ones. All browser traffic goes through a proxy that looks up each address, refuses private ones, and connects to exactly the address it checked.
+
+**Never claiming a pass that wasn't earned.** If the tool matched nothing, it used to report no differences. Now every result says how much of the design was found, and under half it says the page doesn't look like the same screen.
+
+I first planned a database and file storage for shareable links. Streaming the result straight to the browser made both unnecessary, at the cost of a hosted link.
+
+How I used AI here: Claude Code built it from my brief, using the plan I had written earlier. A separate agent acted as technical project manager and reviewed the plan before the build, and another reviewed the security of the finished code. The answer keys decided whether each change to the comparison rules was safe.
