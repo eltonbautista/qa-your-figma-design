@@ -477,3 +477,20 @@ The case study (`docs/case-study.md`) was written from this log.
 - *Tell me about a deploy that went wrong.* — The container check passed because it was more generous than production. The smoke test caught it within a minute of going live. I reproduced it, then made the test as strict as production.
 
 **Files changed:** `next.config.ts`, `scripts/standalone.sh`, `.github/workflows/ci.yml`
+
+## Public launch 11 — A check that never ended
+
+**What was built:** During the live smoke test one check got no final answer within two minutes. Every check now ends soon after its 75-second deadline, even if the browser never starts or refuses to close. The smoke test now reports a stalled check and the stage it reached, instead of crashing.
+
+**Key decisions:**
+- **Race the deadline against the work.** The old deadline started after the browser launched, and worked by closing the browser. It could not help if the launch stalled (Playwright waits 3 minutes by default) or if closing stalled.
+- **Say what isn't known.** The same request then worked 8 times out of 8, so I could not reproduce the hang. These are two real gaps that would look the same, not a proven cause.
+
+**Concepts to know:**
+- *Promise.race:* settles as soon as the first of several promises does. The losers keep running, so they still need cleaning up.
+- *Cooperative cancellation:* asking something to stop only works if it can still listen. A deadline must not depend on the thing it is guarding.
+
+**Interview check:**
+- *How do you handle a bug you can't reproduce?* — Look for code paths that could cause the symptom, prove each with a failing test, fix those, and add enough reporting to identify it next time. Then say plainly that the original cause is unconfirmed.
+
+**Files changed:** `src/lib/page/capture.ts`, `scripts/smoke.ts`, `tests/unit/capture-deadline.test.ts`, `docs/OWNER-TODO.md`

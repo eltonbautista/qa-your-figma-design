@@ -18,17 +18,24 @@ const ignore = ['Hero Illustration', 'Art/*', 'Banig Divider', 'Sun Mark'];
 
 async function check(pageUrl: string, source: object = design) {
   const t0 = Date.now();
-  const res = await fetch(`${base}/api/check`, {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ design: source, pageUrl, ignore }), signal: AbortSignal.timeout(120_000),
-  });
-  const text = await res.text();
-  let last: { type?: string; message?: string; error?: string; result?: QaResult } = {};
+  // Kept outside the try so a check that stalls can still say how far it got.
+  let status = 0;
+  let text = '';
+  let last: { type?: string; stage?: string; message?: string; error?: string; result?: QaResult } = {};
   try {
+    const res = await fetch(`${base}/api/check`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ design: source, pageUrl, ignore }),
+      signal: AbortSignal.timeout(100_000), // longer than the server's own 75 s limit
+    });
+    status = res.status;
+    const decoder = new TextDecoder();
+    for await (const chunk of res.body as unknown as AsyncIterable<Uint8Array>) text += decoder.decode(chunk, { stream: true });
     last = JSON.parse(text.trim().split('\n').at(-1)!);
-  } catch {
-    last = { error: `not JSON: ${text.slice(0, 120)}` };
+  } catch (e) {
+    const stage = [...text.matchAll(/"stage":"(\w+)"/g)].at(-1)?.[1] ?? 'none';
+    last = { error: `HTTP ${status}, ${(e as Error).name}, last stage: ${stage}, got: ${text.slice(0, 120)}` };
   }
-  return { status: res.status, seconds: (Date.now() - t0) / 1000, last };
+  return { status, seconds: (Date.now() - t0) / 1000, last };
 }
 
 async function main() {
@@ -45,11 +52,11 @@ async function main() {
       : (last.message ?? last.error));
   }
   {
-    const { last } = await check('demo', designFromSvgFile('fixtures/mainit-pa/figma-frame.svg'));
+    const { seconds, last } = await check('demo', designFromSvgFile('fixtures/mainit-pa/figma-frame.svg'));
     const got = last.result?.findings.map((f) => `${f.property} ${f.design}`) ?? [];
     const missing = ['fill #5B2A87', 'gapBefore 23', 'fontSize 21', 'cornerRadius 12', 'offset 34,35', 'color #D2B48C', 'text Delivery'].filter((b) => !got.includes(b));
     // 15 on a normal machine. More would mean this browser measures text differently.
-    report(!!last.result && missing.length === 0 && got.length <= 18, 'demo check from an SVG export', last.result ? `${7 - missing.length}/7 found, ${got.length} rows` : (last.message ?? last.error));
+    report(!!last.result && missing.length === 0 && got.length <= 18, 'demo check from an SVG export', last.result ? `${7 - missing.length}/7 found, ${got.length} rows, ${seconds.toFixed(1)} s` : (last.message ?? last.error));
   }
   if (hosted) {
     for (const url of ['http://127.0.0.1/', 'http://169.254.169.254/latest/meta-data/', 'http://[::1]/', 'http://2130706433/']) {
