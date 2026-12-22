@@ -2,6 +2,7 @@
 //   npm run smoke -- https://your-deployment.vercel.app
 import fs from 'node:fs';
 import { falsePositives, missingBugs } from '../tests/helpers/answer-key';
+import { designFromSvgFile } from '../tests/helpers/svg';
 import type { QaResult } from '../src/lib/types';
 
 const base = (process.argv[2] ?? 'http://localhost:3000').replace(/\/$/, '');
@@ -15,10 +16,10 @@ const report = (ok: boolean, name: string, detail = '') => {
 const design = JSON.parse(fs.readFileSync('public/examples/mainit-pa-fixture/design.json', 'utf8'));
 const ignore = ['Hero Illustration', 'Art/*', 'Banig Divider', 'Sun Mark'];
 
-async function check(pageUrl: string) {
+async function check(pageUrl: string, source: object = design) {
   const t0 = Date.now();
   const res = await fetch(`${base}/api/check`, {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ design, pageUrl, ignore }), signal: AbortSignal.timeout(120_000),
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ design: source, pageUrl, ignore }), signal: AbortSignal.timeout(120_000),
   });
   const text = await res.text();
   let last: { type?: string; message?: string; error?: string; result?: QaResult } = {};
@@ -42,6 +43,13 @@ async function main() {
     report(ok, `demo check (${label})`, found
       ? `${7 - missingBugs(found).length}/7 found, ${falsePositives(found).length} false, ${seconds.toFixed(1)} s ${falsePositives(found).join(' | ')}`
       : (last.message ?? last.error));
+  }
+  {
+    const { last } = await check('demo', designFromSvgFile('fixtures/mainit-pa/figma-frame.svg'));
+    const got = last.result?.findings.map((f) => `${f.property} ${f.design}`) ?? [];
+    const missing = ['fill #5B2A87', 'gapBefore 23', 'fontSize 21', 'cornerRadius 12', 'offset 34,35', 'color #D2B48C', 'text Delivery'].filter((b) => !got.includes(b));
+    // 15 on a normal machine. More would mean this browser measures text differently.
+    report(!!last.result && missing.length === 0 && got.length <= 18, 'demo check from an SVG export', last.result ? `${7 - missing.length}/7 found, ${got.length} rows` : (last.message ?? last.error));
   }
   if (hosted) {
     for (const url of ['http://127.0.0.1/', 'http://169.254.169.254/latest/meta-data/', 'http://[::1]/', 'http://2130706433/']) {

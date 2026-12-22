@@ -11,9 +11,12 @@ const FONTS_DIR = path.join(process.cwd(), 'assets/fonts');
 /** WebRTC could otherwise open UDP connections that skip the proxy. */
 const NO_UDP = '--force-webrtc-ip-handling-policy=disable_non_proxied_udp';
 
+/** Linux rounds letter widths to whole pixels unless told not to, which makes text and buttons a few pixels wider. */
+const EXACT_TEXT = '--font-render-hinting=none';
+
 /** The machine's own Playwright Chromium (`npx playwright install chromium`). */
 export const launchLocalChromium: Launch = ({ proxyServer } = {}) =>
-  chromium.launch({ args: [NO_UDP], ...(proxyServer ? { proxy: { server: proxyServer } } : {}) });
+  chromium.launch({ args: [NO_UDP, EXACT_TEXT], ...(proxyServer ? { proxy: { server: proxyServer } } : {}) });
 
 /**
  * Serverless images have no system fonts. Liberation has the same letter widths as Arial, Times New
