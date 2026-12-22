@@ -307,3 +307,22 @@ The case study (`docs/case-study.md`) was written from this log.
 - *How do you know it works?* — A test serves a page that redirects to, embeds an image from, and opens a WebSocket to a "secret" server, and asserts the secret server got zero requests.
 
 **Files changed:** `src/lib/safety/{address,proxy}.ts`, `src/lib/user-error.ts`, `tests/unit/{address,proxy}.test.ts`
+
+## Public launch 2 — Capturing real websites, and Chromium on Vercel
+
+**What was built:** Page capture now copes with real sites: cookie banners, lazy images, scroll-in animations, pages that never stop loading, and pages that answer with an error. On Vercel it uses a Chromium build made for serverless functions.
+
+**Key decisions:**
+- **The window is as tall as a screen, not as tall as the frame.** A section set to `100vh` would otherwise stretch to the height of the whole design.
+- **HTTP errors stop the check.** Comparing a design with a "403 Forbidden" page would produce confident nonsense.
+- **Dropped two default flags of the serverless package** (`--disable-web-security`, `--allow-running-insecure-content`) and hid the function's environment variables from the browser.
+- **Bundled Liberation fonts**, which have the same letter widths as Arial, Times and Courier. Serverless machines have no system fonts.
+
+**Concepts to know:**
+- *Network idle:* "no requests for 500 ms". Analytics polling means some pages never reach it, so it is a hint with a time limit.
+- *Metric-compatible font:* a different design with identical letter widths, so lines break in the same places.
+
+**Interview check:**
+- *Why did tests on port 3100 fail when nothing was wrong?* — An old server from another checkout was still running there and the test runner reused it. The port is now configurable (`E2E_PORT`).
+
+**Files changed:** `src/lib/page/*`, `assets/fonts/*`, `playwright.config.ts`, `tests/e2e/capture-limits.spec.ts`, `tests/helpers/base-url.ts`

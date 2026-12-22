@@ -1,3 +1,4 @@
+import { BASE_URL } from '../helpers/base-url';
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -5,7 +6,7 @@ import path from 'node:path';
 import { capturePage } from '@/lib/page/capture';
 
 test('capture mainit-pa', async () => {
-  const { screenshot, elements } = await capturePage('http://localhost:3100/demo/mainit-pa', { width: 1440, height: 2570 });
+  const { screenshot, elements } = await capturePage(`${BASE_URL}/demo/mainit-pa`, { width: 1440, height: 2570 });
 
   // fonts ready
   const h = elements.find((e) => e.text === 'Fresh out of the pugon.');

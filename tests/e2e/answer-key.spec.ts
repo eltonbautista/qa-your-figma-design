@@ -1,3 +1,4 @@
+import { BASE_URL } from '../helpers/base-url';
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -21,7 +22,7 @@ test('answer key: all 7 bugs found, 0 false positives', async () => {
   const result = await runQa({
     slug: 'mainit-pa',
     figmaUrl: `https://www.figma.com/design/${expected.figma.fileKey}/Mainit-Pa?node-id=1-198`,
-    pageUrl: 'http://localhost:3100/demo/mainit-pa',
+    pageUrl: `${BASE_URL}/demo/mainit-pa`,
     figma,
     ignore: MAINIT_IGNORE,
     outDir,

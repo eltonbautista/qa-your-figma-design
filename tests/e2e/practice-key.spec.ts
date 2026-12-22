@@ -1,3 +1,4 @@
+import { BASE_URL } from '../helpers/base-url';
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -19,7 +20,7 @@ test('practice key: all 4 page bugs found, 0 false positives', async () => {
   const result = await runQa({
     slug: 'pricing-card',
     figmaUrl: `https://www.figma.com/design/${key.figma.fileKey}/Untitled?node-id=${key.figma.nodeId.replace(':', '-')}`,
-    pageUrl: 'http://localhost:3100/demo/pricing-card',
+    pageUrl: `${BASE_URL}/demo/pricing-card`,
     figma: {
       raw: JSON.parse(fs.readFileSync(path.join(DIR, 'figma-nodes.json'), 'utf8')),
       image: fs.readFileSync(path.join(DIR, 'figma-frame.png')),
