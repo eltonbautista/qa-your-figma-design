@@ -462,3 +462,18 @@ The case study (`docs/case-study.md`) was written from this log.
 - *Your first review missed these. Why?* — I looked at what visitors send and treated what my own script returned as trusted. The script ran on the attacker's page, so its output was attacker input too.
 
 **Files changed:** `src/lib/page/{parse,capture,launch}.ts`, `src/lib/compare/pair.ts`, `src/lib/{check,http}.ts`, `src/lib/design/parse.ts`, `src/lib/safety/{address,proxy}.ts`, `src/lib/figma/client.ts`, `src/app/api/{check,figma}/route.ts`, `src/components/Checker.tsx`, tests
+
+## Public launch 10 — The first deploy failed, and why CI hadn't noticed
+
+**What was built:** After the merge, `/api/check` crashed on Vercel. One file, `playwright-core/browsers.json`, was missing from the deployment. It is now included, and CI tests the exact set of files a deployment contains.
+
+**Key decisions:**
+- **Fix the test as well as the bug.** The CI container had the whole `node_modules` folder, so nothing could be missing. It now runs Next's standalone output, which holds only traced files. I confirmed it fails without the fix.
+
+**Concepts to know:**
+- *File tracing:* Next.js follows imports to decide which files to deploy. A file opened by a path built at run time is invisible to it and must be listed by hand.
+
+**Interview check:**
+- *Tell me about a deploy that went wrong.* — The container check passed because it was more generous than production. The smoke test caught it within a minute of going live. I reproduced it, then made the test as strict as production.
+
+**Files changed:** `next.config.ts`, `scripts/standalone.sh`, `.github/workflows/ci.yml`

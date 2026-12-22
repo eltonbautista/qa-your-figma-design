@@ -5,13 +5,15 @@ import type { NextConfig } from "next";
 // `dynamicParams = false` is not allowed.
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Only for scripts/standalone.sh, which tests the exact set of files a deployment gets.
+  output: process.env.QA_STANDALONE ? "standalone" : undefined,
   // This checkout can sit inside another one (git worktrees), so say which folder is the project.
   turbopack: { root: __dirname },
   outputFileTracingRoot: __dirname,
   serverExternalPackages: ["@sparticuz/chromium", "playwright-core"],
   // Files the check function reads by path, which the bundler can't see.
   outputFileTracingIncludes: {
-    "/api/check": ["./node_modules/@sparticuz/chromium/bin/**", "./assets/fonts/*.ttf"],
+    "/api/check": ["./node_modules/@sparticuz/chromium/bin/**", "./node_modules/playwright-core/browsers.json", "./assets/fonts/*.ttf"],
   },
   async redirects() {
     return [{ source: "/run", destination: "/check", permanent: false }];
