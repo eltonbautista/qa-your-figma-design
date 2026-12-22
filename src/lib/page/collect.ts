@@ -101,7 +101,10 @@ export function collectElements(normalize: (list: string) => string): PageElemen
   const sx = window.scrollX;
   const sy = window.scrollY;
 
+  const MAX_ELEMENTS = 6000;
+  const MAX_TEXT = 2000;
   const walk = (el: Element, parent: PageElement | null) => {
+    if (out.length >= MAX_ELEMENTS) return;
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden') return;
     const r = el.getBoundingClientRect();
@@ -115,8 +118,9 @@ export function collectElements(normalize: (list: string) => string): PageElemen
         .map((n) => n.textContent ?? '')
         .join('')
         .replace(/\s+/g, ' ')
-        .trim();
-      const full = clean(inlineText(el) ?? '');
+        .trim()
+        .slice(0, MAX_TEXT);
+      const full = clean(inlineText(el) ?? '').slice(0, MAX_TEXT);
       const rad = cs.borderTopLeftRadius;
       // First side that has a border, so an underline-style input counts too.
       const side = ['Top', 'Bottom', 'Left', 'Right'].find((d) => parseFloat(cs.getPropertyValue(`border-${d.toLowerCase()}-width`)) > 0);

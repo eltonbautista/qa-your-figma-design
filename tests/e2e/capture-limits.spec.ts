@@ -49,6 +49,17 @@ test('slow, broken and refused pages give a plain message', async () => {
   await expect(capturePage(`http://127.0.0.1:${denied.port}/`, VIEW)).rejects.toThrow(/could not be opened/);
 });
 
+test('hostile pages are stopped: endless script, enormous size, too many elements', async () => {
+  const loop = await serve(html('<p>x</p><script>addEventListener("load", () => setTimeout(() => { for (;;); }, 50))</script>'));
+  await expect(capturePage(`http://127.0.0.1:${loop.port}/`, VIEW, { deadlineMs: 4000 })).rejects.toThrow(/too long/);
+  loop.close();
+  const huge = await serve(html(`<div style="width:90000px;height:10px"></div>${'<i>a</i>'.repeat(9000)}`));
+  const c = await capturePage(`http://127.0.0.1:${huge.port}/`, VIEW);
+  expect(c.screenshot.readUInt32BE(16)).toBe(VIEW.width);
+  expect(c.elements.length).toBeLessThanOrEqual(6000);
+  huge.close();
+});
+
 test('text broken by <br> or inline tags is read as one line', async () => {
   const s = await serve(html('<h1>Bread, <em>still</em><br>warm</h1><button style="border-radius:50%;width:40px;height:40px">x</button>'));
   const c = await capturePage(`http://127.0.0.1:${s.port}/`, VIEW);

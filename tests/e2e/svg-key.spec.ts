@@ -26,3 +26,21 @@ test('SVG export: planted bugs it can see are found', async () => {
   const rest = got.filter((g) => !planted.some(([, f]) => f === g) && !/^(Menu|How it works|Suki plans|Step \d|Frame 47)\|(offset|width)/.test(g));
   expect(rest.filter((g) => g !== 'Title|fontWeight|700|600')).toEqual([]);
 });
+
+/**
+ * A second design, where the mistakes are in the page. The importer was not built against this one.
+ * Font weight (bug 3) can't be found: Figma leaves the weight of variable fonts out of an SVG.
+ */
+test('SVG export: pricing card, every page bug an SVG can show', async () => {
+  const design = designFromSvgFile('fixtures/pricing-card/figma-frame.svg');
+  const { elements } = await capturePage(`${BASE_URL}/demo/pricing-card`, viewportFor(design.frame));
+  const { findings, coverage } = checkDesign(design, elements);
+  const got = findings.map((f) => `${f.layerPath.split(' › ').at(-1)}|${f.property}|${f.design}|${f.page}`);
+  expect(coverage).toMatchObject({ matchedText: 8, totalText: 8 });
+  expect(got).toEqual([
+    'Card|height|404|384', // the wrong gap, added up
+    'Plan name|offset|32,85.95|32,82', // the wrong gap, where it starts
+    'Button/Subscribe|fill|#5A2A86|#6B3A99',
+    'Button/Subscribe|cornerRadius|12|8',
+  ]);
+});

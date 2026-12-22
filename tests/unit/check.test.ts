@@ -75,3 +75,11 @@ it('reads links to whole files, frames and prototypes', () => {
   expect(parseFigmaLink('https://www.figma.com/proto/abc/Name?node-id=1-2')).toEqual({ fileKey: 'abc', nodeId: '1:2' });
   expect(() => parseFigmaLink('https://www.figma.com/design/abc/Name?node-id=../x')).toThrow(/node-id/);
 });
+
+it('thousands of identical labels finish quickly', () => {
+  const many = Array.from({ length: 3000 }, (_, i) => text(`t${i}`, 'same'));
+  const page = Array.from({ length: 3000 }, (_, i) => p(String(i + 1), '0', { text: 'same' }));
+  const t0 = Date.now();
+  run([d('root', null, { childIds: many.map((m) => m.id) }), ...many], [p('0', null), ...page]);
+  expect(Date.now() - t0).toBeLessThan(3000);
+});

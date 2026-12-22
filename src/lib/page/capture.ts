@@ -22,6 +22,8 @@ export interface CaptureOptions {
   /** How long to wait for the network to go quiet. Pages that poll never do, so this is not an error. */
   idleTimeoutMs?: number;
   maxScreenshotHeight?: number;
+  /** Hard stop for the whole capture. Playwright's timeouts don't cover a script that never returns. */
+  deadlineMs?: number;
   onStage?: (stage: 'opening' | 'loading' | 'reading') => void;
 }
 
@@ -67,9 +69,14 @@ export async function capturePage(
   viewport: { width: number; height: number },
   opts: CaptureOptions = {},
 ): Promise<Capture> {
-  const { launch = defaultLaunch, proxyServer, navTimeoutMs = 30_000, idleTimeoutMs = 8_000, maxScreenshotHeight = 10_000, onStage } = opts;
+  const { launch = defaultLaunch, proxyServer, navTimeoutMs = 30_000, idleTimeoutMs = 8_000, maxScreenshotHeight = 10_000, deadlineMs = 75_000, onStage } = opts;
   onStage?.('opening');
   const browser: Browser = await launch({ proxyServer });
+  let expired = false;
+  const deadline = setTimeout(() => {
+    expired = true;
+    void browser.close().catch(() => {});
+  }, deadlineMs);
   try {
     const context = await browser.newContext({
       viewport,
@@ -115,15 +122,18 @@ export async function capturePage(
     const screenshot = await page.screenshot({
       fullPage: true,
       animations: 'disabled',
-      ...(pageHeight > maxScreenshotHeight
-        ? { clip: { x: 0, y: 0, width: viewport.width, height: maxScreenshotHeight } }
-        : {}),
+      // Always clip: a page can be far wider than the window as well as far taller.
+      clip: { x: 0, y: 0, width: viewport.width, height: Math.max(1, Math.min(pageHeight, maxScreenshotHeight)) },
     });
     // Ship both functions as source so collectElements stays self-contained
     // and normalizeFamily keeps a single implementation.
     const elements = (await page.evaluate(buildEvaluateSource())) as PageElement[];
     return { screenshot, elements, title: await page.title(), finalUrl: page.url() };
+  } catch (e) {
+    if (expired) throw new UserFacingError('The page kept the browser busy for too long, so the check was stopped.', 422);
+    throw e;
   } finally {
-    await browser.close();
+    clearTimeout(deadline);
+    await browser.close().catch(() => {});
   }
 }

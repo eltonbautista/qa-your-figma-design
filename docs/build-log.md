@@ -363,3 +363,21 @@ The case study (`docs/case-study.md`) was written from this log.
 - *What does the SVG route miss?* — Padding and gaps are inferred instead of read, token names are gone, and weight is sometimes absent. The interface says so.
 
 **Files changed:** `src/lib/design/svg.ts`, `fixtures/mainit-pa/figma-frame.svg`, `tests/unit/svg.test.ts`, `tests/e2e/svg-key.spec.ts`, `tests/helpers/svg.ts`
+
+## Public launch 5 — Security review 1 (after five commits)
+
+**What was built:** I read the new code as an attacker would and closed the gaps: a page whose script never ends, a page tens of thousands of pixels wide, and thousands of identical labels. I also made stacked spacing mistakes in SVG imports report once instead of once per item.
+
+**Key decisions:**
+- **A hard deadline that closes the browser.** Playwright's timeouts don't apply while a page script is running, so an endless loop would have held the function until Vercel stopped it.
+- **Caps on elements, text length and candidate matches.** Matching compares every design text with every page text, so cost grows with both multiplied together.
+- **Tested the importer on a second design it wasn't built for.** It found 3 of 4 bugs, with five rows for one cause. The missing one (font weight) isn't in the file; the repeated rows were a real flaw and are fixed.
+
+**Concepts to know:**
+- *Quadratic blow-up:* 3,000 × 3,000 identical labels is 9 million candidate pairs from two small inputs.
+- *Held-out test:* a case kept out of development, to see if a rule generalises or was only fitted to the example.
+
+**Interview check:**
+- *How do you review your own code for security?* — List what an outsider controls (the link, the page behind it, the design data), then ask for each: can it hang, grow without limit, or point somewhere it shouldn't?
+
+**Files changed:** `src/lib/page/{capture,collect}.ts`, `src/lib/compare/{pair,rules}.ts`, `tests/e2e/{capture-limits,svg-key}.spec.ts`, `tests/unit/check.test.ts`, `fixtures/pricing-card/figma-frame.svg`

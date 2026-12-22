@@ -44,6 +44,8 @@ function overlap(a: Box, b: Box): number {
   return (w * h) / (a.w * a.h + b.w * b.h - w * h);
 }
 
+/** Upper limit on candidate matches, so thousands of identical labels can't exhaust memory or time. */
+const MAX_EDGES = 300_000;
 const SIMILAR_TEXT = 0.6;
 const SAME_PLACE = 0.6;
 /** Edited copy is only matched this close to where the design puts it (sum of x and y distance). */
@@ -56,11 +58,13 @@ const NEARBY_PX = 400;
 function pairChangedCopy(design: DesignElement[], page: PageElement[], pairs: Pairs, usedPage: Set<string>): void {
   const left = page.filter((p) => !usedPage.has(p.id) && normalizeText(p.fullText ?? p.text ?? '') !== '');
   const edges: { d: string; p: string; score: number }[] = [];
+  let compared = 0;
   for (const d of design) {
     if (d.ignored || d.text === undefined || pairs.has(d.id) || normalizeText(d.text) === '') continue;
     for (const p of left) {
+      if (++compared > MAX_EDGES) break;
       const near = Math.abs(d.box.x - p.box.x) + Math.abs(d.box.y - p.box.y) <= NEARBY_PX;
-      const sim = similarity(d.text, p.fullText ?? p.text ?? '');
+      const sim = !near ? 0 : similarity(d.text, p.fullText ?? p.text ?? '');
       const place = d.font?.size === p.font.size ? overlap(d.box, p.box) : 0;
       if ((near && sim >= SIMILAR_TEXT) || place >= SAME_PLACE) edges.push({ d: d.id, p: p.id, score: sim + place });
     }
@@ -122,6 +126,7 @@ export function pairElements(
       const norm = normalizeText(d.text);
       if (norm === '') continue;
       for (const { p, norm: pn } of pageTexts) {
+        if (edges.length >= MAX_EDGES) break;
         if (pn === norm || (d.truncated && pn.startsWith(norm))) {
           edges.push({ d: d.id, p: p.id, dist: boxDistance(d.box, p.box) });
         }

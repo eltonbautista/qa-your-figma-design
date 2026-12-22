@@ -220,6 +220,9 @@ export function compareElements(
       // distinct shift once, on the first layer that shows it.
       const knownX = [0];
       const knownY = [0];
+      // A wrong gap in a stack adds up: 4px, then 8px, then 12px. Same extra step, same cause.
+      const knownStep = [0];
+      let previousY = 0;
       const order = d.inferred ? [...kids].sort((a, b) => a.box.y - b.box.y || a.box.x - b.box.x) : kids;
       for (const k of order) {
         if (!measurable(k)) continue;
@@ -238,7 +241,11 @@ export function compareElements(
         };
         const tol = k.ink ? TOLERANCE.inferred : TOLERANCE.position;
         const movedX = off(px - dx, knownX, tol);
-        const movedY = off(py - dy, knownY, tol);
+        const step = py - dy - previousY;
+        previousY = py - dy;
+        const sameStep = d.inferred && knownStep.some((s) => Math.abs(step - s) <= tol);
+        if (d.inferred) knownStep.push(step);
+        const movedY = off(py - dy, knownY, tol) && !sameStep;
         if (movedX || movedY) {
           add(k, kp, 'position', 'offset', `${round2(dx)},${round2(dy)}`, `${round2(px)},${round2(py)}`);
         }
