@@ -15,6 +15,64 @@ export function normalizeText(s: string): string {
     .trim();
 }
 
+/** Shared letter pairs, 0 (nothing in common) to 1 (same letters in the same order). */
+export function similarity(a: string, b: string): number {
+  const grams = (s: string) => {
+    const t = normalizeText(s).replace(/ /g, '');
+    return Array.from({ length: Math.max(0, t.length - 1) }, (_, i) => t.slice(i, i + 2));
+  };
+  const left = grams(a);
+  const right = grams(b);
+  if (left.length === 0 || right.length === 0) return 0;
+  const counts = new Map<string, number>();
+  for (const g of right) counts.set(g, (counts.get(g) ?? 0) + 1);
+  let shared = 0;
+  for (const g of left) {
+    const n = counts.get(g) ?? 0;
+    if (n > 0) {
+      shared++;
+      counts.set(g, n - 1);
+    }
+  }
+  return (2 * shared) / (left.length + right.length);
+}
+
+function overlap(a: Box, b: Box): number {
+  const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+  const h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+  if (w <= 0 || h <= 0) return 0;
+  return (w * h) / (a.w * a.h + b.w * b.h - w * h);
+}
+
+const SIMILAR_TEXT = 0.6;
+const SAME_PLACE = 0.6;
+/** Edited copy is only matched this close to where the design puts it (sum of x and y distance). */
+const NEARBY_PX = 400;
+
+/**
+ * Text that was edited on one side: similar words nearby, or different words of the same size in
+ * the same spot. Only layers and elements the exact passes left over are considered.
+ */
+function pairChangedCopy(design: DesignElement[], page: PageElement[], pairs: Pairs, usedPage: Set<string>): void {
+  const left = page.filter((p) => !usedPage.has(p.id) && normalizeText(p.fullText ?? p.text ?? '') !== '');
+  const edges: { d: string; p: string; score: number }[] = [];
+  for (const d of design) {
+    if (d.ignored || d.text === undefined || pairs.has(d.id) || normalizeText(d.text) === '') continue;
+    for (const p of left) {
+      const near = Math.abs(d.box.x - p.box.x) + Math.abs(d.box.y - p.box.y) <= NEARBY_PX;
+      const sim = similarity(d.text, p.fullText ?? p.text ?? '');
+      const place = d.font?.size === p.font.size ? overlap(d.box, p.box) : 0;
+      if ((near && sim >= SIMILAR_TEXT) || place >= SAME_PLACE) edges.push({ d: d.id, p: p.id, score: sim + place });
+    }
+  }
+  edges.sort((a, b) => b.score - a.score);
+  for (const e of edges) {
+    if (pairs.has(e.d) || usedPage.has(e.p)) continue;
+    pairs.set(e.d, e.p);
+    usedPage.add(e.p);
+  }
+}
+
 /** How many page ancestors above the lowest common ancestor a container may pair to. */
 const MAX_ANCESTOR_HOPS = 3;
 
@@ -52,27 +110,33 @@ export function pairElements(
   const designById = new Map(design.map((d) => [d.id, d]));
 
   // 1. Text
-  const pageTexts = page
-    .filter((p) => p.text !== undefined && p.text.trim() !== '')
-    .map((p) => ({ p, norm: normalizeText(p.text!) }));
-  const edges: { d: string; p: string; dist: number }[] = [];
-  for (const d of design) {
-    if (d.ignored || d.text === undefined) continue;
-    const norm = normalizeText(d.text);
-    if (norm === '') continue;
-    for (const { p, norm: pn } of pageTexts) {
-      if (pn === norm || (d.truncated && pn.startsWith(norm))) {
-        edges.push({ d: d.id, p: p.id, dist: boxDistance(d.box, p.box) });
+  //    A second pass uses text that runs through inline children (`<h1>Big <em>news</em></h1>`).
+  const usedPage = new Set<string>();
+  const pairByText = (textOf: (p: PageElement) => string | undefined) => {
+    const pageTexts = page
+      .filter((p) => !usedPage.has(p.id) && (textOf(p) ?? '').trim() !== '')
+      .map((p) => ({ p, norm: normalizeText(textOf(p)!) }));
+    const edges: { d: string; p: string; dist: number }[] = [];
+    for (const d of design) {
+      if (d.ignored || d.text === undefined || pairs.has(d.id)) continue;
+      const norm = normalizeText(d.text);
+      if (norm === '') continue;
+      for (const { p, norm: pn } of pageTexts) {
+        if (pn === norm || (d.truncated && pn.startsWith(norm))) {
+          edges.push({ d: d.id, p: p.id, dist: boxDistance(d.box, p.box) });
+        }
       }
     }
-  }
-  edges.sort((a, b) => a.dist - b.dist);
-  const usedPage = new Set<string>();
-  for (const e of edges) {
-    if (pairs.has(e.d) || usedPage.has(e.p)) continue;
-    pairs.set(e.d, e.p);
-    usedPage.add(e.p);
-  }
+    edges.sort((a, b) => a.dist - b.dist);
+    for (const e of edges) {
+      if (pairs.has(e.d) || usedPage.has(e.p)) continue;
+      pairs.set(e.d, e.p);
+      usedPage.add(e.p);
+    }
+  };
+  pairByText((p) => p.text);
+  pairByText((p) => p.fullText);
+  pairChangedCopy(design, page, pairs, usedPage);
 
   // 2. Containers, deepest first so children are resolved before their parents.
   const depth = (d: DesignElement): number => {

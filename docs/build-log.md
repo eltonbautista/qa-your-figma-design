@@ -326,3 +326,22 @@ The case study (`docs/case-study.md`) was written from this log.
 - *Why did tests on port 3100 fail when nothing was wrong?* — An old server from another checkout was still running there and the test runner reused it. The port is now configurable (`E2E_PORT`).
 
 **Files changed:** `src/lib/page/*`, `assets/fonts/*`, `playwright.config.ts`, `tests/e2e/capture-limits.spec.ts`, `tests/helpers/base-url.ts`
+
+## Public launch 3 — Fewer false findings, and no false all-clear
+
+**What was built:** Every result now says how much of the design was found on the page, and names the text it couldn't find. Edited copy is matched and reported. Values that look identical on screen (999px and 9999px corners, 60% black and the matching grey) no longer count as differences.
+
+**Key decisions:**
+- **Coverage is part of the result.** Zero matches used to give zero findings, which read as a pass. A technical-PM review agent flagged this as the top risk and I agreed.
+- **Three passes for matching text:** exact, then text that runs through inline tags, then similar words nearby or different words in the same spot. Strict passes go first so the loose one can't steal their matches.
+- **Use Figma's top paint, not its first.** Figma lists paints bottom to top, so layered fills compared the hidden one.
+- **The answer keys are the safety net.** Both still give 7/7 and 4/4 with 0 false positives after the changes.
+
+**Concepts to know:**
+- *Bigram (Dice) similarity:* compare two strings by the letter pairs they share. Cheap, order-aware, no dictionary.
+- *Alpha compositing:* the colour you see is `front × alpha + back × (1 − alpha)`.
+
+**Interview check:**
+- *What is the most dangerous bug in a QA tool?* — Saying "all good" when it checked nothing. A false alarm costs a minute; a false pass costs trust.
+
+**Files changed:** `src/lib/check.ts`, `src/lib/compare/{pair,rules}.ts`, `src/lib/figma/{normalize,url}.ts`, `src/lib/pipeline.ts`, `src/lib/types.ts`, `src/lib/explain/templates.ts`, `tests/unit/check.test.ts`

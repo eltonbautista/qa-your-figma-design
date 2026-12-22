@@ -184,10 +184,11 @@ function specific(f: Finding, tokens: Token[]): Explanation | undefined {
       };
     }
     case 'gap':
+    case 'gapBefore':
       if (!bothNum) return undefined;
       return {
         title: `Gap differs (${px(d)}px → ${px(p)}px)`,
-        explanation: `The space between items in ${name} is ${px(d)}px in the design and ${px(p)}px on the page.${gridHint(d, p)}`,
+        explanation: `The space ${f.property === 'gap' ? 'between items in' : 'before'} ${name} is ${px(d)}px in the design and ${px(p)}px on the page.${gridHint(d, p)}`,
         likelyCause: 'The auto-layout spacing in Figma and the CSS gap (or margins) were set to different values.',
       };
     case 'paddingLeft':

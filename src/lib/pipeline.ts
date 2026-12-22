@@ -3,10 +3,8 @@ import path from 'node:path';
 import { parseFigmaUrl } from '@/lib/figma/url';
 import { fetchFigmaNodes, fetchFigmaImage } from '@/lib/figma/client';
 import { normalizeFigma } from '@/lib/figma/normalize';
-import { capturePage } from '@/lib/page/capture';
-import { pairElements } from '@/lib/compare/pair';
-import { compareElements } from '@/lib/compare/rules';
-import { suppressKnockOn } from '@/lib/compare/suppress';
+import { capturePage, viewportFor } from '@/lib/page/capture';
+import { checkDesign } from '@/lib/check';
 import { fitToSize, pixelDiff } from '@/lib/diff';
 import { explainFindings } from '@/lib/explain/claude';
 import type { Finding, QaResult, Token } from '@/lib/types';
@@ -47,14 +45,12 @@ export async function runQa(opts: RunQaOptions): Promise<QaResult> {
   const { frame, elements: design, tokens } = normalizeFigma(figma.raw, nodeId, opts.ignore ?? []);
   const width = Math.round(frame.width);
   const height = Math.round(frame.height);
-  const { screenshot, elements: page } = await capturePage(opts.pageUrl, { width, height });
+  const { screenshot, elements: page } = await capturePage(opts.pageUrl, viewportFor(frame));
 
   const figmaPng = fitToSize(figma.image, width, height);
   const pagePng = fitToSize(screenshot, width, height);
 
-  const { pairs, unpaired } = pairElements(design, page);
-  const raw = compareElements(design, page, pairs, tokens);
-  const top = suppressKnockOn(raw, design);
+  const { findings: top, unpaired, coverage } = checkDesign({ elements: design, tokens }, page);
   const { diff } = pixelDiff(figmaPng, pagePng);
 
   const explain = opts.explain ?? explainFindings;
@@ -68,6 +64,7 @@ export async function runQa(opts: RunQaOptions): Promise<QaResult> {
     frame: { width, height },
     findings: explained.findings,
     unpaired,
+    coverage,
     summary: explained.summary,
     explainedBy: explained.explainedBy,
   };
