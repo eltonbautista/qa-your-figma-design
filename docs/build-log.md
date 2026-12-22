@@ -381,3 +381,25 @@ The case study (`docs/case-study.md`) was written from this log.
 - *How do you review your own code for security?* — List what an outsider controls (the link, the page behind it, the design data), then ask for each: can it hang, grow without limit, or point somewhere it shouldn't?
 
 **Files changed:** `src/lib/page/{capture,collect}.ts`, `src/lib/compare/{pair,rules}.ts`, `tests/e2e/{capture-limits,svg-key}.spec.ts`, `tests/unit/check.test.ts`, `fixtures/pricing-card/figma-frame.svg`
+
+## Public launch 6 — Two small APIs: import a design, check a page
+
+**What was built:** `/api/figma` reads a design with the visitor's own token and lists the frames of a whole file. `/api/check` opens the page and compares. Both stream progress line by line and store nothing.
+
+**Key decisions:**
+- **Split by who needs the token.** Only one small route ever sees it. Checking again after a fix makes no Figma calls.
+- **Streaming instead of storage.** Vercel limits normal responses to 4.5 MB but not streamed ones, so full-page screenshots can go straight to the browser. That removed the planned database, file store and cleanup job.
+- **The design sent by the browser is not trusted.** Every field is copied by name with its type checked, and parents must come before children, which also rules out loops.
+- **A short queue instead of "busy".** Two browsers run at once per server; the next visitors wait up to 30 seconds. My own parallel tests exposed how unfriendly the first version was.
+- **Unexpected errors are logged, not shown.** Visitors get a plain sentence.
+
+**Concepts to know:**
+- *NDJSON:* one JSON object per line, so the reader can act on each line as it arrives.
+- *Host header attack:* the visitor controls the `Host` header, so building an internal address from it would let them choose the target. The demo address comes from Vercel's own variable instead.
+- *Rate limiting in memory:* each server instance counts separately, so it slows one visitor down but isn't a global cap.
+
+**Interview check:**
+- *How do you know the token never leaks?* — A test makes Figma fail in six ways with a known fake token and asserts it appears in no response and no log line.
+- *What did you give up by storing nothing?* — A hosted link to share. The downloadable report covers most of that.
+
+**Files changed:** `src/app/api/{figma,check}/route.ts`, `src/lib/{http,limits,demo}.ts`, `src/lib/design/parse.ts`, `src/lib/figma/client.ts`, `next.config.ts`, `scripts/{bundle-size,build-demo-design}.ts`, `tests/unit/{figma-route,check-route}.test.ts`; removed `src/app/api/run`
