@@ -287,3 +287,178 @@ The case study (`docs/case-study.md`) was written from this log.
 - *What if the design changes?* — Re-record the fixture (`scripts/record-figma.ts`) and rerun the answer-key tests. The tests read the recorded data, so they're offline and repeatable.
 
 **Files changed:** `src/app/demo/pricing-card/{page.tsx,page.module.css}`, `src/lib/compare/pair.ts`, `fixtures/pricing-card/{BUGS.md,expected.json,figma-nodes.json,figma-frame.png}`, `tests/e2e/practice-key.spec.ts`, `tests/unit/pair.test.ts`, `docs/practice.md`, `README.md`, `DECISIONS.md`, `docs/build-log.md`
+
+## Public launch 1 — Guard proxy: opening a stranger's link safely
+
+**What was built:** The hosted tool opens web addresses that strangers type in. A small proxy now sits between the browser and the internet and refuses anything that isn't an ordinary public website. A separate first check gives a clear message for bad links.
+
+**Key decisions:**
+- **A proxy, not only a check on the typed link.** A public page can redirect to an internal address, or load an image from one. The proxy sees every connection.
+- **Look up the name once, connect to that exact address.** Otherwise a hostname can resolve to a safe address for the check and an internal one for the connection (DNS rebinding).
+- **IPv6: allow only the public range**, rather than listing bad ranges, because a block list is easy to leave incomplete.
+- **Download cap (80 MB)** so one page can't use up the free bandwidth.
+
+**Concepts to know:**
+- *SSRF (server-side request forgery):* tricking a server into fetching something only it can reach, such as the cloud metadata address 169.254.169.254.
+- *Forward proxy and CONNECT:* for https the browser asks the proxy for a raw tunnel to `host:443`. The proxy can't read the traffic but can refuse the destination.
+
+**Interview check:**
+- *Why isn't validating the URL enough?* — The check runs once on one string; the browser then makes dozens of connections, including redirects, to addresses I never saw.
+- *How do you know it works?* — A test serves a page that redirects to, embeds an image from, and opens a WebSocket to a "secret" server, and asserts the secret server got zero requests.
+
+**Files changed:** `src/lib/safety/{address,proxy}.ts`, `src/lib/user-error.ts`, `tests/unit/{address,proxy}.test.ts`
+
+## Public launch 2 — Capturing real websites, and Chromium on Vercel
+
+**What was built:** Page capture now copes with real sites: cookie banners, lazy images, scroll-in animations, pages that never stop loading, and pages that answer with an error. On Vercel it uses a Chromium build made for serverless functions.
+
+**Key decisions:**
+- **The window is as tall as a screen, not as tall as the frame.** A section set to `100vh` would otherwise stretch to the height of the whole design.
+- **HTTP errors stop the check.** Comparing a design with a "403 Forbidden" page would produce confident nonsense.
+- **Dropped two default flags of the serverless package** (`--disable-web-security`, `--allow-running-insecure-content`) and hid the function's environment variables from the browser.
+- **Bundled Liberation fonts**, which have the same letter widths as Arial, Times and Courier. Serverless machines have no system fonts.
+
+**Concepts to know:**
+- *Network idle:* "no requests for 500 ms". Analytics polling means some pages never reach it, so it is a hint with a time limit.
+- *Metric-compatible font:* a different design with identical letter widths, so lines break in the same places.
+
+**Interview check:**
+- *Why did tests on port 3100 fail when nothing was wrong?* — An old server from another checkout was still running there and the test runner reused it. The port is now configurable (`E2E_PORT`).
+
+**Files changed:** `src/lib/page/*`, `assets/fonts/*`, `playwright.config.ts`, `tests/e2e/capture-limits.spec.ts`, `tests/helpers/base-url.ts`
+
+## Public launch 3 — Fewer false findings, and no false all-clear
+
+**What was built:** Every result now says how much of the design was found on the page, and names the text it couldn't find. Edited copy is matched and reported. Values that look identical on screen (999px and 9999px corners, 60% black and the matching grey) no longer count as differences.
+
+**Key decisions:**
+- **Coverage is part of the result.** Zero matches used to give zero findings, which read as a pass. A technical-PM review agent flagged this as the top risk and I agreed.
+- **Three passes for matching text:** exact, then text that runs through inline tags, then similar words nearby or different words in the same spot. Strict passes go first so the loose one can't steal their matches.
+- **Use Figma's top paint, not its first.** Figma lists paints bottom to top, so layered fills compared the hidden one.
+- **The answer keys are the safety net.** Both still give 7/7 and 4/4 with 0 false positives after the changes.
+
+**Concepts to know:**
+- *Bigram (Dice) similarity:* compare two strings by the letter pairs they share. Cheap, order-aware, no dictionary.
+- *Alpha compositing:* the colour you see is `front × alpha + back × (1 − alpha)`.
+
+**Interview check:**
+- *What is the most dangerous bug in a QA tool?* — Saying "all good" when it checked nothing. A false alarm costs a minute; a false pass costs trust.
+
+**Files changed:** `src/lib/check.ts`, `src/lib/compare/{pair,rules}.ts`, `src/lib/figma/{normalize,url}.ts`, `src/lib/pipeline.ts`, `src/lib/types.ts`, `src/lib/explain/templates.ts`, `tests/unit/check.test.ts`
+
+## Public launch 4 — Import a design from a Figma SVG export, no token needed
+
+**What was built:** A frame exported from Figma as SVG can be compared directly. The importer reads text, fonts, sizes, colours, corner radii and positions. On the Mainit Pa! frame it finds all 7 planted bugs, the same as the API route.
+
+**Key decisions:**
+- **SVG as the no-token route.** Figma's API allows View seats up to 20 calls a month and needs a token. Exporting is free. A PNG has no measurable values, and `.fig` is an undocumented format.
+- **Work out parents from geometry.** An SVG has no auto layout, so each layer belongs to the smallest rectangle around it.
+- **Report each shift once.** Without auto layout, one taller section moves everything below it. The first layer that shows a shift is reported and later ones with the same shift are skipped.
+- **Say "not known" instead of guessing.** Figma leaves the weight of variable fonts out of the file, so weight is only compared when it is stated.
+
+**Concepts to know:**
+- *Baseline vs box:* SVG places text by the line the letters sit on, CSS by the box around them. The page side is converted to a baseline so both measure the same thing.
+
+**Interview check:**
+- *What does the SVG route miss?* — Padding and gaps are inferred instead of read, token names are gone, and weight is sometimes absent. The interface says so.
+
+**Files changed:** `src/lib/design/svg.ts`, `fixtures/mainit-pa/figma-frame.svg`, `tests/unit/svg.test.ts`, `tests/e2e/svg-key.spec.ts`, `tests/helpers/svg.ts`
+
+## Public launch 5 — Security review 1 (after five commits)
+
+**What was built:** I read the new code as an attacker would and closed the gaps: a page whose script never ends, a page tens of thousands of pixels wide, and thousands of identical labels. I also made stacked spacing mistakes in SVG imports report once instead of once per item.
+
+**Key decisions:**
+- **A hard deadline that closes the browser.** Playwright's timeouts don't apply while a page script is running, so an endless loop would have held the function until Vercel stopped it.
+- **Caps on elements, text length and candidate matches.** Matching compares every design text with every page text, so cost grows with both multiplied together.
+- **Tested the importer on a second design it wasn't built for.** It found 3 of 4 bugs, with five rows for one cause. The missing one (font weight) isn't in the file; the repeated rows were a real flaw and are fixed.
+
+**Concepts to know:**
+- *Quadratic blow-up:* 3,000 × 3,000 identical labels is 9 million candidate pairs from two small inputs.
+- *Held-out test:* a case kept out of development, to see if a rule generalises or was only fitted to the example.
+
+**Interview check:**
+- *How do you review your own code for security?* — List what an outsider controls (the link, the page behind it, the design data), then ask for each: can it hang, grow without limit, or point somewhere it shouldn't?
+
+**Files changed:** `src/lib/page/{capture,collect}.ts`, `src/lib/compare/{pair,rules}.ts`, `tests/e2e/{capture-limits,svg-key}.spec.ts`, `tests/unit/check.test.ts`, `fixtures/pricing-card/figma-frame.svg`
+
+## Public launch 6 — Two small APIs: import a design, check a page
+
+**What was built:** `/api/figma` reads a design with the visitor's own token and lists the frames of a whole file. `/api/check` opens the page and compares. Both stream progress line by line and store nothing.
+
+**Key decisions:**
+- **Split by who needs the token.** Only one small route ever sees it. Checking again after a fix makes no Figma calls.
+- **Streaming instead of storage.** Vercel limits normal responses to 4.5 MB but not streamed ones, so full-page screenshots can go straight to the browser. That removed the planned database, file store and cleanup job.
+- **The design sent by the browser is not trusted.** Every field is copied by name with its type checked, and parents must come before children, which also rules out loops.
+- **A short queue instead of "busy".** Two browsers run at once per server; the next visitors wait up to 30 seconds. My own parallel tests exposed how unfriendly the first version was.
+- **Unexpected errors are logged, not shown.** Visitors get a plain sentence.
+
+**Concepts to know:**
+- *NDJSON:* one JSON object per line, so the reader can act on each line as it arrives.
+- *Host header attack:* the visitor controls the `Host` header, so building an internal address from it would let them choose the target. The demo address comes from Vercel's own variable instead.
+- *Rate limiting in memory:* each server instance counts separately, so it slows one visitor down but isn't a global cap.
+
+**Interview check:**
+- *How do you know the token never leaks?* — A test makes Figma fail in six ways with a known fake token and asserts it appears in no response and no log line.
+- *What did you give up by storing nothing?* — A hosted link to share. The downloadable report covers most of that.
+
+**Files changed:** `src/app/api/{figma,check}/route.ts`, `src/lib/{http,limits,demo}.ts`, `src/lib/design/parse.ts`, `src/lib/figma/client.ts`, `next.config.ts`, `scripts/{bundle-size,build-demo-design}.ts`, `tests/unit/{figma-route,check-route}.test.ts`; removed `src/app/api/run`
+
+## Public launch 7 — The checker page
+
+**What was built:** One page with two steps: add your design, add your website. It accepts a Figma link (file or frame), dropped files, or a pasted frame, checks several screens in a row, and gives a report to download. The home page starts a live demo in one click.
+
+**Key decisions:**
+- **Every dead end says what to do next.** A `.fig` file, a plain Ctrl+C from Figma, an SVG with outlined text and a used-up API allowance each get their own instructions.
+- **Three verdicts, not two.** "Differences found", "no differences", and "this doesn't look like the same screen" when under half the text matched.
+- **The same difference on many layers is one row.** One font that fails to load would otherwise fill the list.
+- **The pixel diff runs in the visitor's browser**, so the design picture is never uploaded.
+- **The report escapes everything.** Its text comes from someone else's page, so it could otherwise carry a script to whoever opens it.
+
+**Concepts to know:**
+- *XSS through a report:* page text placed into HTML unescaped would run as code on the reader's machine.
+- *Object URL:* a temporary address for data in the browser's memory. It has to be released or the memory stays in use.
+
+**Interview check:**
+- *How did you reduce friction?* — I counted what a visitor must do before the first result: demo, one click; upload, no token or account; link, one token. Then I tested each wrong turn.
+
+**Files changed:** `src/app/{page,check/page}.tsx`, `src/components/{Checker,DesignStep,CheckResult,CompareView,FindingsList,ResultsViewer}.tsx`, `src/lib/client/*`, `src/lib/report.ts`, `tests/e2e/checker.spec.ts`; removed `/run`
+
+## Public launch 8 — CI, a smoke test, and docs for strangers
+
+**What was built:** Every push now runs all tests on Linux, and runs the built site inside AWS's Lambda image with Vercel's memory, CPU and disk limits. The README explains the tool to someone who has never seen it. `docs/OWNER-TODO.md` lists what only I can do.
+
+**Key decisions:**
+- **Test the hosted setup without the host.** Preview builds are behind my Vercel login, so a container with the same operating system, limits and read-only disk is the closest check. It found all 7 bugs in 5.9 s cold and 3.1 s warm.
+- **One smoke script for both.** `npm run smoke -- <address>` works on CI and on the live site.
+- **Turn off font hinting everywhere.** CI showed that desktop Chromium on Linux rounds letter widths, which made buttons 4px wider and produced false findings.
+
+**Concepts to know:**
+- *Smoke test:* a short check that the main path works on a real deployment, as opposed to testing every case.
+- *Font hinting:* nudging letters onto whole pixels for sharpness, which changes their widths.
+- *Cold start:* the first request to a new server instance, which also has to unpack Chromium.
+
+**Interview check:**
+- *It passed on your machine. Why bother with CI?* — It failed on Linux for a reason I couldn't see on a Mac, and it would have hit anyone running the tool there.
+
+**Files changed:** `.github/workflows/ci.yml`, `scripts/smoke.ts`, `src/lib/page/launch.ts`, `README.md`, `DECISIONS.md`, `docs/{OWNER-TODO,case-study}.md`
+
+## Public launch 9 — Security review 2, by an independent agent
+
+**What was built:** A second reviewer that hadn't written the code went through it and found 12 problems. All 12 are fixed, and the serious ones have tests.
+
+**Key decisions:**
+- **Measure the page from an isolated world.** The measuring script ran alongside the page's own code, so a page could redefine `Array.push` and feed back parent links that form a loop. The comparison would then never end, freezing every visitor on that server. An isolated world has its own untouched built-ins.
+- **Validate it anyway.** Data from the browser is now checked like data from the visitor.
+- **Cap the slow step separately.** My first cap counted comparisons but each one could be 7,000 letters long. The reviewer measured about 170 seconds of blocking. Now it compares 200 letters and stops at 50,000.
+- **Unpack Chromium once.** Two visitors arriving at a new server together could have started a half-unpacked browser.
+
+**Concepts to know:**
+- *Isolated world:* a second JavaScript environment on the same page, used by browser extensions. Same document, separate globals.
+- *Blocking the event loop:* Node runs JavaScript on one thread. One slow synchronous loop stops every request, and timers too, so a timeout can't rescue it.
+- *Uncaught exception:* an error thrown inside a callback skips the surrounding try/catch and can end the whole process.
+
+**Interview check:**
+- *Your first review missed these. Why?* — I looked at what visitors send and treated what my own script returned as trusted. The script ran on the attacker's page, so its output was attacker input too.
+
+**Files changed:** `src/lib/page/{parse,capture,launch}.ts`, `src/lib/compare/pair.ts`, `src/lib/{check,http}.ts`, `src/lib/design/parse.ts`, `src/lib/safety/{address,proxy}.ts`, `src/lib/figma/client.ts`, `src/app/api/{check,figma}/route.ts`, `src/components/Checker.tsx`, tests

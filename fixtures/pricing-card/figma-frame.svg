@@ -1,0 +1,21 @@
+<svg width="480" height="484" viewBox="0 0 480 484" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Practice / Pricing card">
+<rect width="480" height="484" fill="#FBF4E6"/>
+<g id="Card">
+<rect x="40" y="40" width="400" height="404" rx="20" fill="white"/>
+<text id="Plan label" fill="#9C4E1E" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="13" letter-spacing="0.08em"><tspan x="72" y="84.29">WEEKLY BOX</tspan></text>
+<text id="Plan name" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="22" letter-spacing="0em"><tspan x="72" y="125.953">Pandesal Subscription</tspan></text>
+<text id="Price" fill="#5A2A86" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="24" letter-spacing="0em"><tspan x="72" y="170.676">&#x20b1;450 / week</tspan></text>
+<text id="Description" fill="#6B5A4B" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="72" y="209.28">Thirty warm pandesal at your gate every </tspan><tspan x="72" y="233.28">morning, Monday to Saturday.</tspan></text>
+<g id="Features">
+<text id="Delivered before 7 am" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="72" y="273.28">Delivered before 7 am</tspan></text>
+<text id="Pause or skip any week" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="72" y="305.28">Pause or skip any week</tspan></text>
+<text id="Free ube cheese roll on Saturdays" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="72" y="337.28">Free ube cheese roll on Saturdays</tspan></text>
+</g>
+<g id="Button/Subscribe">
+<rect x="72" y="360" width="142" height="52" rx="12" fill="#5A2A86"/>
+<text id="Subscribe" fill="white" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="104" y="391.28">Subscribe</tspan></text>
+</g>
+</g>
+</g>
+</svg>

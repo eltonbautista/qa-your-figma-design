@@ -60,11 +60,51 @@ export function collectElements(normalize: (list: string) => string): PageElemen
     return parts.join(' > ');
   };
 
+  const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
+  /** Text of `el` and its inline children, or undefined when it holds anything block-like. */
+  const inlineText = (el: Element): string | undefined => {
+    let s = '';
+    for (const n of Array.from(el.childNodes)) {
+      if (n.nodeType === Node.TEXT_NODE) s += n.textContent ?? '';
+      if (n.nodeType !== Node.ELEMENT_NODE) continue;
+      const child = n as Element;
+      if (child.tagName === 'BR') {
+        s += ' ';
+        continue;
+      }
+      if (child.tagName.toLowerCase() === 'svg') continue;
+      const cs = getComputedStyle(child);
+      if (cs.display === 'none') continue;
+      if (!cs.display.startsWith('inline') && cs.display !== 'contents') return undefined;
+      const inner = inlineText(child);
+      if (inner === undefined) return undefined;
+      s += inner;
+    }
+    return s;
+  };
+  /** Left edge and first baseline of the letters in `el`. */
+  const inkOf = (el: Element, cs: CSSStyleDeclaration) => {
+    const node = Array.from(el.childNodes).find((n) => n.nodeType === Node.TEXT_NODE && clean(n.textContent ?? '') !== '');
+    if (!node) return undefined;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const rects = Array.from(range.getClientRects()).filter((r) => r.width > 0);
+    if (rects.length === 0) return undefined;
+    viaCanvas('red'); // makes sure ctx exists
+    if (!ctx) return undefined;
+    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const ascent = ctx.measureText('x').fontBoundingBoxAscent;
+    return { x: Math.min(...rects.map((r) => r.left)) + window.scrollX, baseline: rects[0].top + window.scrollY + ascent };
+  };
+
   const out: PageElement[] = [];
   const sx = window.scrollX;
   const sy = window.scrollY;
 
+  const MAX_ELEMENTS = 6000;
+  const MAX_TEXT = 2000;
   const walk = (el: Element, parent: PageElement | null) => {
+    if (out.length >= MAX_ELEMENTS) return;
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden') return;
     const r = el.getBoundingClientRect();
@@ -78,8 +118,12 @@ export function collectElements(normalize: (list: string) => string): PageElemen
         .map((n) => n.textContent ?? '')
         .join('')
         .replace(/\s+/g, ' ')
-        .trim();
-      const bw = parseFloat(cs.borderTopWidth);
+        .trim()
+        .slice(0, MAX_TEXT);
+      const full = clean(inlineText(el) ?? '').slice(0, MAX_TEXT);
+      const rad = cs.borderTopLeftRadius;
+      // First side that has a border, so an underline-style input counts too.
+      const side = ['Top', 'Bottom', 'Left', 'Right'].find((d) => parseFloat(cs.getPropertyValue(`border-${d.toLowerCase()}-width`)) > 0);
       const pe: PageElement = {
         id: String(out.length),
         selector: selectorOf(el),
@@ -88,6 +132,8 @@ export function collectElements(normalize: (list: string) => string): PageElemen
         childIds: [],
         box: { x: r.left + sx, y: r.top + sy, w: r.width, h: r.height },
         text: text || undefined,
+        ...(full && full !== text ? { fullText: full } : {}),
+        ...(text ? { ink: inkOf(el, cs) } : {}),
         font: {
           family: normalize(cs.fontFamily),
           size,
@@ -97,8 +143,8 @@ export function collectElements(normalize: (list: string) => string): PageElemen
         },
         color: parseColor(cs.color),
         background: parseColor(cs.backgroundColor),
-        border: bw > 0 ? parseColor(cs.borderTopColor) : undefined,
-        radius: parseFloat(cs.borderTopLeftRadius) || 0,
+        border: side ? parseColor(cs.getPropertyValue(`border-${side.toLowerCase()}-color`)) : undefined,
+        radius: (rad.includes('%') ? (parseFloat(rad) / 100) * Math.min(r.width, r.height) : parseFloat(rad)) || 0,
         truncated: el.scrollWidth > el.clientWidth && cs.textOverflow === 'ellipsis',
       };
       out.push(pe);

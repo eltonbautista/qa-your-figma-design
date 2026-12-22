@@ -1,3 +1,4 @@
+import { UserFacingError } from '@/lib/user-error';
 import type { Box, DesignElement, Font, RGBA, Token } from '@/lib/types';
 
 export const MAINIT_IGNORE = ['Hero Illustration', 'Art/*', 'Banig Divider', 'Sun Mark'];
@@ -5,13 +6,15 @@ export const MAINIT_IGNORE = ['Hero Illustration', 'Art/*', 'Banig Divider', 'Su
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type FNode = any;
 
-function matchesIgnore(name: string, patterns: string[]): boolean {
+export function matchesIgnore(name: string, patterns: string[]): boolean {
   return patterns.some((p) => (p.endsWith('*') ? name.startsWith(p.slice(0, -1)) : name === p));
 }
 
 function solid(paints: FNode[] | undefined): RGBA | undefined {
-  const p = paints?.find((x) => x.type === 'SOLID' && x.visible !== false);
-  if (!p) return undefined;
+  // Figma lists paints bottom to top. Only the top one is seen (unless it is translucent), and a
+  // gradient or image on top has no single colour to compare.
+  const p = paints?.filter((x) => x.visible !== false && (x.opacity ?? 1) > 0).at(-1);
+  if (!p || p.type !== 'SOLID') return undefined;
   const c = p.color;
   return {
     r: Math.round(c.r * 255),
@@ -67,6 +70,7 @@ export function normalizeFigma(
   const styles: Record<string, { name: string }> = entry.styles ?? {};
   const root: FNode = entry.document;
   const fb = root.absoluteBoundingBox;
+  if (!fb) throw new UserFacingError('That link points to a Figma page, not a frame. Select a frame and copy its link.');
   const frame = { width: fb.width, height: fb.height };
   const elements: DesignElement[] = [];
   const tokens: Token[] = [];
@@ -98,6 +102,7 @@ export function normalizeFigma(
       fixedWidth: true,
       fixedHeight: true,
     };
+    if (n.layoutPositioning === 'ABSOLUTE') el.absolute = true;
     if (isText) {
       el.text = n.characters;
       el.font = fontOf(n.style);
@@ -118,6 +123,7 @@ export function normalizeFigma(
     if (typeof n.cornerRadius === 'number') el.radius = n.cornerRadius;
     if (n.layoutMode === 'HORIZONTAL' || n.layoutMode === 'VERTICAL') {
       el.layout = {
+        ...(n.layoutWrap === 'WRAP' ? { wrap: true } : {}),
         direction: n.layoutMode === 'HORIZONTAL' ? 'row' : 'column',
         spaceBetween: n.primaryAxisAlignItems === 'SPACE_BETWEEN',
         padding: [n.paddingTop ?? 0, n.paddingRight ?? 0, n.paddingBottom ?? 0, n.paddingLeft ?? 0],

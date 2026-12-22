@@ -129,3 +129,12 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.actions a { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; font-weight: 600; border-radius: var(--radius); border: 1px solid var(--line-strong); }
+.actions .primary { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.actions .secondary { background: var(--surface); }
+.small { margin-top: 14px; font-size: 13px; color: var(--ink-2); }
+.how { margin-bottom: 48px; }
+.how ol { margin: 16px 0 0 20px; display: grid; gap: 10px; line-height: 1.55; color: var(--ink-2); }
+.how b { color: var(--ink); }

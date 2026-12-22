@@ -13,8 +13,12 @@ const MODES: { id: Mode; label: string }[] = [
   { id: 'diff', label: 'Diff' },
 ];
 
+/** Addresses of the three pictures. `diff` is null when it could not be made. */
+export interface ViewerImages { figma: string; page: string; diff: string | null }
+
 interface Props {
   result: QaResult;
+  images: ViewerImages;
   /** Every finding, including related ones, for the faint marks. */
   findings: Finding[];
   selected: Finding | null;
@@ -34,14 +38,13 @@ function boxesDiffer(a: Box, b: Box): boolean {
   return Math.abs(a.x - b.x) > 1 || Math.abs(a.y - b.y) > 1 || Math.abs(a.w - b.w) > 1 || Math.abs(a.h - b.h) > 1;
 }
 
-export function CompareView({ result, findings, selected }: Props) {
+export function CompareView({ result, images, findings, selected }: Props) {
   const [mode, setMode] = useState<Mode>('slider');
   const [reveal, setReveal] = useState(50);
   const [opacity, setOpacity] = useState(50);
   const highlightRef = useRef<HTMLDivElement>(null);
   const rangeId = useId();
-  const { frame, slug } = result;
-  const src = (name: string) => `/examples/${slug}/${name}.png`;
+  const { frame } = result;
 
   useEffect(() => {
     if (!selected || !highlightRef.current) return;
@@ -57,7 +60,7 @@ export function CompareView({ result, findings, selected }: Props) {
     <section className={styles.view} aria-label="Design and page comparison">
       <div className={styles.toolbar}>
         <div className={styles.modes} role="group" aria-label="View mode">
-          {MODES.map((m) => (
+          {MODES.filter((m) => m.id !== 'diff' || images.diff).map((m) => (
             <button
               key={m.id}
               type="button"
@@ -108,13 +111,13 @@ export function CompareView({ result, findings, selected }: Props) {
         data-testid="stage"
         style={{ aspectRatio: `${frame.width} / ${frame.height}` }}
       >
-        {mode === 'diff' ? (
-          <Image {...imgProps} src={src('diff')} alt="Pixel difference between the design and the page" />
+        {mode === 'diff' && images.diff ? (
+          <Image {...imgProps} src={images.diff} alt="Pixel difference between the design and the page" />
         ) : (
           <>
-            <Image {...imgProps} src={src('page')} alt="Screenshot of the built page" />
+            <Image {...imgProps} src={images.page} alt="Screenshot of the built page" />
             <div className={styles.top} data-testid="top-image" style={topStyle}>
-              <Image {...imgProps} src={src('figma')} alt="Figma design frame" />
+              <Image {...imgProps} src={images.figma} alt="Figma design frame" />
             </div>
             {mode === 'slider' && (
               <>

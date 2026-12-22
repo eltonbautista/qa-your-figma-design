@@ -1,19 +1,54 @@
 # Figma-to-code QA
 
-A tool that compares a Figma frame with the web page built from it and lists the differences it can measure: colors, spacing, typography, corner radius, size, position and text content. Text-colour findings also carry a contrast note. Each finding names the Figma layer, shows the design value next to the page value, and links to a pixel diff. It is built for the handoff stage, where a developer or designer wants a quick, checkable list of where an implementation drifted from the design.
+Compare a Figma design with the live page built from it. You get a list of what differs (colours, type, spacing, size, position, corner radius and text), each one outlined on both pictures. It's for the handoff stage, when a designer or developer wants to know where the build drifted from the design.
 
-**Live demo:** [qa-your-figma-design.vercel.app](https://qa-your-figma-design.vercel.app). Start with the [saved Mainit Pa! comparison](https://qa-your-figma-design.vercel.app/results/mainit-pa-fixture).
+**Use it:** [qa-your-figma-design.vercel.app](https://qa-your-figma-design.vercel.app). Free, no account, nothing stored.
 
-![Results viewer for the Mainit Pa! example (recorded fixture run)](docs/images/viewer.png)
+![Results viewer for the Mainit Pa! example](docs/images/viewer.png)
+
+## Use it on your own page
+
+**1. Add your design**, one of these ways:
+
+| | You need | You get |
+|---|---|---|
+| **Figma link** to a file or a frame | A [Figma access token](https://help.figma.com/hc/en-us/articles/8085703771159-Manage-personal-access-tokens) with only the `file_content:read` scope | Everything measured. For a whole file, pick up to 8 screens from a list |
+| **SVG export**, dropped in or pasted | Nothing. In Figma's export panel untick **Outline text** and tick **Include "id" attribute** | Nearly the same. Spacing is worked out from positions, and font weight is often missing from the file |
+| **PNG export** | Nothing | Pictures to compare by eye (slider, overlay, changed pixels). No list |
+
+**2. Paste the link to your page.** It must be online and open to anyone. Preview links work. Pages behind a login don't. The page opens at the width of your frame, so a 390px frame checks your mobile layout.
+
+**3. Read the results**, fix the page, press **Check again**, and download the report to share.
+
+`.fig` files can't be read: the format is private to Figma. Use the file's link, or select all frames and export them as SVG.
+
+### What happens to your data
+
+- Your Figma token goes to this site's server, is used for that import only, and is never stored or logged.
+- Your design's measurements and your page link are sent to the server for the check and then dropped. The design picture is never sent when you upload files.
+- Results live in your browser tab. Close it and they are gone, unless you downloaded the report.
 
 ## How it works
 
-1. **Figma REST to normalised tree.** The frame's node tree and a PNG render are fetched from the Figma API, then reduced to a plain list of elements (box, fills, text style, radius, layout).
-2. **Playwright capture.** The page is opened at the frame's width and every visible element's computed styles and bounding box are collected, plus a full-page screenshot.
-3. **Pairing.** Figma text layers are matched to page elements by their text, and containers are paired through their paired children. Elements without text and without paired children stay unpaired.
+```mermaid
+flowchart LR
+  L[Figma link + token] --> F["/api/figma"] --> D[Design in the browser]
+  S[SVG or PNG file] --> D
+  D -->|measurements| C["/api/check"]
+  P[Page link] --> C
+  C --> G[Guard proxy] --> W[(Website)]
+  C -->|findings + screenshot| V[Viewer, pixel diff, report]
+  D -->|picture| V
+```
+
+1. **Import.** `/api/figma` fetches the frame from the Figma API and reduces it to a plain list of elements (box, fills, text style, radius, layout). An SVG is read in the browser into the same shape.
+2. **Capture.** `/api/check` opens the page in Chromium at the frame's width, hides common cookie banners, scrolls once to load lazy content, and collects every visible element's computed styles and box, plus a full-page screenshot.
+3. **Pairing.** Text layers are matched to page elements by their text: exact first, then similar words nearby or different words in the same place. Containers are paired through their paired children. If under half the text is found, the result says so instead of giving a verdict.
 4. **Comparison with tolerances.** Paired elements are compared per category, with small tolerances for rounding. Contrast is not a category of its own: when a text colour differs, the finding gets a note with the WCAG contrast ratio on each side (design colour against the design background, page colour against the page background). Knock-on suppression folds size differences into the nearest non-root ancestor that has a finding, so one cause is reported once. The root frame is never size-checked, because it pairs with the page's outer wrapper, whose height follows the content.
-5. **Pixel diff.** The Figma render and the page screenshot are compared with `pixelmatch` and saved as `diff.png`.
-6. **Explanations.** Claude writes a plain-language explanation for each finding, constrained to the measured values. If there is no API key, or the response fails validation, a template explanation is used. Each result records which one was used in `explainedBy`.
+5. **Pixel diff.** The two pictures are compared with `pixelmatch` in your browser.
+6. **Explanations.** The website explains findings with templates, not AI. The command line can use Claude instead when `ANTHROPIC_API_KEY` is set.
+
+**Opening strangers' links safely.** All of the browser's traffic goes through a small proxy that looks up each address itself and refuses anything that isn't an ordinary public website, including redirects and embedded files. See `src/lib/safety/`.
 
 ## The demo and the answer key
 
@@ -29,89 +64,59 @@ The answer-key test checks this on every run. It runs the pipeline on the record
 npm run e2e -- answer-key
 ```
 
-The saved examples are in `public/examples/`:
+The same frame imported from its SVG export, with no token, also shows all 7 (`npm run e2e -- svg-key`). On the pricing card, which the importer wasn't built against, it shows 3 of 4: font weight isn't in the file.
 
-- `mainit-pa-fixture`: the pipeline run on the recorded Figma data (`--fixture fixtures/mainit-pa`), with the demo page served locally. Explanations are template-based because no API key was set.
+## Run it yourself
 
-A run against the live Figma REST API was not saved yet: the Figma token's rate limit was exhausted (HTTP 429, `Retry-After` of about 4.6 days on the Starter plan) when I tried. Once it clears, the CLI command in [Run locally](#run-locally) below (with `--slug mainit-pa`) produces it.
-
-## Run locally
-
-Requirements: Node 20 or newer, and a Figma personal access token if you want to use the live API.
+Node 20.9 or newer.
 
 ```
 npm install
 npx playwright install chromium
-cp .env.example .env.local
+npm run dev
 ```
 
-Fill in `.env.local`:
+Open `http://localhost:3000`. No configuration is needed. When run this way it can also check pages on `localhost`, which the hosted site refuses.
 
-- `FIGMA_TOKEN`: a Figma personal access token (needed for live runs, not for `--fixture`).
-- `ANTHROPIC_API_KEY`: optional. Without it the tool uses template explanations. With it, findings are explained by Claude and `explainedBy` is `claude`.
-- `QA_ALLOW_RUNS`: set to `true` to enable the `/run` form and `/api/run`. Leave it empty on any public deployment.
-
-Start the app and open `http://localhost:3000`:
+There is also a command line, which reads `FIGMA_TOKEN` from `.env.local` and writes to `public/examples/<slug>/`:
 
 ```
-npm run build
-npm run start -- -p 3000
+npm run qa -- --figma "<frame link>" --page http://localhost:3000/demo/mainit-pa --slug my-page --ignore "Art/*"
 ```
 
-Run the CLI against a live Figma frame:
+Add `--fixture fixtures/mainit-pa` to run offline on the recorded Figma data.
 
-```
-npm run qa -- \
-  --figma "https://www.figma.com/design/EwUt6aOlPH32JWYOH5Xr6Z/Untitled?node-id=1-198" \
-  --page http://localhost:3000/demo/mainit-pa \
-  --slug mainit-pa \
-  --ignore "Hero Illustration,Art/*,Banig Divider,Sun Mark"
-```
+## Deploy
 
-Output goes to `public/examples/<slug>/` (`result.json`, `figma.png`, `page.png`, `diff.png`). Under `npm run dev` it is viewable at `/results/<slug>` straight away. The results pages are generated at build time, so after `npm run build && npm run start` you need to rebuild before a new slug shows up. `--ignore` skips layers by name; `*` matches a suffix. To run offline against the recorded Figma data, add `--fixture fixtures/mainit-pa`. To rerun with Claude explanations, set `ANTHROPIC_API_KEY` in `.env.local` and run the same command again.
+Import the repo in Vercel and deploy with the default settings. No environment variables, database or paid plan are needed.
 
-With `QA_ALLOW_RUNS=true`, the `/run` page offers the same thing as a form.
+- `QA_RUN_MODE=off` pauses live checks. The saved example keeps working.
+- Each server instance limits visitors on its own (12 checks and 30 imports per 10 minutes). For a site-wide limit, add a rate-limit rule for `/api/check` in Vercel's Firewall settings.
+- Check a deployment with `npm run smoke -- https://your-site.vercel.app`.
 
 ## Tests
 
 ```
-npm test        # unit tests (vitest)
-npm run e2e     # Playwright: demo page, capture, viewer, answer key
+npm test        # unit tests
+npm run e2e     # browser tests: capture, checker, viewer, answer keys
 ```
 
-`npm run e2e` builds and serves the app on port 3100 by itself.
-
-The capture test writes the captured page elements to a temp directory, so normal runs leave the committed fixtures alone. To re-record `fixtures/mainit-pa/page-elements.json` (after changing the demo page, for example), run:
-
-```
-RECORD_FIXTURES=1 npm run e2e -- capture
-```
-
-## Deploy
-
-The demo is deployed on Vercel at https://qa-your-figma-design.vercel.app. It needs no environment variables:
-
-1. Push the repo to GitHub.
-2. In Vercel, choose "Add New Project" and import the repo.
-3. Keep the default Next.js settings and build command, then deploy. Each push to `main` redeploys.
-
-Without `QA_ALLOW_RUNS`, `/run` is hidden and `/api/run` returns 403, so a public deployment can only show the saved examples (`/`, `/results/mainit-pa-fixture`, `/demo/mainit-pa`). Running new comparisons needs Chromium and a Figma token, so it is meant for local use.
+`npm run e2e` builds and serves the app on port 3100. Set `E2E_PORT` if something else is using it. CI also runs the built site inside AWS's Lambda image with Vercel's memory, CPU and disk limits.
 
 ## Limitations
 
-- One desktop viewport per run. No mobile or breakpoint comparison.
-- Pairing is anchored on text. Elements with no text and no paired children (plain boxes, images) are not paired and so are not compared.
-- It compares a design with a page. It does not lint the Figma file by itself (detached styles, missing auto layout).
-- The pairing and tolerance heuristics are documented in [DECISIONS.md](DECISIONS.md) and will not suit every design.
-- Size findings fold under any non-root ancestor that has a finding of any category, so a child's real size difference can end up collapsed under an unrelated finding on its parent.
-- The root frame is never size-checked (its page counterpart is the outer wrapper, whose height follows the content), so a page that is taller or shorter than the frame is only visible in the pixel diff.
-- The `/run` page is static, so its enable flag (`QA_ALLOW_RUNS`) is read at build time; change it and rebuild. `/api/run` reads it on every request, and also requires a JSON content type and, when an `Origin` header is sent, an origin that matches the host.
-- Page colours that Chromium reports as `rgb()`/`rgba()` are parsed directly. Any other colour syntax (`oklch()`, `lab()`, `color(srgb …)`, as Tailwind v4 emits) is normalised to sRGB by painting it on a 1×1 canvas and reading the pixel back, so out-of-gamut colours are clipped and semi-transparent ones lose a little precision (8-bit alpha).
-- The Claude explanation path is covered by unit tests with mocked responses. The saved example uses the template fallback, since no API key was set when it was captured.
+- **Text is the anchor.** Boxes and images with no text in or around them aren't compared. Images, icons, shadows and gradients aren't measured; look at the pixel diff for those.
+- **One state of one page.** No hover states, open menus or logged-in pages.
+- **Some sites block automated browsers.** You get an error or a "this doesn't look like the same screen" result.
+- **Fonts.** The server has web fonts plus stand-ins for Arial, Times and Courier. Pages using other system fonts can wrap differently.
+- **Animated or personalised pages** can differ between checks.
+- Designs up to 12,000px tall, and up to 1,000 rows in a result.
+- Size findings fold under any ancestor that has a finding, so a child's own size difference can end up inside its parent's.
+- The root frame's height isn't checked, since page height follows the content.
+- Two accepted risks: Chromium runs without its own sandbox on Vercel, as serverless hosts require (its environment variables are hidden from it and nothing is stored on the machine), and rate limits are per server instance.
+
+The matching rules and tolerances are in [DECISIONS.md](DECISIONS.md).
 
 ## Docs
 
-- [Design](docs/superpowers/specs/2026-11-28-figma-to-code-qa-design.md)
-- [Plan](docs/superpowers/plans/2026-11-28-figma-to-code-qa.md)
-- [Build log](docs/build-log.md)
-- [DECISIONS.md](DECISIONS.md)
+- [Public launch plan](docs/superpowers/plans/2026-12-22-public-launch.md), [build log](docs/build-log.md), [case study](docs/case-study.md)

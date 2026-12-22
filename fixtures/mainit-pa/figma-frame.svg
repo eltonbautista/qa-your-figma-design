@@ -1,0 +1,383 @@
+<svg width="1440" height="2570" viewBox="0 0 1440 2570" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Desktop / 1440" clip-path="url(#clip0_1_198)">
+<rect width="1440" height="2570" fill="#FBF4E6"/>
+<g id="Nav">
+<g id="Logo" clip-path="url(#clip1_1_198)">
+<path id="Sun Mark" d="M96 30L99.0615 38.609L107.314 34.6863L103.391 42.9385L112 46L103.391 49.0615L107.314 57.3137L99.0615 53.391L96 62L92.9385 53.391L84.6863 57.3137L88.609 49.0615L80 46L88.609 42.9385L84.6863 34.6863L92.9385 38.609L96 30Z" fill="#F4B63F"/>
+<text id="Mainit Pa!" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="26" letter-spacing="-0.01em"><tspan x="120" y="55.399">Mainit Pa!</tspan></text>
+</g>
+<g id="Links" clip-path="url(#clip2_1_198)">
+<text id="Menu" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="555" y="51.28">Menu</tspan></text>
+<text id="How it works" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="630" y="51.28">How it works</tspan></text>
+<text id="Delivery areas" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="760" y="51.28">Delivery </tspan></text>
+<text id="Suki plans" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="876" y="51.28">Suki plans</tspan></text>
+</g>
+<g id="Button/Small">
+<rect x="1253" y="24" width="107" height="44" rx="22" fill="#231A14"/>
+<text id="Label" fill="white" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="1273" y="51.28">Order na</tspan></text>
+</g>
+</g>
+<g id="Hero">
+<g id="Hero Copy" clip-path="url(#clip3_1_198)">
+<g id="Eyebrow">
+<rect x="80" y="158" width="308" height="32" rx="16" fill="#FDF0D2"/>
+<circle id="Dot" cx="100" cy="174" r="4" fill="#9C4E1E"/>
+<text id="Baked at 3AM &#194;&#183; At your door by 6" fill="#9C4E1E" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="13" letter-spacing="0.08em"><tspan x="112" y="178.29">BAKED AT 3AM &#xb7; AT YOUR DOOR BY 6</tspan></text>
+</g>
+<text id="Headline" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="72" letter-spacing="-0.02em"><tspan x="80" y="278.028">Pandesal, still </tspan><tspan x="80" y="354.028">warm when it </tspan><tspan x="80" y="430.028">reaches your door.</tspan></text>
+<text id="Subhead" fill="#6B5A4B" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="18" letter-spacing="0em"><tspan x="80" y="485.94">Hand-rolled every night in our Marikina bakehouse and dropped at your </tspan><tspan x="80" y="513.94">gate in a paper supot before your first kape. No more lining up at the </tspan><tspan x="80" y="541.94">panaderya in tsinelas.</tspan></text>
+<g id="CTAs">
+<g id="Button/Primary">
+<rect x="80" y="584" width="204" height="52" rx="26" fill="#5B2A87"/>
+<text id="Label_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="112" y="615.28">Start my suki plan</tspan></text>
+</g>
+<g id="Button/Ghost">
+<rect x="297" y="583" width="196" height="54" rx="27" stroke="#231A14" stroke-width="2"/>
+<text id="Label_3" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="330" y="615.28">See today&#39;s bake</tspan></text>
+</g>
+</g>
+<g id="Trust">
+<text id="&#226;&#152;&#133; 4.9 from 2,300+ suki" fill="#6B5A4B" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="80" y="687.28">&#x2605; 4.9 from 2,300+ suki</tspan></text>
+<rect id="Divider" x="267" y="674" width="1" height="16" fill="#A8834F"/>
+<text id="Now in 9 Metro Manila cities" fill="#6B5A4B" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="284" y="687.28">Now in 9 Metro Manila cities</tspan></text>
+</g>
+</g>
+<g id="Hero Illustration">
+<path id="Sun" d="M1064 156L1112.41 269.129L1226.63 223.365L1180.87 337.591L1294 386L1180.87 434.409L1226.63 548.635L1112.41 502.871L1064 616L1015.59 502.871L901.365 548.635L947.129 434.409L834 386L947.129 337.591L901.365 223.365L1015.59 269.129L1064 156Z" fill="#F4B63F"/>
+<path id="Star" d="M810 196L814.041 208.438H827.119L816.539 216.125L820.58 228.562L810 220.875L799.42 228.562L803.461 216.125L792.881 208.438H805.959L810 196Z" fill="#C8442F"/>
+<path id="Star_2" d="M1306 220L1310.04 232.438H1323.12L1312.54 240.125L1316.58 252.562L1306 244.875L1295.42 252.562L1299.46 240.125L1288.88 232.438H1301.96L1306 220Z" fill="#C8442F"/>
+<path id="Star_3" d="M826 596L830.041 608.438H843.119L832.539 616.125L836.58 628.562L826 620.875L815.42 628.562L819.461 616.125L808.881 608.438H821.959L826 596Z" fill="#C8442F"/>
+<g id="Roll">
+<ellipse id="Base" cx="1004" cy="370" rx="60" ry="44" fill="#9C4E1E"/>
+<ellipse id="Glaze" cx="1004" cy="355.92" rx="45.6" ry="24.64" fill="#D98B4E"/>
+<circle id="Crumb" cx="977.6" cy="354.16" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_2" cx="1010" cy="343.6" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_3" cx="1028" cy="359.44" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_4" cx="998" cy="365.6" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_5" cx="1037.6" cy="347.12" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_6" cx="968" cy="343.6" r="3" fill="#EBD3A8"/>
+</g>
+<g id="Roll_2">
+<ellipse id="Base_2" cx="1124" cy="362" rx="60" ry="44" fill="#9C4E1E"/>
+<ellipse id="Glaze_2" cx="1124" cy="347.92" rx="45.6" ry="24.64" fill="#D98B4E"/>
+<circle id="Crumb_7" cx="1097.6" cy="346.16" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_8" cx="1130" cy="335.6" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_9" cx="1148" cy="351.44" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_10" cx="1118" cy="357.6" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_11" cx="1157.6" cy="339.12" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_12" cx="1088" cy="335.6" r="3" fill="#EBD3A8"/>
+</g>
+<g id="Roll_3">
+<ellipse id="Base_3" cx="1064" cy="342" rx="62" ry="45" fill="#9C4E1E"/>
+<ellipse id="Glaze_3" cx="1064" cy="327.6" rx="47.12" ry="25.2" fill="#D98B4E"/>
+<circle id="Crumb_13" cx="1036.72" cy="325.8" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_14" cx="1070.2" cy="315" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_15" cx="1088.8" cy="331.2" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_16" cx="1057.8" cy="337.5" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_17" cx="1098.72" cy="318.6" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_18" cx="1026.8" cy="315" r="3" fill="#EBD3A8"/>
+</g>
+<rect id="Paper Bag" x="934" y="376" width="260" height="300" rx="8" fill="#D2B48C"/>
+<rect id="Bag Fold" x="934" y="376" width="260" height="32" fill="#A8834F"/>
+<g id="Stamp">
+<mask id="stroke0_1_198" fill="white">
+<path d="M1123.7 555.908C1116.5 596.7 1077.61 623.938 1036.81 616.745C996.021 609.552 968.784 570.653 975.976 529.861C983.169 489.069 1022.07 461.831 1062.86 469.024C1103.65 476.216 1130.89 515.116 1123.7 555.908Z"/>
+</mask>
+<path id="Stamp Ring" d="M1123.7 555.908L1125.17 556.168C1125.42 554.751 1125.63 553.335 1125.8 551.923L1124.31 551.744L1122.82 551.565C1122.66 552.923 1122.46 554.284 1122.22 555.647L1123.7 555.908ZM1124.8 545.451L1126.3 545.504C1126.4 542.62 1126.34 539.758 1126.12 536.929L1124.63 537.044L1123.13 537.16C1123.34 539.877 1123.4 542.627 1123.3 545.398L1124.8 545.451ZM1123.87 530.777L1125.35 530.535C1124.89 527.697 1124.27 524.901 1123.49 522.16L1122.05 522.567L1120.61 522.975C1121.35 525.608 1121.95 528.293 1122.39 531.019L1123.87 530.777ZM1120.08 516.571L1121.49 516.044C1120.48 513.359 1119.32 510.739 1118.02 508.194L1116.69 508.876L1115.35 509.557C1116.6 512.001 1117.71 514.519 1118.68 517.099L1120.08 516.571ZM1113.59 503.378L1114.86 502.588C1113.36 500.156 1111.71 497.81 1109.94 495.561L1108.76 496.488L1107.59 497.416C1109.29 499.577 1110.87 501.832 1112.31 504.169L1113.59 503.378ZM1104.66 491.696L1105.76 490.674C1103.81 488.585 1101.74 486.602 1099.56 484.736L1098.59 485.875L1097.61 487.014C1099.7 488.807 1101.69 490.712 1103.56 492.719L1104.66 491.696ZM1093.63 481.974L1094.5 480.757C1092.19 479.093 1089.78 477.552 1087.27 476.145L1086.54 477.453L1085.8 478.761C1088.21 480.113 1090.53 481.593 1092.75 483.192L1093.63 481.974ZM1080.9 474.602L1081.52 473.236C1078.94 472.062 1076.27 471.025 1073.53 470.135L1073.06 471.562L1072.6 472.989C1075.24 473.844 1077.8 474.84 1080.28 475.967L1080.9 474.602ZM1066.98 469.869L1067.33 468.408C1065.94 468.084 1064.54 467.796 1063.12 467.546L1062.86 469.024L1062.6 470.501C1063.96 470.741 1065.31 471.018 1066.64 471.329L1066.98 469.869ZM1062.86 469.024L1063.12 467.546C1061.7 467.296 1060.29 467.087 1058.88 466.918L1058.7 468.407L1058.52 469.897C1059.88 470.059 1061.24 470.26 1062.6 470.501L1062.86 469.024ZM1052.4 467.919L1052.46 466.42C1049.57 466.317 1046.71 466.379 1043.88 466.598L1044 468.094L1044.11 469.589C1046.83 469.379 1049.58 469.319 1052.35 469.418L1052.4 467.919ZM1037.73 468.847L1037.49 467.367C1034.65 467.831 1031.85 468.454 1029.11 469.227L1029.52 470.67L1029.93 472.114C1032.56 471.371 1035.25 470.773 1037.97 470.327L1037.73 468.847ZM1023.52 472.639L1023 471.235C1020.31 472.243 1017.69 473.4 1015.15 474.697L1015.83 476.033L1016.51 477.37C1018.95 476.124 1021.47 475.012 1024.05 474.043L1023.52 472.639ZM1010.33 479.132L1009.54 477.857C1007.11 479.365 1004.76 481.008 1002.51 482.777L1003.44 483.956L1004.37 485.135C1006.53 483.435 1008.78 481.856 1011.12 480.406L1010.33 479.132ZM998.649 488.062L997.626 486.965C995.538 488.912 993.554 490.979 991.688 493.157L992.828 494.133L993.967 495.109C995.759 493.016 997.665 491.03 999.672 489.159L998.649 488.062ZM988.927 499.094L987.71 498.218C986.046 500.529 984.504 502.943 983.097 505.451L984.406 506.185L985.714 506.919C987.065 504.51 988.546 502.191 990.144 499.971L988.927 499.094ZM981.554 511.817L980.189 511.196C979.015 513.78 977.978 516.448 977.088 519.194L978.515 519.657L979.941 520.119C980.797 517.482 981.793 514.919 982.92 512.437L981.554 511.817ZM976.821 525.737L975.361 525.395C975.037 526.781 974.749 528.182 974.499 529.6L975.976 529.861L977.454 530.121C977.694 528.758 977.97 527.41 978.282 526.079L976.821 525.737ZM975.976 529.861L974.499 529.6C974.249 531.018 974.04 532.434 973.871 533.846L975.36 534.024L976.849 534.203C977.012 532.845 977.213 531.484 977.454 530.121L975.976 529.861ZM974.872 540.317L973.373 540.264C973.27 543.148 973.332 546.011 973.551 548.84L975.046 548.724L976.542 548.608C976.332 545.891 976.272 543.142 976.371 540.371L974.872 540.317ZM975.8 554.991L974.32 555.233C974.784 558.072 975.406 560.867 976.18 563.608L977.623 563.201L979.067 562.794C978.324 560.161 977.726 557.475 977.28 554.749L975.8 554.991ZM979.592 569.197L978.187 569.725C979.196 572.409 980.353 575.03 981.65 577.574L982.986 576.893L984.322 576.212C983.076 573.767 981.965 571.249 980.996 568.67L979.592 569.197ZM986.084 582.39L984.81 583.181C986.318 585.612 987.961 587.959 989.73 590.208L990.909 589.28L992.088 588.353C990.387 586.191 988.808 583.937 987.359 581.599L986.084 582.39ZM995.015 594.072L993.918 595.095C995.865 597.183 997.932 599.167 1000.11 601.033L1001.09 599.894L1002.06 598.755C999.969 596.962 997.983 595.056 996.112 593.049L995.015 594.072ZM1006.05 603.794L1005.17 605.011C1007.48 606.676 1009.9 608.217 1012.4 609.624L1013.14 608.315L1013.87 607.007C1011.46 605.656 1009.14 604.175 1006.92 602.577L1006.05 603.794ZM1018.77 611.167L1018.15 612.533C1020.73 613.706 1023.4 614.743 1026.15 615.633L1026.61 614.207L1027.07 612.78C1024.43 611.924 1021.87 610.928 1019.39 609.801L1018.77 611.167ZM1032.69 615.9L1032.35 617.36C1033.73 617.684 1035.14 617.972 1036.55 618.222L1036.81 616.745L1037.07 615.268C1035.71 615.027 1034.36 614.751 1033.03 614.439L1032.69 615.9ZM1036.81 616.745L1036.55 618.222C1037.97 618.472 1039.39 618.681 1040.8 618.85L1040.98 617.361L1041.16 615.872C1039.8 615.709 1038.44 615.508 1037.07 615.268L1036.81 616.745ZM1047.27 617.85L1047.22 619.349C1050.1 619.451 1052.96 619.389 1055.79 619.17L1055.68 617.675L1055.56 616.179C1052.84 616.389 1050.09 616.449 1047.32 616.351L1047.27 617.85ZM1061.94 616.921L1062.19 618.402C1065.02 617.938 1067.82 617.315 1070.56 616.542L1070.15 615.098L1069.75 613.654C1067.11 614.397 1064.43 614.995 1061.7 615.441L1061.94 616.921ZM1076.15 613.13L1076.68 614.534C1079.36 613.525 1081.98 612.368 1084.53 611.072L1083.85 609.735L1083.16 608.399C1080.72 609.645 1078.2 610.756 1075.62 611.725L1076.15 613.13ZM1089.34 606.637L1090.13 607.912C1092.57 606.403 1094.91 604.761 1097.16 602.991L1096.23 601.812L1095.31 600.633C1093.14 602.334 1090.89 603.913 1088.55 605.362L1089.34 606.637ZM1101.02 597.706L1102.05 598.803C1104.14 596.856 1106.12 594.789 1107.99 592.612L1106.85 591.636L1105.71 590.66C1103.91 592.752 1102.01 594.738 1100 596.609L1101.02 597.706ZM1110.75 586.674L1111.96 587.551C1113.63 585.239 1115.17 582.826 1116.58 580.317L1115.27 579.583L1113.96 578.849C1112.61 581.259 1111.13 583.577 1109.53 585.798L1110.75 586.674ZM1118.12 573.952L1119.49 574.572C1120.66 571.988 1121.7 569.32 1122.59 566.574L1121.16 566.112L1119.73 565.649C1118.88 568.287 1117.88 570.85 1116.75 573.332L1118.12 573.952ZM1122.85 560.031L1124.31 560.373C1124.64 558.988 1124.92 557.586 1125.17 556.168L1123.7 555.908L1122.22 555.647C1121.98 557.011 1121.7 558.358 1121.39 559.69L1122.85 560.031ZM1123.7 555.908L1126.65 556.429C1126.91 554.984 1127.12 553.541 1127.29 552.101L1124.31 551.744L1121.34 551.387C1121.18 552.717 1120.98 554.051 1120.74 555.387L1123.7 555.908ZM1124.8 545.451L1127.8 545.558C1127.9 542.617 1127.84 539.698 1127.62 536.813L1124.63 537.044L1121.64 537.276C1121.84 539.937 1121.9 542.63 1121.8 545.345L1124.8 545.451ZM1123.87 530.777L1126.83 530.293C1126.36 527.399 1125.73 524.548 1124.94 521.753L1122.05 522.567L1119.16 523.382C1119.89 525.961 1120.48 528.591 1120.91 531.261L1123.87 530.777ZM1120.08 516.571L1122.89 515.516C1121.86 512.779 1120.68 510.107 1119.36 507.513L1116.69 508.876L1114.02 510.238C1115.24 512.633 1116.32 515.099 1117.27 517.626L1120.08 516.571ZM1113.59 503.378L1116.14 501.797C1114.6 499.318 1112.93 496.926 1111.12 494.633L1108.76 496.488L1106.41 498.343C1108.07 500.461 1109.62 502.67 1111.04 504.959L1113.59 503.378ZM1104.66 491.696L1106.85 489.651C1104.87 487.521 1102.76 485.499 1100.54 483.597L1098.59 485.875L1096.64 488.153C1098.69 489.909 1100.63 491.776 1102.46 493.742L1104.66 491.696ZM1093.63 481.974L1095.38 479.54C1093.02 477.843 1090.56 476.271 1088 474.836L1086.54 477.453L1085.07 480.07C1087.43 481.393 1089.7 482.843 1091.87 484.409L1093.63 481.974ZM1080.9 474.602L1082.15 471.87C1079.51 470.673 1076.79 469.616 1073.99 468.708L1073.06 471.562L1072.14 474.416C1074.72 475.253 1077.23 476.229 1079.66 477.333L1080.9 474.602ZM1066.98 469.869L1067.67 466.947C1066.26 466.617 1064.83 466.324 1063.38 466.069L1062.86 469.024L1062.34 471.978C1063.68 472.214 1065 472.485 1066.3 472.79L1066.98 469.869ZM1062.86 469.024L1063.38 466.069C1061.94 465.814 1060.49 465.601 1059.05 465.429L1058.7 468.407L1058.34 471.386C1059.67 471.545 1061 471.742 1062.34 471.978L1062.86 469.024ZM1052.4 467.919L1052.51 464.921C1049.57 464.816 1046.65 464.879 1043.77 465.103L1044 468.094L1044.23 471.085C1046.89 470.879 1049.58 470.821 1052.3 470.917L1052.4 467.919ZM1037.73 468.847L1037.25 465.886C1034.35 466.36 1031.5 466.995 1028.71 467.783L1029.52 470.67L1030.33 473.558C1032.91 472.83 1035.54 472.244 1038.21 471.808L1037.73 468.847ZM1023.52 472.639L1022.47 469.83C1019.73 470.859 1017.06 472.038 1014.47 473.36L1015.83 476.033L1017.19 478.706C1019.59 477.485 1022.05 476.396 1024.58 475.447L1023.52 472.639ZM1010.33 479.132L1008.75 476.582C1006.27 478.12 1003.88 479.795 1001.59 481.598L1003.44 483.956L1005.3 486.314C1007.41 484.648 1009.62 483.101 1011.91 481.681L1010.33 479.132ZM998.649 488.062L996.603 485.868C994.474 487.853 992.452 489.96 990.549 492.181L992.828 494.133L995.106 496.085C996.862 494.035 998.729 492.09 1000.69 490.256L998.649 488.062ZM988.927 499.094L986.492 497.341C984.796 499.698 983.224 502.16 981.789 504.718L984.406 506.185L987.022 507.653C988.346 505.293 989.796 503.022 991.362 500.847L988.927 499.094ZM981.554 511.817L978.823 510.576C977.626 513.211 976.569 515.932 975.661 518.731L978.515 519.657L981.368 520.582C982.206 517.998 983.182 515.488 984.286 513.057L981.554 511.817ZM976.821 525.737L973.9 525.054C973.57 526.466 973.277 527.895 973.022 529.34L975.976 529.861L978.931 530.382C979.166 529.045 979.437 527.725 979.742 526.42L976.821 525.737ZM975.976 529.861L973.022 529.34C972.767 530.785 972.554 532.228 972.381 533.667L975.36 534.024L978.339 534.381C978.498 533.051 978.695 531.718 978.931 530.382L975.976 529.861ZM974.872 540.317L971.873 540.211C971.769 543.152 971.832 546.07 972.055 548.956L975.046 548.724L978.038 548.493C977.832 545.831 977.773 543.138 977.87 540.424L974.872 540.317ZM975.8 554.991L972.839 555.475C973.312 558.37 973.947 561.22 974.736 564.015L977.623 563.201L980.511 562.386C979.783 559.807 979.197 557.177 978.761 554.507L975.8 554.991ZM979.592 569.197L976.783 570.252C977.812 572.99 978.991 575.661 980.313 578.255L982.986 576.893L985.659 575.531C984.438 573.135 983.349 570.669 982.4 568.142L979.592 569.197ZM986.084 582.39L983.535 583.971C985.072 586.45 986.747 588.843 988.551 591.135L990.909 589.28L993.267 587.425C991.601 585.308 990.054 583.099 988.634 580.809L986.084 582.39ZM995.015 594.072L992.821 596.118C994.806 598.247 996.913 600.269 999.134 602.172L1001.09 599.894L1003.04 597.615C1000.99 595.859 999.042 593.993 997.209 592.026L995.015 594.072ZM1006.05 603.794L1004.29 606.229C1006.65 607.926 1009.11 609.497 1011.67 610.932L1013.14 608.315L1014.61 605.699C1012.25 604.375 1009.97 602.925 1007.8 601.36L1006.05 603.794ZM1018.77 611.167L1017.53 613.898C1020.16 615.095 1022.88 616.153 1025.68 617.06L1026.61 614.207L1027.53 611.353C1024.95 610.515 1022.44 609.539 1020.01 608.435L1018.77 611.167ZM1032.69 615.9L1032.01 618.821C1033.42 619.151 1034.85 619.444 1036.29 619.699L1036.81 616.745L1037.33 613.79C1036 613.555 1034.68 613.284 1033.37 612.979L1032.69 615.9ZM1036.81 616.745L1036.29 619.699C1037.74 619.954 1039.18 620.167 1040.62 620.34L1040.98 617.361L1041.33 614.382C1040 614.223 1038.67 614.026 1037.33 613.79L1036.81 616.745ZM1047.27 617.85L1047.16 620.848C1050.1 620.952 1053.02 620.889 1055.91 620.666L1055.68 617.675L1055.45 614.684C1052.78 614.89 1050.09 614.948 1047.38 614.852L1047.27 617.85ZM1061.94 616.921L1062.43 619.882C1065.32 619.409 1068.17 618.774 1070.97 617.985L1070.15 615.098L1069.34 612.211C1066.76 612.938 1064.13 613.524 1061.46 613.961L1061.94 616.921ZM1076.15 613.13L1077.2 615.938C1079.94 614.91 1082.61 613.73 1085.21 612.408L1083.85 609.735L1082.48 607.062C1080.09 608.283 1077.62 609.372 1075.09 610.321L1076.15 613.13ZM1089.34 606.637L1090.92 609.186C1093.4 607.649 1095.8 605.974 1098.09 604.17L1096.23 601.812L1094.38 599.454C1092.26 601.12 1090.05 602.667 1087.76 604.087L1089.34 606.637ZM1101.02 597.706L1103.07 599.901C1105.2 597.915 1107.22 595.808 1109.12 593.587L1106.85 591.636L1104.57 589.684C1102.81 591.733 1100.95 593.679 1098.98 595.512L1101.02 597.706ZM1110.75 586.674L1113.18 588.427C1114.88 586.07 1116.45 583.609 1117.88 581.051L1115.27 579.583L1112.65 578.116C1111.33 580.476 1109.88 582.747 1108.31 584.921L1110.75 586.674ZM1118.12 573.952L1120.85 575.192C1122.05 572.557 1123.11 569.836 1124.01 567.037L1121.16 566.112L1118.31 565.186C1117.47 567.77 1116.49 570.281 1115.39 572.711L1118.12 573.952ZM1122.85 560.031L1125.77 560.715C1126.1 559.303 1126.4 557.874 1126.65 556.429L1123.7 555.908L1120.74 555.387C1120.51 556.723 1120.24 558.044 1119.93 559.348L1122.85 560.031Z" fill="#5A2A86" mask="url(#stroke0_1_198)"/>
+<text id="Stamp_2" transform="translate(997.088 505.151) rotate(10)" fill="#5A2A86" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="28" letter-spacing="0em"><tspan x="0.216797" y="24.122">MAINIT&#10;</tspan><tspan x="32.8926" y="52.122">PA!</tspan></text>
+</g>
+<g id="Sticker">
+<circle id="Sticker BG" cx="1261.54" cy="583.755" r="62" fill="#C8442F"/>
+<text id="Sticker Text" transform="translate(1220.5 563.851) rotate(-12)" fill="#FBF4E6" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="28" letter-spacing="0em"><tspan x="15.6426" y="24.122">&#x20b1;5&#10;</tspan><tspan x="0.125" y="52.122">lang!</tspan></text>
+</g>
+</g>
+</g>
+<g id="Banig Divider">
+<rect width="1440" height="28" transform="translate(0 792)" fill="#5A2A86"/>
+<path id="Diamond" d="M10 798L18 806L10 814L2 806L10 798Z" fill="#F4B63F"/>
+<path id="Diamond_2" d="M30 798L38 806L30 814L22 806L30 798Z" fill="#C8442F"/>
+<path id="Diamond_3" d="M50 798L58 806L50 814L42 806L50 798Z" fill="#FBF4E6"/>
+<path id="Diamond_4" d="M70 798L78 806L70 814L62 806L70 798Z" fill="#F4B63F"/>
+<path id="Diamond_5" d="M90 798L98 806L90 814L82 806L90 798Z" fill="#C8442F"/>
+<path id="Diamond_6" d="M110 798L118 806L110 814L102 806L110 798Z" fill="#FBF4E6"/>
+<path id="Diamond_7" d="M130 798L138 806L130 814L122 806L130 798Z" fill="#F4B63F"/>
+<path id="Diamond_8" d="M150 798L158 806L150 814L142 806L150 798Z" fill="#C8442F"/>
+<path id="Diamond_9" d="M170 798L178 806L170 814L162 806L170 798Z" fill="#FBF4E6"/>
+<path id="Diamond_10" d="M190 798L198 806L190 814L182 806L190 798Z" fill="#F4B63F"/>
+<path id="Diamond_11" d="M210 798L218 806L210 814L202 806L210 798Z" fill="#C8442F"/>
+<path id="Diamond_12" d="M230 798L238 806L230 814L222 806L230 798Z" fill="#FBF4E6"/>
+<path id="Diamond_13" d="M250 798L258 806L250 814L242 806L250 798Z" fill="#F4B63F"/>
+<path id="Diamond_14" d="M270 798L278 806L270 814L262 806L270 798Z" fill="#C8442F"/>
+<path id="Diamond_15" d="M290 798L298 806L290 814L282 806L290 798Z" fill="#FBF4E6"/>
+<path id="Diamond_16" d="M310 798L318 806L310 814L302 806L310 798Z" fill="#F4B63F"/>
+<path id="Diamond_17" d="M330 798L338 806L330 814L322 806L330 798Z" fill="#C8442F"/>
+<path id="Diamond_18" d="M350 798L358 806L350 814L342 806L350 798Z" fill="#FBF4E6"/>
+<path id="Diamond_19" d="M370 798L378 806L370 814L362 806L370 798Z" fill="#F4B63F"/>
+<path id="Diamond_20" d="M390 798L398 806L390 814L382 806L390 798Z" fill="#C8442F"/>
+<path id="Diamond_21" d="M410 798L418 806L410 814L402 806L410 798Z" fill="#FBF4E6"/>
+<path id="Diamond_22" d="M430 798L438 806L430 814L422 806L430 798Z" fill="#F4B63F"/>
+<path id="Diamond_23" d="M450 798L458 806L450 814L442 806L450 798Z" fill="#C8442F"/>
+<path id="Diamond_24" d="M470 798L478 806L470 814L462 806L470 798Z" fill="#FBF4E6"/>
+<path id="Diamond_25" d="M490 798L498 806L490 814L482 806L490 798Z" fill="#F4B63F"/>
+<path id="Diamond_26" d="M510 798L518 806L510 814L502 806L510 798Z" fill="#C8442F"/>
+<path id="Diamond_27" d="M530 798L538 806L530 814L522 806L530 798Z" fill="#FBF4E6"/>
+<path id="Diamond_28" d="M550 798L558 806L550 814L542 806L550 798Z" fill="#F4B63F"/>
+<path id="Diamond_29" d="M570 798L578 806L570 814L562 806L570 798Z" fill="#C8442F"/>
+<path id="Diamond_30" d="M590 798L598 806L590 814L582 806L590 798Z" fill="#FBF4E6"/>
+<path id="Diamond_31" d="M610 798L618 806L610 814L602 806L610 798Z" fill="#F4B63F"/>
+<path id="Diamond_32" d="M630 798L638 806L630 814L622 806L630 798Z" fill="#C8442F"/>
+<path id="Diamond_33" d="M650 798L658 806L650 814L642 806L650 798Z" fill="#FBF4E6"/>
+<path id="Diamond_34" d="M670 798L678 806L670 814L662 806L670 798Z" fill="#F4B63F"/>
+<path id="Diamond_35" d="M690 798L698 806L690 814L682 806L690 798Z" fill="#C8442F"/>
+<path id="Diamond_36" d="M710 798L718 806L710 814L702 806L710 798Z" fill="#FBF4E6"/>
+<path id="Diamond_37" d="M730 798L738 806L730 814L722 806L730 798Z" fill="#F4B63F"/>
+<path id="Diamond_38" d="M750 798L758 806L750 814L742 806L750 798Z" fill="#C8442F"/>
+<path id="Diamond_39" d="M770 798L778 806L770 814L762 806L770 798Z" fill="#FBF4E6"/>
+<path id="Diamond_40" d="M790 798L798 806L790 814L782 806L790 798Z" fill="#F4B63F"/>
+<path id="Diamond_41" d="M810 798L818 806L810 814L802 806L810 798Z" fill="#C8442F"/>
+<path id="Diamond_42" d="M830 798L838 806L830 814L822 806L830 798Z" fill="#FBF4E6"/>
+<path id="Diamond_43" d="M850 798L858 806L850 814L842 806L850 798Z" fill="#F4B63F"/>
+<path id="Diamond_44" d="M870 798L878 806L870 814L862 806L870 798Z" fill="#C8442F"/>
+<path id="Diamond_45" d="M890 798L898 806L890 814L882 806L890 798Z" fill="#FBF4E6"/>
+<path id="Diamond_46" d="M910 798L918 806L910 814L902 806L910 798Z" fill="#F4B63F"/>
+<path id="Diamond_47" d="M930 798L938 806L930 814L922 806L930 798Z" fill="#C8442F"/>
+<path id="Diamond_48" d="M950 798L958 806L950 814L942 806L950 798Z" fill="#FBF4E6"/>
+<path id="Diamond_49" d="M970 798L978 806L970 814L962 806L970 798Z" fill="#F4B63F"/>
+<path id="Diamond_50" d="M990 798L998 806L990 814L982 806L990 798Z" fill="#C8442F"/>
+<path id="Diamond_51" d="M1010 798L1018 806L1010 814L1002 806L1010 798Z" fill="#FBF4E6"/>
+<path id="Diamond_52" d="M1030 798L1038 806L1030 814L1022 806L1030 798Z" fill="#F4B63F"/>
+<path id="Diamond_53" d="M1050 798L1058 806L1050 814L1042 806L1050 798Z" fill="#C8442F"/>
+<path id="Diamond_54" d="M1070 798L1078 806L1070 814L1062 806L1070 798Z" fill="#FBF4E6"/>
+<path id="Diamond_55" d="M1090 798L1098 806L1090 814L1082 806L1090 798Z" fill="#F4B63F"/>
+<path id="Diamond_56" d="M1110 798L1118 806L1110 814L1102 806L1110 798Z" fill="#C8442F"/>
+<path id="Diamond_57" d="M1130 798L1138 806L1130 814L1122 806L1130 798Z" fill="#FBF4E6"/>
+<path id="Diamond_58" d="M1150 798L1158 806L1150 814L1142 806L1150 798Z" fill="#F4B63F"/>
+<path id="Diamond_59" d="M1170 798L1178 806L1170 814L1162 806L1170 798Z" fill="#C8442F"/>
+<path id="Diamond_60" d="M1190 798L1198 806L1190 814L1182 806L1190 798Z" fill="#FBF4E6"/>
+<path id="Diamond_61" d="M1210 798L1218 806L1210 814L1202 806L1210 798Z" fill="#F4B63F"/>
+<path id="Diamond_62" d="M1230 798L1238 806L1230 814L1222 806L1230 798Z" fill="#C8442F"/>
+<path id="Diamond_63" d="M1250 798L1258 806L1250 814L1242 806L1250 798Z" fill="#FBF4E6"/>
+<path id="Diamond_64" d="M1270 798L1278 806L1270 814L1262 806L1270 798Z" fill="#F4B63F"/>
+<path id="Diamond_65" d="M1290 798L1298 806L1290 814L1282 806L1290 798Z" fill="#C8442F"/>
+<path id="Diamond_66" d="M1310 798L1318 806L1310 814L1302 806L1310 798Z" fill="#FBF4E6"/>
+<path id="Diamond_67" d="M1330 798L1338 806L1330 814L1322 806L1330 798Z" fill="#F4B63F"/>
+<path id="Diamond_68" d="M1350 798L1358 806L1350 814L1342 806L1350 798Z" fill="#C8442F"/>
+<path id="Diamond_69" d="M1370 798L1378 806L1370 814L1362 806L1370 798Z" fill="#FBF4E6"/>
+<path id="Diamond_70" d="M1390 798L1398 806L1390 814L1382 806L1390 798Z" fill="#F4B63F"/>
+<path id="Diamond_71" d="M1410 798L1418 806L1410 814L1402 806L1410 798Z" fill="#C8442F"/>
+<path id="Diamond_72" d="M1430 798L1438 806L1430 814L1422 806L1430 798Z" fill="#FBF4E6"/>
+</g>
+<g id="Today&#39;s Bake">
+<g id="Section Header">
+<text id="Today&#39;s bake" fill="#9C4E1E" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="13" letter-spacing="0.08em"><tspan x="80" y="928.29">TODAY&#39;S BAKE</tspan></text>
+<text id="Fresh out of the pugon." fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="44" letter-spacing="-0.01em"><tspan x="80" y="985.906">Fresh out of the pugon.</tspan></text>
+<text id="Order by 9PM tonight, wake up to" fill="#6B5A4B" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="18" letter-spacing="0em"><tspan x="80" y="1027.94">Order by 9PM tonight, wake up to it tomorrow.</tspan></text>
+</g>
+<g id="Cards" clip-path="url(#clip4_1_198)">
+<g id="ProductCard">
+<rect x="80.5" y="1084.5" width="410.333" height="477" rx="19.5" fill="white"/>
+<rect x="80.5" y="1084.5" width="410.333" height="477" rx="19.5" stroke="#D2B48C"/>
+<g id="Image">
+<rect x="97" y="1101" width="377.333" height="260" rx="12" fill="#FDF0D2"/>
+<g id="Art/Pandesal">
+<g id="Roll_4">
+<ellipse id="Base_4" cx="223" cy="1261" rx="66" ry="48" fill="#9C4E1E"/>
+<ellipse id="Glaze_4" cx="223" cy="1245.64" rx="50.16" ry="26.88" fill="#D98B4E"/>
+<circle id="Crumb_19" cx="193.96" cy="1243.72" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_20" cx="229.6" cy="1232.2" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_21" cx="249.4" cy="1249.48" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_22" cx="216.4" cy="1256.2" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_23" cx="259.96" cy="1236.04" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_24" cx="183.4" cy="1232.2" r="3" fill="#EBD3A8"/>
+</g>
+<g id="Roll_5">
+<ellipse id="Base_5" cx="353" cy="1263" rx="66" ry="48" fill="#9C4E1E"/>
+<ellipse id="Glaze_5" cx="353" cy="1247.64" rx="50.16" ry="26.88" fill="#D98B4E"/>
+<circle id="Crumb_25" cx="323.96" cy="1245.72" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_26" cx="359.6" cy="1234.2" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_27" cx="379.4" cy="1251.48" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_28" cx="346.4" cy="1258.2" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_29" cx="389.96" cy="1238.04" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_30" cx="313.4" cy="1234.2" r="3" fill="#EBD3A8"/>
+</g>
+<g id="Roll_6">
+<ellipse id="Base_6" cx="287" cy="1209" rx="70" ry="50" fill="#9C4E1E"/>
+<ellipse id="Glaze_6" cx="287" cy="1193" rx="53.2" ry="28" fill="#D98B4E"/>
+<circle id="Crumb_31" cx="256.2" cy="1191" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_32" cx="294" cy="1179" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_33" cx="315" cy="1197" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_34" cx="280" cy="1204" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_35" cx="326.2" cy="1183" r="3" fill="#EBD3A8"/>
+<circle id="Crumb_36" cx="245" cy="1179" r="3" fill="#EBD3A8"/>
+</g>
+</g>
+</g>
+<g id="Content">
+<text id="Title" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="22" letter-spacing="0em"><tspan x="105" y="1406.95">Pandesal</tspan></text>
+<text id="Description" fill="#6B5A4B" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="105" y="1438.28">The classic. Crusty outside, pillowy inside, rolled </tspan><tspan x="105" y="1462.28">in breadcrumbs.</tspan></text>
+<g id="Footer" clip-path="url(#clip5_1_198)">
+<text id="Price" fill="#9C4E1E" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="24" letter-spacing="0em"><tspan x="105" y="1523.68">&#x20b1;5 / pc</tspan></text>
+<g id="Button/Small_2">
+<rect x="395.333" y="1493" width="71" height="44" rx="22" fill="#231A14"/>
+<text id="Label_4" fill="white" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="415.333" y="1520.28">Add</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="ProductCard_2">
+<rect x="514.833" y="1084.5" width="410.333" height="477" rx="19.5" fill="white"/>
+<rect x="514.833" y="1084.5" width="410.333" height="477" rx="19.5" stroke="#D2B48C"/>
+<g id="Image_2">
+<rect x="531.333" y="1101" width="377.333" height="260" rx="12" fill="#ECE1F5"/>
+<g id="Art/Ube Cheese">
+<g id="Roll_7">
+<ellipse id="Base_7" cx="667.333" cy="1251" rx="68" ry="50" fill="#5A2A86"/>
+<ellipse id="Glaze_7" cx="667.333" cy="1235" rx="51.68" ry="28" fill="#8A5BB5"/>
+</g>
+<rect id="Cheese" x="655.333" y="1193" width="26" height="40" rx="4" transform="rotate(18 655.333 1193)" fill="#F4B63F"/>
+<g id="Roll_8">
+<ellipse id="Base_8" cx="777.333" cy="1251" rx="68" ry="50" fill="#5A2A86"/>
+<ellipse id="Glaze_8" cx="777.333" cy="1235" rx="51.68" ry="28" fill="#8A5BB5"/>
+</g>
+<rect id="Cheese_2" x="773.333" y="1193" width="26" height="40" rx="4" transform="rotate(-14 773.333 1193)" fill="#F4B63F"/>
+</g>
+</g>
+<g id="Content_2">
+<text id="Title_2" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="21" font-weight="bold" letter-spacing="0em"><tspan x="539.333" y="1406.59">Ube Cheese Pandesal</tspan></text>
+<text id="Description_2" fill="#6B5A4B" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="539.333" y="1438.28">Purple yam dough with a melty cheese core. </tspan><tspan x="539.333" y="1462.28">Yes, the viral one.</tspan></text>
+<g id="Footer_2" clip-path="url(#clip6_1_198)">
+<text id="Price_2" fill="#9C4E1E" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="24" letter-spacing="0em"><tspan x="539.333" y="1523.68">&#x20b1;18 / pc</tspan></text>
+<g id="Button/Small_3">
+<rect x="829.667" y="1493" width="71" height="44" rx="22" fill="#231A14"/>
+<text id="Label_5" fill="white" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="849.667" y="1520.28">Add</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g id="ProductCard_3">
+<rect x="949.167" y="1084.5" width="410.333" height="477" rx="11.5" fill="white"/>
+<rect x="949.167" y="1084.5" width="410.333" height="477" rx="11.5" stroke="#D2B48C"/>
+<g id="Image_3">
+<rect x="965.667" y="1101" width="377.333" height="260" rx="12" fill="#EBD3A8"/>
+<g id="Art/Ensaymada">
+<circle id="Bun" cx="1155.67" cy="1231" r="90" fill="#D98B4E"/>
+<circle id="Coil" cx="1155.67" cy="1231" r="68.5" stroke-width="3" stroke="#9C4E1E"/>
+<circle id="Coil_2" cx="1155.67" cy="1231" r="48.5" stroke-width="3" stroke="#9C4E1E"/>
+<circle id="Coil_3" cx="1155.67" cy="1231" r="28.5" stroke-width="3" stroke="#9C4E1E"/>
+<rect id="Queso" x="1121.67" y="1181" width="18" height="5" rx="2" transform="rotate(-20 1121.67 1181)" fill="#F4B63F"/>
+<rect id="Queso_2" x="1181.67" y="1197" width="18" height="5" rx="2" transform="rotate(30 1181.67 1197)" fill="#F4B63F"/>
+<rect id="Queso_3" x="1141.67" y="1251" width="18" height="5" rx="2" transform="rotate(-45 1141.67 1251)" fill="#F4B63F"/>
+<rect id="Queso_4" x="1201.67" y="1261" width="18" height="5" rx="2" transform="rotate(-10 1201.67 1261)" fill="#F4B63F"/>
+<rect id="Queso_5" x="1101.67" y="1229" width="18" height="5" rx="2" transform="rotate(60 1101.67 1229)" fill="#F4B63F"/>
+<rect id="Queso_6" x="1171.67" y="1297" width="18" height="5" rx="2" transform="rotate(-70 1171.67 1297)" fill="#F4B63F"/>
+<circle id="Sugar" cx="1134.17" cy="1213.5" r="2.5" fill="white"/>
+<circle id="Sugar_2" cx="1170.17" cy="1223.5" r="2.5" fill="white"/>
+<circle id="Sugar_3" cx="1196.17" cy="1233.5" r="2.5" fill="white"/>
+<circle id="Sugar_4" cx="1150.17" cy="1279.5" r="2.5" fill="white"/>
+<circle id="Sugar_5" cx="1114.17" cy="1263.5" r="2.5" fill="white"/>
+<circle id="Sugar_6" cx="1188.17" cy="1189.5" r="2.5" fill="white"/>
+</g>
+</g>
+<g id="Content_3">
+<text id="Title_3" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="22" letter-spacing="0em"><tspan x="973.667" y="1406.95">Ensaymada</tspan></text>
+<text id="Description_3" fill="#6B5A4B" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="973.667" y="1438.28">Buttery coil, sugar crust and a snowfall of </tspan><tspan x="973.667" y="1462.28">grated queso on top.</tspan></text>
+<g id="Footer_3" clip-path="url(#clip7_1_198)">
+<text id="Price_3" fill="#9C4E1E" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="24" letter-spacing="0em"><tspan x="973.667" y="1523.68">&#x20b1;45 / pc</tspan></text>
+<g id="Button/Small_4">
+<rect x="1264" y="1493" width="71" height="44" rx="22" fill="#231A14"/>
+<text id="Label_6" fill="white" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="1284" y="1520.28">Add</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="How It Works">
+<rect width="1440" height="564" transform="translate(0 1658)" fill="#5A2A86"/>
+<g id="Section Header_2" clip-path="url(#clip8_1_198)">
+<text id="Paano?" fill="#F4B63F" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="13" letter-spacing="0.08em"><tspan x="80" y="1766.29">PAANO?</tspan></text>
+<text id="Three steps to a warmer umaga." fill="#FBF4E6" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="44" letter-spacing="-0.01em"><tspan x="80" y="1823.91">Three steps to a warmer umaga.</tspan></text>
+</g>
+<g id="Steps" clip-path="url(#clip9_1_198)">
+<g id="Step 1">
+<rect x="80" y="1882" width="432" height="244" rx="20" fill="#6B3A99"/>
+<g id="Badge">
+<rect x="112" y="1914" width="48" height="48" rx="24" fill="#F4B63F"/>
+<text id="1" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="22" letter-spacing="0em"><tspan x="130.5" y="1945.95">1</tspan></text>
+</g>
+<text id="Pick your bake" fill="#FBF4E6" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="22" letter-spacing="0em"><tspan x="112" y="1999.95">Pick your bake</tspan></text>
+<text id="Mix pandesal, ube cheese and ens" fill="#ECE1F5" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="112" y="2039.28">Mix pandesal, ube cheese and ensaymada &#x2014; any </tspan><tspan x="112" y="2063.28">dozen you like.</tspan></text>
+</g>
+<g id="Step 2">
+<rect x="536" y="1882" width="432" height="244" rx="20" fill="#6B3A99"/>
+<g id="Badge_2">
+<rect x="568" y="1914" width="48" height="48" rx="24" fill="#F4B63F"/>
+<text id="2" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="22" letter-spacing="0em"><tspan x="585" y="1945.95">2</tspan></text>
+</g>
+<text id="Choose your time" fill="#FBF4E6" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="22" letter-spacing="0em"><tspan x="568" y="1999.95">Choose your time</tspan></text>
+<text id="Drop-off windows from 5:30 to 7:" fill="#ECE1F5" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="568" y="2039.28">Drop-off windows from 5:30 to 7:00 AM, Monday </tspan><tspan x="568" y="2063.28">to Saturday.</tspan></text>
+</g>
+<g id="Frame 47">
+<rect x="992" y="1882" width="368" height="244" rx="20" fill="#6B3A99"/>
+<g id="Frame 12">
+<rect x="1026" y="1917" width="48" height="48" rx="24" fill="#F4B63F"/>
+<text id="3" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="22" letter-spacing="0em"><tspan x="1043.5" y="1948.95">3</tspan></text>
+</g>
+<text id="Wake up to it" fill="#FBF4E6" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="22" letter-spacing="0em"><tspan x="1024" y="1999.95">Wake up to it</tspan></text>
+<text id="Your supot waits at the gate, st" fill="#ECE1F5" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="1024" y="2039.28">Your supot waits at the gate, still warm. </tspan><tspan x="1024" y="2063.28">Kape not included.</tspan></text>
+</g>
+</g>
+</g>
+<g id="CTA Band">
+<rect width="1440" height="252" transform="translate(0 2222)" fill="#D2B48C"/>
+<g id="CTA Copy" clip-path="url(#clip10_1_198)">
+<text id="Be our suki." fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="44" letter-spacing="-0.01em"><tspan x="80" y="2343.91">Be our suki.</tspan></text>
+<text id="Your first week of pandesal is l" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="18" letter-spacing="0em"><tspan x="80" y="2385.94">Your first week of pandesal is libre. Pause or cancel anytime.</tspan></text>
+</g>
+<g id="Button/Primary_2">
+<rect x="1156" y="2322" width="204" height="52" rx="26" fill="#5A2A86"/>
+<text id="Label_7" fill="white" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="1188" y="2353.28">Start my suki plan</tspan></text>
+</g>
+</g>
+<g id="Footer_4">
+<rect width="1440" height="96" transform="translate(0 2474)" fill="#FBF4E6"/>
+<text id="Mainit Pa!_2" fill="#231A14" style="white-space: pre" xml:space="preserve" font-family="Fraunces" font-size="26" letter-spacing="-0.01em"><tspan x="80" y="2531.4">Mainit Pa!</tspan></text>
+<text id="Legal" fill="#D2B48C" style="white-space: pre" xml:space="preserve" font-family="Bricolage Grotesque" font-size="16" letter-spacing="0em"><tspan x="895" y="2527.28">&#xa9; 2026 Mainit Pa! Bakehouse &#xb7; Marikina City &#xb7; A fictional brand</tspan></text>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1_198">
+<rect width="1440" height="2570" fill="white"/>
+</clipPath>
+<clipPath id="clip1_1_198">
+<rect width="175" height="32" fill="white" transform="translate(80 30)"/>
+</clipPath>
+<clipPath id="clip2_1_198">
+<rect width="398" height="24" fill="white" transform="translate(555 34)"/>
+</clipPath>
+<clipPath id="clip3_1_198">
+<rect width="640" height="536" fill="white" transform="translate(80 158)"/>
+</clipPath>
+<clipPath id="clip4_1_198">
+<rect width="1280" height="478" fill="white" transform="translate(80 1084)"/>
+</clipPath>
+<clipPath id="clip5_1_198">
+<rect width="361.333" height="60" fill="white" transform="translate(105 1477)"/>
+</clipPath>
+<clipPath id="clip6_1_198">
+<rect width="361.333" height="60" fill="white" transform="translate(539.333 1477)"/>
+</clipPath>
+<clipPath id="clip7_1_198">
+<rect width="361.333" height="60" fill="white" transform="translate(973.667 1477)"/>
+</clipPath>
+<clipPath id="clip8_1_198">
+<rect width="1280" height="80" fill="white" transform="translate(80 1754)"/>
+</clipPath>
+<clipPath id="clip9_1_198">
+<rect width="1280" height="244" fill="white" transform="translate(80 1882)"/>
+</clipPath>
+<clipPath id="clip10_1_198">
+<rect width="506" height="92" fill="white" transform="translate(80 2302)"/>
+</clipPath>
+</defs>
+</svg>

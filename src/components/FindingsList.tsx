@@ -2,13 +2,14 @@
 
 import { useState, type CSSProperties } from 'react';
 import type { Finding } from '@/lib/types';
-import { CATEGORY_LABEL, categoryVar, groupFindings } from '@/lib/categories';
+import { CATEGORY_LABEL, categoryVar, groupFindings, groupRepeats } from '@/lib/categories';
 import styles from './FindingsList.module.css';
 
 interface Props {
   findings: Finding[];
   selectedId: string | null;
   onSelect: (id: string) => void;
+  emptyText?: string;
 }
 
 const HEX_RE = /^#[0-9a-f]{6}([0-9a-f]{2})?$/i;
@@ -29,10 +30,11 @@ function Value({ value }: { value: string | number }) {
   );
 }
 
-function FindingItem({ finding, selectedId, onSelect, depth }: {
-  finding: Finding; selectedId: string | null; onSelect: (id: string) => void; depth: number;
+function FindingItem({ finding, same = [], selectedId, onSelect, depth }: {
+  finding: Finding; same?: Finding[]; selectedId: string | null; onSelect: (id: string) => void; depth: number;
 }) {
   const [open, setOpen] = useState(false);
+  const [sameOpen, setSameOpen] = useState(false);
   const selected = finding.id === selectedId;
   const relatedId = `related-${finding.id}`;
   const title = finding.explanation?.title ?? `${finding.property} differs`;
@@ -74,6 +76,22 @@ function FindingItem({ finding, selectedId, onSelect, depth }: {
         </div>
       )}
 
+      {same.length > 0 && (
+        <>
+          <button type="button" className={styles.toggle} aria-expanded={sameOpen} onClick={() => setSameOpen((o) => !o)}>
+            <span className={styles.chevron} aria-hidden="true">{sameOpen ? '▾' : '▸'}</span>
+            Same difference on {same.length} more {same.length === 1 ? 'layer' : 'layers'}
+          </button>
+          {sameOpen && (
+            <ul className={styles.related} data-depth={depth + 1}>
+              {same.map((s) => (
+                <FindingItem key={s.id} finding={s} selectedId={selectedId} onSelect={onSelect} depth={depth + 1} />
+              ))}
+            </ul>
+          )}
+        </>
+      )}
+
       {finding.related.length > 0 && (
         <>
           <button
@@ -100,7 +118,7 @@ function FindingItem({ finding, selectedId, onSelect, depth }: {
   );
 }
 
-export function FindingsList({ findings, selectedId, onSelect }: Props) {
+export function FindingsList({ findings, selectedId, onSelect, emptyText = 'No differences found.' }: Props) {
   const groups = groupFindings(findings);
   return (
     <section className={styles.panel} aria-labelledby="findings-heading">
@@ -108,8 +126,8 @@ export function FindingsList({ findings, selectedId, onSelect }: Props) {
         <h2 id="findings-heading">Findings</h2>
         <span className={styles.count}>{findings.length}</span>
       </div>
-      <p className={styles.help}>Select a finding to outline it on the images.</p>
-      {groups.length === 0 && <p className={styles.empty}>No differences found.</p>}
+      {findings.length > 0 && <p className={styles.help}>Select a finding to outline it on the images.</p>}
+      {groups.length === 0 && <p className={styles.empty}>{emptyText}</p>}
       {groups.map((g) => (
         <div key={g.category} className={styles.group} style={{ '--cat': categoryVar(g.category) } as CSSProperties}>
           <h3 className={styles.groupHeading}>
@@ -118,8 +136,8 @@ export function FindingsList({ findings, selectedId, onSelect }: Props) {
             <span className={styles.groupCount}>{g.findings.length}</span>
           </h3>
           <ul className={styles.list}>
-            {g.findings.map((f) => (
-              <FindingItem key={f.id} finding={f} selectedId={selectedId} onSelect={onSelect} depth={0} />
+            {groupRepeats(g.findings).map(({ lead, same }) => (
+              <FindingItem key={lead.id} finding={lead} same={same} selectedId={selectedId} onSelect={onSelect} depth={0} />
             ))}
           </ul>
         </div>
