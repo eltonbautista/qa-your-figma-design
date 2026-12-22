@@ -1,0 +1,6 @@
+.main { width: 100%; max-width: 1320px; margin: 0 auto; padding: 24px 16px 80px; }
+@media (min-width: 720px) { .main { padding: 40px 32px 96px; } }
+.back { font-size: 14px; color: var(--ink-2); }
+.title { margin-top: 20px; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+.lead { margin: 12px 0 36px; font-size: 16px; line-height: 1.6; color: var(--ink-2); max-width: 65ch; }
+.lead a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }

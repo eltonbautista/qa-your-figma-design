@@ -17,17 +17,31 @@ export default function Home() {
           lists every difference in colour, type, spacing, size, position, radius and text. Each finding is outlined on
           the two screenshots so you can see it, not just read it.
         </p>
+        <div className={styles.actions}>
+          <Link href="/check" className={styles.primary}>Check your page</Link>
+          <Link href="/check?demo" prefetch={false} className={styles.secondary}>Watch it find 7 planted mistakes</Link>
+        </div>
+        <p className={styles.small}>Free, no account. Your design and results aren’t stored.</p>
       </header>
 
+      <section className={styles.how} aria-labelledby="how-heading">
+        <h2 id="how-heading" className={styles.sectionHeading}>How it works</h2>
+        <ol>
+          <li><b>Add your design.</b> Paste a link to a Figma file or frame, or drop in frames exported as SVG.</li>
+          <li><b>Paste your website’s link.</b> A real browser opens it at the same width as the design.</li>
+          <li><b>See what differs.</b> Fix it, check again, and download the report to share.</li>
+        </ol>
+      </section>
+
       <section aria-labelledby="examples-heading">
-        <h2 id="examples-heading" className={styles.sectionHeading}>Saved comparisons</h2>
+        <h2 id="examples-heading" className={styles.sectionHeading}>Saved example</h2>
         {examples.length === 0 && <p>No saved comparisons yet. Run <code>npm run qa</code> to make one.</p>}
         <ul className={styles.list}>
           {examples.map((r) => (
             <li key={r.slug}>
               <Link href={`/results/${r.slug}`} className={styles.card}>
                 <span className={styles.cardTop}>
-                  <span className={styles.slug}>{r.slug}</span>
+                  <span className={styles.slug}>{r.name ?? r.slug}</span>
                   <span className={styles.count}>{r.findings.length} findings</span>
                 </span>
                 <span className={styles.cardSummary}>{r.summary}</span>
@@ -40,7 +54,7 @@ export default function Home() {
                   ))}
                 </span>
                 <span className={styles.cardMeta}>
-                  {r.pageUrl.replace(/^https?:\/\//, '')} · <time dateTime={r.createdAt}>{r.createdAt.slice(0, 10)}</time>
+                  Saved <time dateTime={r.createdAt}>{r.createdAt.slice(0, 10)}</time>
                 </span>
               </Link>
             </li>
@@ -48,14 +62,8 @@ export default function Home() {
         </ul>
       </section>
 
-      {process.env.QA_ALLOW_RUNS === 'true' && (
-        <p className={styles.footnote}>
-          <Link href="/run">Run a new comparison</Link> (local only)
-        </p>
-      )}
-
       <p className={styles.footnote}>
-        The page under test is <Link href="/demo/mainit-pa">a demo bakery landing page</Link> with seven planted defects.
+        The page under test is <Link href="/demo/mainit-pa">a demo bakery landing page</Link> with seven planted defects. The code is <a href="https://github.com/eltonbautista/qa-your-figma-design">on GitHub</a>.
       </p>
     </main>
   );

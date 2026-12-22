@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getExample, listExamples } from '@/lib/examples';
+import { exampleImage, getExample, listExamples } from '@/lib/examples';
 import { ResultsViewer } from '@/components/ResultsViewer';
 import styles from './page.module.css';
 
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<'/results/[slug]'>)
   const { slug } = await params;
   const result = getExample(slug);
   if (!result) return { title: 'Not found · Figma-to-code QA' };
-  return { title: `${result.slug} · Figma-to-code QA`, description: result.summary };
+  return { title: `${result.name ?? result.slug} · Figma-to-code QA`, description: result.summary };
 }
 
 export default async function ResultsPage({ params }: PageProps<'/results/[slug]'>) {
@@ -27,8 +27,8 @@ export default async function ResultsPage({ params }: PageProps<'/results/[slug]
   return (
     <main className={styles.main}>
       <header className={styles.header}>
-        <Link href="/" className={styles.back}>← All comparisons</Link>
-        <h1 className={styles.title}>{result.slug}</h1>
+        <Link href="/" className={styles.back}>← Home</Link>
+        <h1 className={styles.title}>{result.name ?? result.slug}</h1>
         <p className={styles.summary}>{result.summary}</p>
         <dl className={styles.meta}>
           <div>
@@ -53,7 +53,10 @@ export default async function ResultsPage({ params }: PageProps<'/results/[slug]
           </div>
         </dl>
       </header>
-      <ResultsViewer result={result} />
+      <ResultsViewer
+        result={result}
+        images={{ figma: exampleImage(slug, 'figma'), page: exampleImage(slug, 'page'), diff: exampleImage(slug, 'diff') }}
+      />
     </main>
   );
 }

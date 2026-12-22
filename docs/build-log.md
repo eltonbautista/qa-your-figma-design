@@ -403,3 +403,23 @@ The case study (`docs/case-study.md`) was written from this log.
 - *What did you give up by storing nothing?* — A hosted link to share. The downloadable report covers most of that.
 
 **Files changed:** `src/app/api/{figma,check}/route.ts`, `src/lib/{http,limits,demo}.ts`, `src/lib/design/parse.ts`, `src/lib/figma/client.ts`, `next.config.ts`, `scripts/{bundle-size,build-demo-design}.ts`, `tests/unit/{figma-route,check-route}.test.ts`; removed `src/app/api/run`
+
+## Public launch 7 — The checker page
+
+**What was built:** One page with two steps: add your design, add your website. It accepts a Figma link (file or frame), dropped files, or a pasted frame, checks several screens in a row, and gives a report to download. The home page starts a live demo in one click.
+
+**Key decisions:**
+- **Every dead end says what to do next.** A `.fig` file, a plain Ctrl+C from Figma, an SVG with outlined text and a used-up API allowance each get their own instructions.
+- **Three verdicts, not two.** "Differences found", "no differences", and "this doesn't look like the same screen" when under half the text matched.
+- **The same difference on many layers is one row.** One font that fails to load would otherwise fill the list.
+- **The pixel diff runs in the visitor's browser**, so the design picture is never uploaded.
+- **The report escapes everything.** Its text comes from someone else's page, so it could otherwise carry a script to whoever opens it.
+
+**Concepts to know:**
+- *XSS through a report:* page text placed into HTML unescaped would run as code on the reader's machine.
+- *Object URL:* a temporary address for data in the browser's memory. It has to be released or the memory stays in use.
+
+**Interview check:**
+- *How did you reduce friction?* — I counted what a visitor must do before the first result: demo, one click; upload, no token or account; link, one token. Then I tested each wrong turn.
+
+**Files changed:** `src/app/{page,check/page}.tsx`, `src/components/{Checker,DesignStep,CheckResult,CompareView,FindingsList,ResultsViewer}.tsx`, `src/lib/client/*`, `src/lib/report.ts`, `tests/e2e/checker.spec.ts`; removed `/run`
